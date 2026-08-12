@@ -105,6 +105,9 @@ Converted so far, each typechecked with `contrib/gid-typecheck.sh`:
 * `gx/tilix/terminal/search.d`
 * `gx/tilix/terminal/exvte.d`
 * `gx/tilix/bookmark/manager.d`
+* `gx/tilix/prefeditor/titleeditor.d`
+* `gx/tilix/bookmark/bmtreeview.d` — first file to actually face the drag-and-drop
+  redesign; see below
 * `gx/gtk/clipboard.d` — deleted; GTK4 has no GdkAtom
 * `gx/gtk/x11.d` — deleted; GID ships no gdkx11 bindings to port it onto
 
@@ -142,6 +145,29 @@ Each of these was verified against the GID sources, not assumed:
   GRegex, MatchInfo, VariantDict — must stay reachable for as long as C uses it.
 * **Flag enums live in the binding's own `types` module and are PascalCase**:
   `GRegexCompileFlags.OPTIMIZE` → `glib.types.RegexCompileFlags.Optimize`.
+
+### Drag and drop, as actually ported
+
+`bmtreeview.d` is the worked example. GtkTargetEntry, GtkSelectionData and
+GdkDragContext are gone, and **GtkTreeView no longer has drag-data-get or
+drag-data-received signals at all**. `enableModelDragSource`/`Dest` and
+`getDestRowAtPos` do survive, taking `GdkContentFormats` instead of target
+entries.
+
+The tempting shortcut is to let `enableModelDragSource/Dest` handle everything,
+since GtkTreeStore implements GtkTreeDragSource/Dest and will reorder rows on its
+own. **That is wrong here.** Tilix's handlers also call
+`bmMgr.moveBefore/moveAfter/moveInto`, so the built-in reorder would move the row
+on screen and silently lose the change when bookmarks are saved.
+
+What worked instead, keeping the logic identical and changing only the plumbing:
+
+* `GtkDragSource::prepare` returns a `GdkContentProvider` built from a `GValue`
+  holding the source row's tree path, replacing the old `SelectionData.set`.
+* `GtkDropTarget` is constructed for `GTypeEnum.String`, and its `::drop` handler
+  receives the payload as a `GValue` plus `double` coordinates, replacing
+  drag-data-received. It must return whether it consumed the drop.
+* Both are attached with `widget.addController(...)`.
 
 ### Widget semantics that changed without changing the API
 
