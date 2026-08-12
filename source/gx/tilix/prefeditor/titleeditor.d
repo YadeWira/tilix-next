@@ -9,21 +9,22 @@ import std.experimental.logger;
 import std.format;
 import std.signals;
 
-import gio.SimpleAction;
-import gio.SimpleActionGroup;
-import gio.Menu: GMenu = Menu;
-import gio.MenuItem : GMenuItem = MenuItem;
+import gio.simple_action : SimpleAction;
+import gio.simple_action_group : SimpleActionGroup;
+import gio.menu : GMenu = Menu;
+import gio.menu_item : GMenuItem = MenuItem;
 
-import glib.Variant: GVariant = Variant;
-import glib.VariantType: GVariantType = VariantType;
+import glib.variant : GVariant = Variant;
+import glib.variant_type : GVariantType = VariantType;
 
-import gtk.Box;
-import gtk.Entry;
-import gtk.Image;
-import gtk.Main;
-import gtk.MenuButton;
-import gtk.MountOperation;
-import gtk.PopoverMenu;
+import gtk.box : Box;
+import gtk.entry : Entry;
+import gtk.menu_button : MenuButton;
+import gtk.types : Orientation;
+import std.typecons : No, Yes;
+import gtk.uri_launcher : UriLauncher;
+import gtk.widget : Widget;
+import gtk.popover_menu : PopoverMenu;
 
 import gx.gtk.actions;
 
@@ -64,13 +65,13 @@ private:
         sagVariables = new SimpleActionGroup();
         this.insertActionGroup(ACTION_PREFIX, sagVariables);
 
-        add(entry);
+        append(entry);
 
         MenuButton mbVariables = new MenuButton();
-        mbVariables.add(new Image("pan-down-symbolic", IconSize.MENU));
+        mbVariables.setIconName("pan-down-symbolic");
         mbVariables.setFocusOnClick(false);
         mbVariables.setPopover(createPopover(tes));
-        add(mbVariables);
+        append(mbVariables);
     }
 
     /**
@@ -81,12 +82,14 @@ private:
         foreach(index, variable; localized) {
             string actionName = format("%s-%02d", actionPrefix, index);
             SimpleAction action = new SimpleAction(actionName, null);
-            action.addOnActivate(delegate(GVariant, SimpleAction sa) {
+            action.connectActivate(delegate(GVariant unused, SimpleAction sa) {
                 string name = sa.getName();
                 int i = to!int("" ~ name[$-2 .. $]);
                 int position = entry.getPosition();
                 string value = values[i];
-                entry.insertText(value, to!int(value.length), position);
+                // GTK4's Editable.insertText takes the length from the D string and
+                // updates position in place (it is ref, matching the C API).
+                entry.insertText(value, position);
             });
             sagVariables.insert(action);
             section.append(_(variable), getActionDetailedName(ACTION_PREFIX, actionName));
@@ -119,35 +122,34 @@ private:
         // Help Menu Item
         GMenu helpSection = new GMenu();
         SimpleAction saHelp = new SimpleAction("help", null);
-        saHelp.addOnActivate(delegate(GVariant, SimpleAction) {
-            MountOperation.showUri(null, "https://gnunn1.github.io/tilix-web/manual/title/", Main.getCurrentEventTime());
+        saHelp.connectActivate(delegate(GVariant unused, SimpleAction unusedAction) {
+            auto launcher = new UriLauncher("https://gnunn1.github.io/tilix-web/manual/title/");
+            launcher.launch(null, null, null);
         });
         sagVariables.insert(saHelp);
         helpSection.append(_("Help"), getActionDetailedName(ACTION_PREFIX, "help"));
         model.appendSection(_("Help"), helpSection);
 
-        PopoverMenu pm = new PopoverMenu();
-        pm.addOnMap(delegate(Widget) {
+        PopoverMenu pm = PopoverMenu.newFromModel(model);
+        pm.connectMap(() {
             onPopoverShow.emit();
         });
-        pm.addOnClosed(delegate(Widget) {
+        pm.connectClosed(() {
             entry.grabFocus();
             onPopoverClosed.emit();
-        }, ConnectFlags.AFTER);
-
-        pm.bindModel(model, null);
+        }, Yes.After);
         return pm;
     }
 
 
 public:
     this(Entry entry, TitleEditScope tes) {
-        super(Orientation.HORIZONTAL, 0);
+        super(Orientation.Horizontal, 0);
         this.entry = entry;
         getStyleContext().addClass("linked");
         setHexpand(true);
         createUI(tes);
-        addOnDestroy(delegate(Widget) {
+        connectDestroy(() {
             sagVariables.destroy();
             sagVariables = null;
         });

@@ -10,25 +10,26 @@ import std.string;
 import std.traits;
 import std.typecons : No;
 
-import gdk.Atom;
-import gdk.DragContext;
-import gdk.Pixbuf;
+import gdk.content_provider : ContentProvider;
+import gdkpixbuf.pixbuf : Pixbuf;
+import gdk.types : DragAction, ModifierType;
 
-import gobject.Value;
+import gobject.types : GType, GTypeEnum;
+import gobject.value : Value;
 
-import gtk.CellRendererPixbuf;
-import gtk.CellRendererText;
-import gtk.SelectionData;
-import gtk.TargetEntry;
-import gtk.TreeViewColumn;
-import gtk.TreeIter;
-import gtk.TreeModel;
-import gtk.TreeModelIF;
-import gtk.TreeModelFilter;
-import gtk.TreePath;
-import gtk.TreeStore;
-import gtk.TreeView;
-import gtk.Widget;
+import gtk.cell_renderer_pixbuf : CellRendererPixbuf;
+import gtk.cell_renderer_text : CellRendererText;
+import gtk.drag_source : DragSource;
+import gtk.drop_target : DropTarget;
+import gtk.tree_view_column : TreeViewColumn;
+import gtk.tree_iter : TreeIter;
+import gtk.tree_model : TreeModel;
+import gtk.tree_model_filter : TreeModelFilter;
+import gtk.tree_path : TreePath;
+import gtk.tree_store : TreeStore;
+import gtk.tree_view : TreeView;
+import gtk.types : TreeViewDropPosition;
+import gtk.widget : Widget;
 
 import gx.i18n.l10n;
 
@@ -42,7 +43,7 @@ enum Columns : uint {
 }
 
 TreeStore createBMTreeModel(Pixbuf[] icons, bool foldersOnly) {
-    TreeStore ts = new TreeStore([Pixbuf.getType(), GType.STRING, GType.STRING, GType.BOOLEAN]);
+    TreeStore ts = TreeStore.new_([Pixbuf._getGType(), GTypeEnum.String, GTypeEnum.String, GTypeEnum.Boolean]);
     loadBookmarks(ts, null, bmMgr.root, foldersOnly, icons);
     return ts;
 }
@@ -67,24 +68,58 @@ private:
     void createColumns() {
         CellRendererPixbuf crp = new CellRendererPixbuf();
         crp.setProperty("stock-size", 16);
-        TreeViewColumn column = new TreeViewColumn(_("Icon"), crp, "pixbuf", Columns.ICON);
-        appendColumn(column);
+        appendColumn(makeColumn(_("Icon"), crp, "pixbuf", Columns.ICON));
 
-        column = new TreeViewColumn(_("Name"), new CellRendererText(), "text", Columns.NAME);
+        TreeViewColumn column = makeColumn(_("Name"), new CellRendererText(), "text", Columns.NAME);
         column.setExpand(true);
         appendColumn(column);
 
-        column = new TreeViewColumn("UUID", new CellRendererText(), "text", Columns.UUID);
+        column = makeColumn("UUID", new CellRendererText(), "text", Columns.UUID);
         column.setVisible(false);
         appendColumn(column);
 
-        column = new TreeViewColumn("Filter", new CellRendererText(), "text", Columns.FILTER);
+        column = makeColumn("Filter", new CellRendererText(), "text", Columns.FILTER);
         column.setVisible(false);
         appendColumn(column);
     }
 
+    /**
+     * GID exposes only GtkTreeViewColumn's plain constructor, so the
+     * title/renderer/attribute triple that gtk-d took as constructor arguments is
+     * assembled here instead.
+     */
+    static TreeViewColumn makeColumn(T)(string title, T renderer, string attribute, Columns column) {
+        TreeViewColumn result = new TreeViewColumn();
+        result.setTitle(title);
+        result.packStart(renderer, true);
+        result.addAttribute(renderer, attribute, column);
+        return result;
+    }
+
+    /** gtk-d convenience with no GID equivalent: resolve the selected row. */
+    private TreeIter selectedIter() {
+        TreeModel model;
+        TreeIter iter;
+        if (!getSelection().getSelected(model, iter)) return null;
+        return iter;
+    }
+
+    /** gtk-d convenience with no GID equivalent: read a column as a GValue. */
+    private static Value getValueOf(TreeModel model, TreeIter iter, Columns column) {
+        Value v;
+        model.getValue(iter, column, v);
+        return v;
+    }
+
+    /** gtk-d convenience with no GID equivalent: read a string column. */
+    private static string valueString(TreeModel model, TreeIter iter, Columns column) {
+        Value v;
+        model.getValue(iter, column, v);
+        return v is null ? null : v.getString();
+    }
+
     FolderBookmark getParentBookmark(Bookmark bm, out TreeIter parent) {
-        parent = getSelectedIter();
+        parent = selectedIter();
         if (parent is null) return null;
         if (!getModel().iterHasChild(parent)) {
             if (!getModel().iterParent(parent, parent)) {
@@ -92,7 +127,7 @@ private:
                 return bmMgr.root;
             }
         }
-        return cast(FolderBookmark) bmMgr.get(getModel().getValueString(parent, Columns.UUID));
+        return cast(FolderBookmark) bmMgr.get(valueString(getModel(), parent, Columns.UUID));
     }
 
     /**
@@ -102,18 +137,18 @@ private:
     void updateFilter() {
 
         void checkFilter(TreeIter iter) {
-            string name = ts.getValueString(iter, Columns.NAME);
+            string name = valueString(ts, iter, Columns.NAME);
             bool visible = filterText.length == 0 || name.indexOf(filterText, No.caseSensitive) >= 0;
-            ts.setValue(iter, Columns.FILTER, visible);
+            ts.setValue(iter, Columns.FILTER, new Value(visible));
             if (visible) {
                 TreeIter parent = iter;
                 Value value = new Value();
                 // Walk up the parent hierarchy and set it's visibility to true
                 while (ts.iterParent(parent, parent)) {
                     // has parent visibility already been set?
-                    value = ts.getValue(parent, Columns.FILTER, value);
+                    ts.getValue(parent, Columns.FILTER, value);
                     if (value.getBoolean()) break;
-                    ts.setValue(parent, Columns.FILTER, true);
+                    ts.setValue(parent, Columns.FILTER, new Value(true));
                     //if (!ts.iterParent(parent, parent)) break;
                 }
             }
@@ -138,7 +173,7 @@ private:
 
     void selectFirstFilteredLeaf() {
         bool focusLeaf(TreeIter iter) {
-            string uuid = filter.getValueString(iter, Columns.UUID);
+            string uuid = valueString(filter, iter, Columns.UUID);
             FolderBookmark bm = cast(FolderBookmark) bmMgr.get(uuid);
             if (bm is null) {
                 getSelection().selectIter(iter);
@@ -167,100 +202,112 @@ private:
 // Drag and drop functionality
 private:
 
-    void onDragDataGet(DragContext dc, SelectionData data, uint x, uint y, Widget) {
-        TreeIter iter = getSelectedIter();
-        if (iter !is null) {
-            //string uuid = ts.getValueString(iter, Columns.UUID);
-            string path = iter.getTreePath().toString();
-            char[] buffer = (path ~ '\0').dup;
-            data.set(intern(BOOKMARK_DND, false), 8, buffer);
-        }
+    // GTK4 replaced the drag-data-get signal with GtkDragSource::prepare, which
+    // returns a GdkContentProvider instead of filling a GtkSelectionData. The
+    // payload is the same as before: the source row's tree path as a string.
+    ContentProvider onDragPrepare(double x, double y) {
+        TreeIter iter = selectedIter();
+        if (iter is null) return null;
+        return ContentProvider.newForValue(new Value(ts.getPath(iter).toString()));
     }
 
-    void onDragDataReceived(DragContext dc, int x, int y, SelectionData data, uint info, uint time, Widget widget) {
-        if (info != DropTargets.BOOKMARK) return;
-
+    // GTK4 replaced drag-data-received with GtkDropTarget::drop, which delivers
+    // the payload as a GValue and the position as doubles. Everything below is
+    // unchanged: the drop still has to move the bookmark in bmMgr as well as the
+    // row in the store, otherwise the reorder would not be persisted.
+    bool onDrop(Value value, double x, double y) {
         TreePath pathTarget;
         TreeViewDropPosition tvdp;
-        if (!getDestRowAtPos(x, y, pathTarget, tvdp)) return;
-        TreeIter target = new TreeIter();
+        if (!getDestRowAtPos(cast(int) x, cast(int) y, pathTarget, tvdp)) return false;
+        TreeIter target;
         ts.getIter(target, pathTarget);
 
-        string dataPath = to!string(data.getDataWithLength()[0 .. $ - 1]);
+        string dataPath = value.getString();
         tracef("Data received %s", dataPath);
-        TreePath pathSource = new TreePath(dataPath);
-        TreeIter source = new TreeIter();
+        if (dataPath.length == 0) return false;
+        TreePath pathSource = TreePath.newFromString(dataPath);
+        TreeIter source;
         ts.getIter(source, pathSource);
 
         //Move bookmark first
-        Bookmark bmTarget = bmMgr.get(ts.getValueString(target, Columns.UUID));
-        Bookmark bmSource = bmMgr.get(ts.getValueString(source, Columns.UUID));
+        Bookmark bmTarget = bmMgr.get(valueString(ts, target, Columns.UUID));
+        Bookmark bmSource = bmMgr.get(valueString(ts, source, Columns.UUID));
         try {
             switch (tvdp) {
-                case TreeViewDropPosition.BEFORE:
+                case TreeViewDropPosition.Before:
                     bmMgr.moveBefore(bmTarget, bmSource);
                     break;
-                case TreeViewDropPosition.AFTER:
+                case TreeViewDropPosition.After:
                     bmMgr.moveAfter(bmTarget, bmSource);
                     break;
-                case TreeViewDropPosition.INTO_OR_BEFORE:
+                case TreeViewDropPosition.IntoOrBefore:
                 ..
-                case TreeViewDropPosition.INTO_OR_AFTER:
+                case TreeViewDropPosition.IntoOrAfter:
                     FolderBookmark fb = cast(FolderBookmark) bmTarget;
                     if (fb is null) {
                         error("Unexpected, not a folder bookmark, bookmark not moved");
-                        return;
+                        return false;
                     }
                     bmMgr.moveInto(fb, bmSource);
                     break;
                 default:
                     error("Unexpected value for TreeViewDropPosition, should never get here");
-                    return;
+                    return false;
 
             }
         } catch (Exception e) {
             error("Could not perform operation, error occurred");
             error(e);
-            return;
+            return false;
         }
 
         TreeIter iter;
         final switch (tvdp) {
-            case TreeViewDropPosition.BEFORE:
+            case TreeViewDropPosition.Before:
                 TreeIter iterParent;
                 if (!ts.iterParent(iterParent, target)) {
                     iterParent = null;
                 }
                 ts.insertBefore(iter, iterParent, target);
                 break;
-            case TreeViewDropPosition.AFTER:
+            case TreeViewDropPosition.After:
                 TreeIter iterParent;
                 if (!ts.iterParent(iterParent, target)) {
                     iterParent = null;
                 }
                 ts.insertAfter(iter, iterParent, target);
                 break;
-            case TreeViewDropPosition.INTO_OR_BEFORE:
-                iter = ts.append(target);
+            case TreeViewDropPosition.IntoOrBefore:
+                ts.append(iter, target);
                 break;
-            case TreeViewDropPosition.INTO_OR_AFTER:
-                iter = ts.append(target);
+            case TreeViewDropPosition.IntoOrAfter:
+                ts.append(iter, target);
                 break;
         }
 
         foreach(column; EnumMembers!Columns) {
-            ts.setValue(iter, column, ts.getValue(source, column));
+            Value copied;
+            ts.getValue(source, column, copied);
+            ts.setValue(iter, column, copied);
         }
         ts.remove(source);
+        return true;
     }
 
     void setupDragAndDrop() {
-        TargetEntry bmEntry = new TargetEntry(BOOKMARK_DND, TargetFlags.SAME_WIDGET, DropTargets.BOOKMARK);
-        TargetEntry[] targets = [bmEntry];
-        enableModelDragDest(targets, DragAction.MOVE);
-        enableModelDragSource(ModifierType.BUTTON1_MASK, targets, DragAction.MOVE);
-        addOnDragDataGet(&onDragDataGet);
-        addOnDragDataReceived(&onDragDataReceived);
+        // GtkTargetEntry and the drag-data-get/received signals are gone in GTK4;
+        // drag and drop is driven by controllers attached to the widget. The
+        // built-in model reorder (enableModelDragSource/Dest) is deliberately not
+        // used, because it would move the row without telling bmMgr and the change
+        // would never be persisted.
+        DragSource source = new DragSource();
+        source.setActions(DragAction.Move);
+        source.connectPrepare(&onDragPrepare);
+        addController(source);
+
+        DropTarget dest = new DropTarget(GTypeEnum.String, DragAction.Move);
+        dest.connectDrop(&onDrop);
+        addController(dest);
     }
 
 public:
@@ -270,7 +317,7 @@ public:
         ts = createBMTreeModel(icons, foldersOnly);
 
         if (enableFilter) {
-            filter = new TreeModelFilter(ts, null);
+            filter = cast(TreeModelFilter) ts.filterNew(null);
             filter.setVisibleColumn(Columns.FILTER);
             setModel(filter);
         } else {
@@ -283,9 +330,9 @@ public:
     }
 
     Bookmark getSelectedBookmark() {
-        TreeIter selected = getSelectedIter();
+        TreeIter selected = selectedIter();
         if (selected is null) return null;
-        return bmMgr.get(getModel().getValueString(selected, Columns.UUID));
+        return bmMgr.get(valueString(getModel(), selected, Columns.UUID));
     }
 
     /**
@@ -302,7 +349,7 @@ public:
                 fbm = bmMgr.root;
             }
         } else {
-            parent = getSelectedIter();
+            parent = selectedIter();
         }
 
         bmMgr.add(fbm, bm);
@@ -310,7 +357,7 @@ public:
         TreeIter iter = addBookmarktoParent(ts, parent, bm, icons);
         ignoreOperationFlag = false;
         if (parent !is null) {
-            expandRow(parent, ts, false);
+            expandRow(ts.getPath(parent), false);
         }
         getSelection().selectIter(iter);
         return fbm;
@@ -320,7 +367,7 @@ public:
      * Removes selected bookmark.
      */
     void removeBookmark() {
-        TreeIter selected = getSelectedIter();
+        TreeIter selected = selectedIter();
         Bookmark bm = getSelectedBookmark();
         if (selected is null || bm is null) return;
 
@@ -334,9 +381,9 @@ public:
      * Update the selected bookmark.
      */
     void updateBookmark(Bookmark bm) {
-        TreeIter selected = getSelectedIter();
-        if (selected is null || ts.getValueString(selected, Columns.UUID) != bm.uuid) return;
-        ts.setValue(selected, Columns.NAME, bm.name);
+        TreeIter selected = selectedIter();
+        if (selected is null || valueString(ts, selected, Columns.UUID) != bm.uuid) return;
+        ts.setValue(selected, Columns.NAME, new Value(bm.name));
     }
 
     @property string filterText() {
@@ -375,11 +422,21 @@ void loadBookmarks(TreeStore ts, TreeIter current, FolderBookmark parent, bool f
     }
 }
 
+/**
+ * GID's TreeStore.append fills an out parameter rather than returning the new
+ * iterator the way gtk-d's createIter did.
+ */
+TreeIter appendIter(TreeStore ts, TreeIter parent) {
+    TreeIter result;
+    ts.append(result, parent);
+    return result;
+}
+
 TreeIter addBookmarktoParent(TreeStore ts, TreeIter parent, Bookmark bm, Pixbuf[] icons) {
-    TreeIter result = ts.createIter(parent);
-    ts.setValue(result, Columns.ICON, icons[cast(uint)bm.type()]);
-    ts.setValue(result, Columns.NAME, bm.name);
-    ts.setValue(result, Columns.UUID, bm.uuid);
-    ts.setValue(result, Columns.FILTER,  true);
+    TreeIter result = appendIter(ts, parent);
+    ts.setValue(result, Columns.ICON, new Value(icons[cast(uint)bm.type()]));
+    ts.setValue(result, Columns.NAME, new Value(bm.name));
+    ts.setValue(result, Columns.UUID, new Value(bm.uuid));
+    ts.setValue(result, Columns.FILTER, new Value(true));
     return result;
 }
