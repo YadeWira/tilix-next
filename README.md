@@ -1,9 +1,13 @@
 ![Build Status](https://github.com/YadeWira/tilix-next/actions/workflows/build-test.yml/badge.svg)
 # Tilix (tilix-next)
-A tiling terminal emulator for Linux using GTK+ 3. The Tilix web site for users is available at [https://gnunn1.github.io/tilix-web](https://gnunn1.github.io/tilix-web).
+A tiling terminal emulator for Linux using GTK+ 3. The upstream Tilix web site for users is available at [https://gnunn1.github.io/tilix-web](https://gnunn1.github.io/tilix-web).
 
 > **tilix-next** is an actively maintained fork of [gnunn1/tilix](https://github.com/gnunn1/tilix), picking up bug fixes and small features from that
 > project's open issues and pull requests while it looks for new maintainers.
+>
+> * **Issues:** open them in [this repository](https://github.com/YadeWira/tilix-next/issues).
+> * **Scope:** GTK 3 only. The GTK 4 port is deferred; the `gtk4-port` branch is kept for reference and is not maintained.
+> * **Experimental:** [Sixel images](#images-sixel) and the [`experimental/`](experimental) directory are provided as-is and are not maintained.
 
 ###### Screenshot
 ![Screenshot](https://gnunn1.github.io/tilix-web/assets/images/gallery/tilix-screenshot-1.png)
@@ -30,7 +34,7 @@ Tilix is a tiling terminal emulator which uses the VTE GTK+ 3 widget with the fo
   notifications, or (tilix-next) prompt to copy matched text to the clipboard — a safe alternative to OSC 52, since
   it requires both a trigger you configured yourself and an explicit click, see [wiki](https://github.com/gnunn1/tilix/wiki/Automatic-(Triggered)-Profile-Switching)
 * Experimental badge support (Requires patched VTE, see [wiki](https://github.com/gnunn1/tilix/wiki/Badges))
-* (tilix-next) Optional Sixel image protocol support, so programs can draw real images directly in the terminal — see [Images (Sixel)](#images-sixel) for the VTE requirements
+* (tilix-next, experimental) Optional Sixel image protocol support, so programs can draw real images directly in the terminal — see [Images (Sixel)](#images-sixel) for the VTE requirements
 
 The application was written using GTK 3 and an effort was made to conform to GNOME Human Interface Guidelines (HIG). As a result, it does use CSD (i.e. the GTK HeaderBar)
 though it can be disabled if necessary. Other than GNOME, only Unity has been tested officially though users have had success with other desktop environments.
@@ -74,6 +78,8 @@ Linux distributions.
 After installing the fonts, select the "Powerline Symbols" font in Tilix via **Preferences -> Default -> Custom Font**. Sessions are updated automatically.
 
 ### Images (Sixel)
+
+**Status: experimental.** This needs a patched, development-snapshot VTE that no distribution ships, so treat it as a preview rather than a supported feature.
 
 Tilix can display real images inline via the Sixel protocol (`img2sixel foo.png`, `chafa -f sixel foo.png`, and anything else
 that emits sixel). Turn it on per profile under **Preferences → Profile → Compatibility → "Enable Sixel image support"**; it is
@@ -125,7 +131,7 @@ terminal on the machine, is untouched. If Tilix starts behaving oddly after this
 
 ### Support
 
-If you are having issues with Tilix, feel free to open issues here in github as necessary.
+If you are having issues with tilix-next, open an issue in [this repository](https://github.com/YadeWira/tilix-next/issues). If the problem also affects upstream Tilix, say so in the report: the fix may belong upstream.
 
 ### Localization
 
@@ -152,7 +158,7 @@ Note : `install.sh` will install Tilix to your `/usr` directory. If you are inte
 argument to the `install.sh` script (e.g : `./install.sh $HOME/.local` will install Tilix into `$HOME/.local`). However, this requires you to add your `$PREFIX/share`
 directory to your `$XDG_DATA_DIRS` environment variable.
 
-Note there is also support for building with the Meson buildsystem, please see the wiki page on [Meson](https://github.com/gnunn1/tilix/wiki/Building-with-Meson)
+Note there is also support for building with the Meson buildsystem, please see the upstream wiki page on [Meson](https://github.com/gnunn1/tilix/wiki/Building-with-Meson)
 for more information.
 
 #### Build Dependencies
@@ -163,7 +169,11 @@ Tilix depends on the following libraries as defined in dub.json:
 
 ### Install Tilix
 
-Tilix is available as [packages](https://gnunn1.github.io/tilix-web/#packages) for a variety of distributions.
+tilix-next has no distribution packages of its own yet. The [packages listed upstream](https://gnunn1.github.io/tilix-web/#packages) build upstream Tilix, so they do not
+contain this fork's changes. To get those, build from source as described above.
+
+Arch Linux dropped `tilix` and `gtkd` from its repositories in June 2025, and both now live in the AUR (`gtkd`, `tilix`, `tilix-git`). Those also
+track upstream.
 
 #### Uninstall Tilix
 
