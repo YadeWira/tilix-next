@@ -7,7 +7,7 @@ A tiling terminal emulator for Linux using GTK+ 3. The upstream Tilix web site f
 >
 > * **Issues:** open them in [this repository](https://github.com/YadeWira/tilix-next/issues).
 > * **Scope:** GTK 3 only. The GTK 4 port is deferred; the `gtk4-port` branch is kept for reference and is not maintained.
-> * **Experimental:** [Sixel images](#images-sixel) and the [`experimental/`](experimental) directory are provided as-is and are not maintained.
+> * **Experimental:** [Sixel image support](#images-sixel) is provided as-is and is not maintained.
 
 ###### Screenshot
 ![Screenshot](https://gnunn1.github.io/tilix-web/assets/images/gallery/tilix-screenshot-1.png)
@@ -101,7 +101,7 @@ The Tilix side works as soon as it is given such a VTE; nothing else is needed h
 #### Option 1: build it with the provided script (recommended)
 
 ```
-./contrib/build-vte-sixel.sh
+./scripts/build-vte-sixel.sh
 ```
 
 Clones VTE at a pinned commit, applies the patch, and installs to `~/.local/vte-sixel` (pass a different prefix as the first
@@ -152,10 +152,10 @@ Once you have those installed, compiling the application is a one line command a
 dub build --build=release
 ```
 
-The application depends on various resources to function correctly, run `sudo ./install.sh` to build and copy all of the resources to the correct locations. Note this
+The application depends on various resources to function correctly, run `sudo ./scripts/install.sh` to build and copy all of the resources to the correct locations. Note this
 has only been tested on Arch Linux, use with caution.
-Note : `install.sh` will install Tilix to your `/usr` directory. If you are interested in installing Tilix to a custom location, you can specify the `PREFIX` as an
-argument to the `install.sh` script (e.g : `./install.sh $HOME/.local` will install Tilix into `$HOME/.local`). However, this requires you to add your `$PREFIX/share`
+Note : `scripts/install.sh` will install Tilix to your `/usr` directory. If you are interested in installing Tilix to a custom location, you can specify the `PREFIX` as an
+argument to the `scripts/install.sh` script (e.g : `./scripts/install.sh $HOME/.local` will install Tilix into `$HOME/.local`). However, this requires you to add your `$PREFIX/share`
 directory to your `$XDG_DATA_DIRS` environment variable.
 
 Note there is also support for building with the Meson buildsystem, please see the upstream wiki page on [Meson](https://github.com/gnunn1/tilix/wiki/Building-with-Meson)
@@ -180,14 +180,14 @@ track upstream.
 This method only applies if you installed Tilix manually using the install instructions. If you installed Tilix from a distribution package then use your package manager
 to remove tilix, do not use these instructions.
 
-Download the uninstall.sh script from this repository and then open a terminal (not Tilix!) in the directory where you saved it. First set the executable flag on the script:
+Download the `scripts/uninstall.sh` script from this repository and then open a terminal (not Tilix!) in the directory where you saved it. First set the executable flag on the script:
 
 ```
-chmod +x uninstall.sh
+chmod +x scripts/uninstall.sh
 ```
 
 and then execute it:
 
 ```
-sudo sh uninstall.sh
+sudo sh scripts/uninstall.sh
 ```

@@ -13,7 +13,7 @@ install_data(
 # Install the desktop file
 desktop_file = i18n.merge_file(
     output: '@BASENAME@',
-    input: 'pkg/desktop/@0@.desktop.in'.format(project_id),
+    input: 'desktop/@0@.desktop.in'.format(project_id),
     po_dir: meson.project_source_root() / 'po',
     type: 'desktop',
     install: true,

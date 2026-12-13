@@ -10,7 +10,7 @@
 # VTE is left exactly as it is.
 #
 # Usage:
-#   ./contrib/build-vte-sixel.sh [PREFIX]
+#   ./scripts/build-vte-sixel.sh [PREFIX]
 #
 # PREFIX defaults to ~/.local/vte-sixel
 

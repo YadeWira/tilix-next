@@ -2,6 +2,9 @@
 # exit on first error
 set -o errexit
 
+# Run from the repository root whatever the caller's directory is
+cd "$(dirname "$(realpath "$0")")/.."
+
 # Determine PREFIX.
 if [ -z "$1" ]; then
     if [ -z "$PREFIX" ]; then
@@ -85,13 +88,13 @@ for f in po/*.po; do
 done
 
 # Generate desktop file
-msgfmt --desktop --template=data/pkg/desktop/com.gexperts.Tilix.desktop.in -d po -o data/pkg/desktop/com.gexperts.Tilix.desktop
+msgfmt --desktop --template=data/desktop/com.gexperts.Tilix.desktop.in -d po -o data/desktop/com.gexperts.Tilix.desktop
 if [ $? -ne 0 ]; then
     echo "Note that localizating appdata requires a newer version of xgettext, copying instead"
-    cp data/pkg/desktop/com.gexperts.Tilix.desktop.in data/pkg/desktop/com.gexperts.Tilix.desktop
+    cp data/desktop/com.gexperts.Tilix.desktop.in data/desktop/com.gexperts.Tilix.desktop
 fi
 
-desktop-file-validate data/pkg/desktop/com.gexperts.Tilix.desktop
+desktop-file-validate data/desktop/com.gexperts.Tilix.desktop
 
 # Generate appdata file, requires xgettext 0.19.7
 msgfmt --xml --template=data/metainfo/com.gexperts.Tilix.appdata.xml.in -d po -o data/metainfo/com.gexperts.Tilix.appdata.xml
@@ -105,10 +108,11 @@ echo "Copying Nautilus extension"
 install -Dm 644 data/nautilus/open-tilix.py -t "$PREFIX/share/nautilus-python/extensions/"
 
 # Copy D-Bus service descriptor
-install -Dm 644 data/dbus/com.gexperts.Tilix.service -t "$PREFIX/share/dbus-1/services/"
+mkdir -p "$PREFIX/share/dbus-1/services/"
+sed "s|@bindir@|$PREFIX/bin|" data/dbus/com.gexperts.Tilix.service.in > "$PREFIX/share/dbus-1/services/com.gexperts.Tilix.service"
 
 # Copy man page
-. $(dirname $(realpath "$0"))/data/scripts/install-man-pages.sh
+. ./scripts/install-man-pages.sh
 
 # Copy Icons
 cd data/icons/hicolor
@@ -122,7 +126,7 @@ cd ../../..
 # Copy executable, desktop and appdata file
 install -Dm 755 tilix -t "$PREFIX/bin/"
 
-install -Dm 644 data/pkg/desktop/com.gexperts.Tilix.desktop -t "$PREFIX/share/applications/"
+install -Dm 644 data/desktop/com.gexperts.Tilix.desktop -t "$PREFIX/share/applications/"
 install -Dm 644 data/metainfo/com.gexperts.Tilix.appdata.xml -t "$PREFIX/share/metainfo/"
 
 # Update icon cache if Prefix is /usr

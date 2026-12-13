@@ -1,4 +1,5 @@
 #!/usr/bin/env sh
+cd "$(dirname "$(realpath "$0")")/../data/resources"
 
 echo "Creating PNG symbolic resource icons"
 mkdir -p icons/16x16/actions

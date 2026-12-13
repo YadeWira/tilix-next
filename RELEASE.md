@@ -23,7 +23,7 @@ Miscellaneous:
 Contributors:
 ```
 
-3. Run `extract-strings.sh` script
+3. Run `scripts/extract-strings.sh` script
 
 4. Commit l10n changes to Git
 

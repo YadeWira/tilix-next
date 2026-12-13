@@ -61,7 +61,7 @@ is absent. On such builds `vte_terminal_set_enable_sixel()` still exists as an
 API symbol but is a silent no-op stub, which is what Debian/Ubuntu ship.
 
 So pinning this to a stable release is not an option that exists; it is a
-development snapshot or nothing. `contrib/build-vte-sixel.sh` pins one specific
+development snapshot or nothing. `scripts/build-vte-sixel.sh` pins one specific
 master commit so the result is at least reproducible rather than a moving
 target, and the build is installed into a private prefix used only by Tilix via
 `LD_LIBRARY_PATH`, so nothing else on the system is exposed to it.

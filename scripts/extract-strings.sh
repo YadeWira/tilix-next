@@ -2,7 +2,7 @@
 set -e
 
 DOMAIN=tilix
-BASEDIR=$(dirname $0)
+BASEDIR=$(cd "$(dirname "$0")/.." && pwd)
 OUTPUT_FILE=${BASEDIR}/po/${DOMAIN}.pot
 
 echo "Extracting translatable strings... "
@@ -41,7 +41,7 @@ xgettext \
   --directory=$BASEDIR \
   --foreign-user \
   --language=Desktop \
-  ${BASEDIR}/data/pkg/desktop/com.gexperts.Tilix.desktop.in
+  ${BASEDIR}/data/desktop/com.gexperts.Tilix.desktop.in
 
 TMP_METAINFO_FILE=${BASEDIR}/data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in
 appstreamcli news-to-metainfo ${BASEDIR}/NEWS \
