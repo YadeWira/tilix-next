@@ -9,6 +9,7 @@ import std.array;
 import std.conv;
 import std.experimental.logger;
 import std.file;
+import std.format;
 import std.json;
 import std.path;
 import std.uuid;
@@ -24,8 +25,10 @@ import gtk.IconTheme;
 import gtk.StyleContext;
 import gtk.Widget;
 
+import gx.gtk.dialog;
 import gx.i18n.l10n;
 
+import gx.tilix.application;
 import gx.tilix.constants;
 
 enum BookmarkType {
@@ -517,6 +520,8 @@ private:
     Bookmark[string] bookmarks;
 
     bool _changed = false;
+    bool _loaded = false;
+    bool _saveErrorShown = false;
 
     /**
      * Remove all references to folder and it's children
@@ -594,14 +599,40 @@ public:
         }
     }
 
-    void save() {
+    /**
+     * Writes the bookmarks to disk, returns true when the file was written.
+     */
+    bool save() {
         string path = buildPath(Util.getUserConfigDir(), APPLICATION_CONFIG_FOLDER);
-        if (!exists(path)) {
-            mkdirRecurse(path);
-        }
         string filename = buildPath(path, BOOKMARK_FILE);
-        string json = root.serialize(null).toPrettyString();
-        write(filename, json);
+        try {
+            string json = root.serialize(null).toPrettyString();
+            if (!exists(path)) {
+                mkdirRecurse(path);
+            }
+            if (exists(filename) && isSymlink(filename)) {
+                // A symlinked bookmarks.json stays a symlink, write through it
+                write(filename, json);
+            } else {
+                // Replace the file in one step so an interrupted write cannot
+                // leave a truncated bookmarks.json behind
+                string tempFilename = filename ~ ".tmp";
+                write(tempFilename, json);
+                rename(tempFilename, filename);
+            }
+            _changed = false;
+            return true;
+        } catch (Exception e) {
+            error(_("Could not save bookmarks due to unexpected error"));
+            error(e);
+            // Saving used to fail silently, leaving users to discover the
+            // problem by finding their bookmarks gone after a restart
+            if (!_saveErrorShown && tilix !is null) {
+                _saveErrorShown = true;
+                showErrorDialog(tilix.getActiveWindow(), format(_("Bookmarks could not be saved to %s, so changes will be lost when Tilix exits.\n\n%s"), filename, e.msg), _("Error Saving Bookmarks"));
+            }
+            return false;
+        }
     }
 
     void load() {
@@ -618,10 +649,14 @@ public:
             }
         }
         _changed = false;
+        _loaded = true;
     }
 
     void changed() {
         _changed = true;
+        // Save straight away rather than waiting for a clean shutdown, a
+        // crash, a kill or a logout would otherwise lose every change
+        if (_loaded) save();
     }
 
     @property FolderBookmark root() {
