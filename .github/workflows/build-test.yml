@@ -5,6 +5,7 @@ on:
     branches: [ master ]
   pull_request:
     branches: [ master ]
+  workflow_dispatch:
 
 jobs:
 
@@ -18,11 +19,11 @@ jobs:
       run: cd .github/ci/ && podman build -t tilix -f ./Dockerfile-debian-stable .
 
     - name: Build
-      run: podman run -t -e COMPILER_VENDOR=$CVENDOR -e CC=gcc -e CXX=g++ -v `pwd`:/build tilix
+      run: podman run -t -e CC=gcc -e CXX=g++ -v `pwd`:/build tilix
            ./.github/ci/run-build.sh
 
     - name: Test
-      run: podman run -t -e COMPILER_VENDOR=$CVENDOR -e CC=gcc -e CXX=g++ -v `pwd`:/build tilix
+      run: podman run -t -e CC=gcc -e CXX=g++ -v `pwd`:/build tilix
            ./.github/ci/run-tests.sh
 
 
@@ -36,11 +37,11 @@ jobs:
       run: cd .github/ci/ && podman build -t tilix -f ./Dockerfile-debian-testing .
 
     - name: Build
-      run: podman run -t -e COMPILER_VENDOR=$CVENDOR -e CC=gcc -e CXX=g++ -v `pwd`:/build tilix
+      run: podman run -t -e CC=gcc -e CXX=g++ -v `pwd`:/build tilix
            ./.github/ci/run-build.sh
 
     - name: Test
-      run: podman run -t -e COMPILER_VENDOR=$CVENDOR -e CC=gcc -e CXX=g++ -v `pwd`:/build tilix
+      run: podman run -t -e CC=gcc -e CXX=g++ -v `pwd`:/build tilix
            ./.github/ci/run-tests.sh
 
 
@@ -54,11 +55,11 @@ jobs:
       run: cd .github/ci/ && podman build -t tilix -f ./Dockerfile-ubuntu-noble .
 
     - name: Build
-      run: podman run -t -e COMPILER_VENDOR=$CVENDOR -e CC=gcc -e CXX=g++ -v `pwd`:/build tilix
+      run: podman run -t -e CC=gcc -e CXX=g++ -v `pwd`:/build tilix
            ./.github/ci/run-build.sh
 
     - name: Test
-      run: podman run -t -e COMPILER_VENDOR=$CVENDOR -e CC=gcc -e CXX=g++ -v `pwd`:/build tilix
+      run: podman run -t -e CC=gcc -e CXX=g++ -v `pwd`:/build tilix
            ./.github/ci/run-tests.sh
 
 
@@ -66,6 +67,7 @@ jobs:
     name: Dub
     runs-on: ubuntu-latest
     strategy:
+        fail-fast: false
         matrix:
           dc: [dmd-latest, ldc-latest]
     steps:
