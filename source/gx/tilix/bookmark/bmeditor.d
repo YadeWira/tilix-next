@@ -456,6 +456,10 @@ public:
         super.update(bm);
         RemoteBookmark rb = cast(RemoteBookmark) bm;
         if (rb !is null) {
+            string protocol = cbProtocol.getActiveId();
+            if (protocol.length > 0) {
+                rb.protocolType = to!ProtocolType(protocol);
+            }
             rb.host = eHost.getText();
             rb.port = sPort.getValueAsInt();
             rb.user = eUser.getText();
