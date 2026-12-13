@@ -642,6 +642,7 @@ private:
 
         saAdvancedPaste = registerActionWithSettings(group, ACTION_PREFIX, ACTION_ADVANCED_PASTE, gsShortcuts, delegate(GVariant, SimpleAction) {
             if (Clipboard.get(null).waitIsTextAvailable()) {
+                if (vte is null) return;
                 advancedPaste(GDK_SELECTION_CLIPBOARD);
             }
         });
@@ -718,7 +719,10 @@ private:
             dialog.title = currentTitleExpression();
             dialog.command = _overrideCommand;
             dialog.showAll();
-            if (dialog.run() == ResponseType.OK) {
+            // dialog.run() spins a nested main loop, the terminal can be closed inside it
+            int response = dialog.run();
+            if (vte is null) return;
+            if (response == ResponseType.OK) {
                 _overrideTitle = dialog.title;
                 _overrideBadge = dialog.badge;
                 _overrideCommand = dialog.command;
@@ -812,7 +816,9 @@ private:
                 PasswordManagerDialog pdm = new PasswordManagerDialog(cast(Window)this.getToplevel());
                 scope(exit) {pdm.destroy();}
                 pdm.showAll();
-                if (pdm.run() == ResponseType.APPLY) {
+                int response = pdm.run();
+                if (vte is null) return;
+                if (response == ResponseType.APPLY) {
                     string password = pdm.password;
                     vte.feedChild(password);
                     static if (!USE_COMMIT_SYNCHRONIZATION) {
@@ -1589,7 +1595,9 @@ private:
         BookmarkChooser bc = new BookmarkChooser(cast(Window)getToplevel(), BMSelectionMode.LEAF);
         scope(exit) {bc.destroy();}
         bc.showAll();
-        if (bc.run() == ResponseType.OK && bc.bookmark !is null) {
+        int response = bc.run();
+        if (vte is null) return;
+        if (response == ResponseType.OK && bc.bookmark !is null) {
             string text = bc.bookmark.terminalCommand;
             if (gsSettings.getBoolean(SETTINGS_BOOKMARK_INCLUDE_RETURN_KEY)) {
                 trace("Add new line");
@@ -1642,6 +1650,10 @@ private:
 
     void advancedPaste(GdkAtom source) {
         string pasteText = Clipboard.get(source).waitForText();
+        // waitForText() runs a nested main loop until the clipboard owner answers or
+        // GTK gives up (about 30 s). The terminal can be closed inside that loop, and
+        // finalizeTerminal() then sets vte to null, so nothing below may touch it.
+        if (vte is null) return;
         if (pasteText.length == 0) return;
         if (pasteText.indexOf("\n") < 0) return paste(source);
 
@@ -1651,7 +1663,9 @@ private:
             dialog.destroy();
         }
         dialog.showAll();
-        if (dialog.run() == ResponseType.APPLY) {
+        int response = dialog.run();
+        if (vte is null) return;
+        if (response == ResponseType.APPLY) {
             pasteText = dialog.text;
             vte.pasteText(pasteText[0 .. $]);
             if (gsProfile.getBoolean(SETTINGS_PROFILE_SCROLL_ON_INPUT_KEY)) {
@@ -1670,6 +1684,8 @@ private:
     void paste(GdkAtom source) {
 
         string pasteText = Clipboard.get(source).waitForText();
+        // See advancedPaste(): the terminal may have been closed while waiting.
+        if (vte is null) return;
 
         bool stripTrailingWhitespace = gsSettings.getBoolean(SETTINGS_STRIP_TRAILING_WHITESPACE);
         if (stripTrailingWhitespace) {
@@ -1685,7 +1701,9 @@ private:
                 scope (exit) {
                     dialog.destroy();
                 }
-                if (dialog.run() == 0)
+                int response = dialog.run();
+                if (vte is null) return;
+                if (response == 0)
                     unsafePasteIgnored = true;
                 else
                     return;
@@ -2248,7 +2266,11 @@ private:
         if (saCopyAsHtml !is null) {
             saCopyAsHtml.setEnabled(vte.getHasSelection());
         }
-        saPaste.setEnabled(Clipboard.get(null).waitIsTextAvailable());
+        // waitIsTextAvailable() runs a nested main loop too, and the actions below
+        // are destroyed along with the terminal
+        bool textAvailable = Clipboard.get(null).waitIsTextAvailable();
+        if (vte is null) return;
+        saPaste.setEnabled(textAvailable);
         if (event !is null) {
             GdkRectangle rect = GdkRectangle(to!int(event.button.x), to!int(event.button.y), 1, 1);
             pmContext.setPointingTo(&rect);
@@ -3972,6 +3994,7 @@ private:
             } else {
                 return;
             }
+            if (vte is null) return;
         }
         //Do work here
         GFileIF file = parseName(outputFilename);
