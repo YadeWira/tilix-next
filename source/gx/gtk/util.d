@@ -389,8 +389,7 @@ template TComboBox(T) {
 void selectRow(TreeView tv, int row, TreeViewColumn column = null) {
     TreeModelIF model = tv.getModel();
     TreeIter iter;
-    model.iterNthChild(iter, null, row);
-    if (iter !is null) {
+    if (model.iterNthChild(iter, null, row)) {
         tv.setCursor(model.getPath(iter), column, false);
     } else {
         tracef("No TreeIter found for row %d", row);
