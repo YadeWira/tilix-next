@@ -1128,6 +1128,9 @@ private:
         if (checkVTEVersion(VTE_VERSION_SCROLL_UNIT_IS_PIXELS)) {
             vte.setScrollUnitIsPixels(true);
         }
+        if (checkVTEVersion(VTE_VERSION_FALLBACK_SCROLLING)) {
+            vte.setProperty("enable-fallback-scrolling", false);
+        }
         // Basic widget properties
         vte.setHexpand(true);
         vte.setVexpand(true);
