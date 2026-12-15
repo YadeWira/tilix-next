@@ -974,9 +974,8 @@ private:
         if (NODE_SYNCHRONIZED_INPUT in value) {
             _synchronizeInput = value[NODE_SYNCHRONIZED_INPUT].type == JSONType.true_;
         }
-        if (NODE_UUID in value) {
-            _sessionUUID = value[NODE_UUID].str();
-        }
+        // Keep the fresh UUID assigned by the constructor. Loading the same
+        // session file twice must not give both sessions the same UUID.
         JSONValue child = value[NODE_CHILD];
         trace(child.toPrettyString());
         groupChild.add(parseNode(child, sizeInfo));
