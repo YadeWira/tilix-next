@@ -12,6 +12,7 @@ import std.process;
 import std.string;
 
 import glib.FileUtils;
+import glib.ShellUtils;
 import glib.Util;
 
 import gtk.Main;
@@ -65,32 +66,15 @@ int main(string[] args) {
     // without a callback which D doesn't expose at this time.
     foreach(i, arg; args) {
         if (arg == "-x" || arg == "-e") {
-            string executeCommand;
-            // Are we dealing with a single command that either
-            // has no spaces or been escaped by the user or a string
-            // of multiple commands
-            if (args.length == i + 2) {
-                trace("Single command");
-                executeCommand = args[i + 1];
-            } else {
-                for(size_t j=i+1; j<args.length; j++) {
-                    if (j > i + 1) {
-                        executeCommand ~= " ";
-                    }
-                    if (args[j].indexOf(" ") > 0) {
-                        executeCommand ~= "\"" ~ replace(args[j], "\"", "\\\"") ~ "\"";
-                    } else {
-                        executeCommand ~= args[j];
-                    }
-                }
+            string[] commandParts = args[i + 1 .. $];
+            string[] quotedParts = new string[commandParts.length];
+            foreach(j, part; commandParts) {
+                quotedParts[j] = ShellUtils.shellQuote(part);
             }
+            string executeCommand = join(quotedParts, " ");
             trace("Execute Command: " ~ executeCommand);
             args = args[0..i];
-            if (arg == "-x") {
-                args ~= "-e";
-            } else {
-                args ~= arg;
-            }
+            args ~= "-e";
             args ~= executeCommand;
             break;
         }
