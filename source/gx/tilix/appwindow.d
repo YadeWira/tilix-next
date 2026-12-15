@@ -558,17 +558,17 @@ private:
         //Add Terminal Actions
         saSessionAddRight = registerActionWithSettings(sessionActions, ACTION_PREFIX, ACTION_SESSION_ADD_RIGHT, gsShortcuts, delegate(GVariant, SimpleAction) {
             Session session = getCurrentSession();
-            if (session !is null && !session.maximized)
+            if (session !is null)
                 session.addTerminal(Orientation.HORIZONTAL);
         });
         saSessionAddDown = registerActionWithSettings(sessionActions, ACTION_PREFIX, ACTION_SESSION_ADD_DOWN, gsShortcuts, delegate(GVariant, SimpleAction) {
             Session session = getCurrentSession();
-            if (session !is null && !session.maximized)
+            if (session !is null)
                 session.addTerminal(Orientation.VERTICAL);
         });
         saSessionAddAuto = registerActionWithSettings(sessionActions, ACTION_PREFIX, ACTION_SESSION_ADD_AUTO, gsShortcuts, delegate(GVariant, SimpleAction) {
             Session session = getCurrentSession();
-            if (session !is null && !session.maximized)
+            if (session !is null)
                 session.addAutoOrientedTerminal();
         });
 
@@ -1039,11 +1039,6 @@ private:
             tbSideBar.queueDraw();
         }
         //saCloseSession.setEnabled(nb.getNPages > 1);
-        Session session = getCurrentSession();
-        if (session !is null) {
-            saSessionAddRight.setEnabled(!session.maximized);
-            saSessionAddDown.setEnabled(!session.maximized);
-        }
         if (useTabs) {
             nb.setShowTabs(nb.getNPages() > 1);
             for (int i = 0; i < nb.getNPages(); i++) {

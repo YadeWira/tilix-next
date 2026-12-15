@@ -1476,9 +1476,18 @@ public:
     }
 
     /**
+     * Restores the maximized terminal, if any, before adding another one.
+     */
+    void restoreMaximized() {
+        if (maximizedInfo.isMaximized)
+            restoreTerminal(maximizedInfo.terminal);
+    }
+
+    /**
      * Adds a new terminal to the currently focused terminal
      */
     void addTerminal(Orientation orientation) {
+        restoreMaximized();
         if (currentTerminal !is null) {
             addNewTerminal(currentTerminal, orientation);
         }
@@ -1493,6 +1502,7 @@ public:
       * than the height it splits the terminal vertically.
       */
     void addAutoOrientedTerminal() {
+        restoreMaximized();
         if (currentTerminal !is null) {
             int height = currentTerminal.getAllocatedHeight();
             int width = currentTerminal.getAllocatedWidth();
