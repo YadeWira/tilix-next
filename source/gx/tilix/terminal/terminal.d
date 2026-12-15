@@ -3263,6 +3263,12 @@ private:
 
             return result;
         } else {
+            // Let pending allocation and resize events run before spawning, so
+            // a new terminal or split gets its final dimensions before the
+            // child process starts (gnunn1/tilix#1777, VTE issue 188).
+            while (gtk.Main.Main.eventsPending()) {
+                Main.iterationDo(false);
+            }
             return vte.spawnSync(VtePtyFlags.DEFAULT, workingDir, args, envv, flags, null, null, gpid, null);
         }
     }
@@ -4199,17 +4205,17 @@ public:
     void initTerminal(string initialPath, bool firstRun) {
         trace("Initializing Terminal with directory " ~ initialPath);
         gst.initialCWD = initialPath;
-        spawnTerminalProcess(initialPath, _overrideCommand);
-        if (firstRun) {
-            int width = gsProfile.getInt(SETTINGS_PROFILE_SIZE_COLUMNS_KEY);
-            int height = gsProfile.getInt(SETTINGS_PROFILE_SIZE_ROWS_KEY);
-            if (tilix.getGlobalOverrides.geometry.flag != GeometryFlag.NONE) {
-                width = tilix.getGlobalOverrides().geometry.width;
-                height = tilix.getGlobalOverrides().geometry.height;
-            }
-            tracef("Set VTE Size for columns=%d, rows=%d", width, height);
-            vte.setSize(width, height);
+        // Set the size before spawning so the PTY is created with the right
+        // dimensions instead of VTE's 80x24 default (gnunn1/tilix#1777).
+        int width = gsProfile.getInt(SETTINGS_PROFILE_SIZE_COLUMNS_KEY);
+        int height = gsProfile.getInt(SETTINGS_PROFILE_SIZE_ROWS_KEY);
+        if (firstRun && tilix.getGlobalOverrides.geometry.flag != GeometryFlag.NONE) {
+            width = tilix.getGlobalOverrides().geometry.width;
+            height = tilix.getGlobalOverrides().geometry.height;
         }
+        tracef("Set VTE Size for columns=%d, rows=%d", width, height);
+        vte.setSize(width, height);
+        spawnTerminalProcess(initialPath, _overrideCommand);
         trace("Terminal initialized");
         updateDisplayText();
     }
