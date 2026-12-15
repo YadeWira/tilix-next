@@ -2122,7 +2122,7 @@ private:
 
         switch (gsProfile.getString(SETTINGS_PROFILE_EXIT_ACTION_KEY)) {
         case SETTINGS_PROFILE_EXIT_ACTION_RESTART_VALUE:
-            spawnTerminalProcess(gst.initialCWD, _overrideCommand);
+            spawnTerminalProcess(gst.initialCWD, _overrideCommand, false);
             return;
         case SETTINGS_PROFILE_EXIT_ACTION_CLOSE_VALUE:
             notifyTerminalClose();
@@ -3026,7 +3026,7 @@ private:
      * Note that command must be passed in rather then using overrideCommand
      * directly in case we re-spawn it later.
      */
-    void spawnTerminalProcess(string workingDir, string command = null) {
+    void spawnTerminalProcess(string workingDir, string command = null, bool grabFocus = true) {
 
         void outputError(string msg, string workingDir, string[] args, string[] envv) {
             error(msg);
@@ -3146,7 +3146,7 @@ private:
             outputError(msg, workingDir, args, envv);
             showInfoBarMessage(msg);
         }
-        vte.grabFocus();
+        if (grabFocus) vte.grabFocus();
     }
 
     enum O_CLOEXEC = 0x80000;
