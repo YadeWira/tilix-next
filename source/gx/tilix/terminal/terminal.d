@@ -3323,8 +3323,6 @@ private:
             }
 
             GC.removeRoot(cast(void*)args);
-            warning("**********COLLECT**********");
-            GC.collect();
         }
     }
 
