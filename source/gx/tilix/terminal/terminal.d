@@ -4961,6 +4961,12 @@ public:
             _localHostname = to!string(cast(char*)&systemHostname);
             trace("Local Hostname: " ~ _localHostname);
         }
+        //Initialize the local username so ${username} and profile matching work
+        string user = Util.getUserName();
+        if (user.length > 0) {
+            local.username = user;
+            trace("Local Username: " ~ local.username);
+        }
     }
 
     void clear() {
