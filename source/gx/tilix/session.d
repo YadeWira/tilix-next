@@ -1399,6 +1399,17 @@ public:
     void focusDirection(string direction) {
         trace("Focusing ", direction);
 
+        // A maximized terminal covers the layout, so walking coordinates
+        // would keep finding the same neighbor. Cycle through terminals
+        // instead, swapping which one is maximized.
+        if (maximizedInfo.isMaximized) {
+            if (direction == "up" || direction == "left")
+                focusPrevious();
+            else if (direction == "down" || direction == "right")
+                focusNext();
+            return;
+        }
+
         Widget appWindow = currentTerminal.getToplevel();
         GtkAllocation appWindowAllocation;
         appWindow.getClip(appWindowAllocation);
