@@ -1938,6 +1938,25 @@ public:
     }
 
     /**
+     * Returns the directory a new session should inherit. A terminal that
+     * was just created by a rapid Ctrl+Shift+T has not reported its
+     * directory with OSC 7 yet, so fall back to another session that has.
+     */
+    string inheritedWorkingDirectory() {
+        ITerminal terminal = getActiveTerminal();
+        if (terminal !is null && terminal.currentLocalDirectory.length > 0)
+            return terminal.currentLocalDirectory;
+        for (int i = nb.getNPages() - 1; i >= 0; i--) {
+            Session session = getSession(i);
+            if (session is null) continue;
+            ITerminal candidate = session.getActiveTerminal();
+            if (candidate !is null && candidate.currentLocalDirectory.length > 0)
+                return candidate.currentLocalDirectory;
+        }
+        return null;
+    }
+
+    /**
      * Creates a new session and prompts the user for session properties
      */
     void createSession() {
@@ -1953,7 +1972,7 @@ public:
         if (tilix.getGlobalOverrides().cwd.length ==0 && tilix.getGlobalOverrides().workingDir.length == 0) {
             ITerminal terminal = getActiveTerminal();
             if (terminal !is null) {
-                workingDir = terminal.currentLocalDirectory;
+                workingDir = inheritedWorkingDirectory();
                 profileUUID = terminal.defaultProfileUUID;
             }
         }
