@@ -288,6 +288,46 @@ unittest {
 }
 
 /**
+ * Builds a proxy URL for the shell environment from the GNOME proxy settings.
+ *
+ * The host key is normally just a hostname, but some users store a full URL
+ * in it; keep that scheme instead of prepending another one. Credentials go
+ * between the scheme and the host. See #2257.
+ */
+private string buildProxyUrl(string urlScheme, string host, int port, bool useAuthentication, string user, string password) {
+    string prefix = urlScheme ~ "://";
+    string hostPart = host;
+    auto separator = host.indexOf("://");
+    if (separator >= 0) {
+        size_t index = cast(size_t) separator;
+        prefix = host[0 .. index + 3];
+        hostPart = host[index + 3 .. $];
+    }
+
+    string auth;
+    if (useAuthentication && user.length > 0) {
+        auth = user;
+        if (password.length > 0)
+            auth ~= ":" ~ password;
+        auth ~= "@";
+    }
+
+    return prefix ~ auth ~ format("%s:%d/", hostPart, port);
+}
+
+unittest {
+    assert(buildProxyUrl("http", "proxyhost", 8080, false, "", "") == "http://proxyhost:8080/");
+    // A host key that already contains a scheme must not get a second one
+    assert(buildProxyUrl("http", "http://proxyhost", 8080, false, "", "") == "http://proxyhost:8080/");
+    assert(buildProxyUrl("http", "https://proxyhost", 8443, false, "", "") == "https://proxyhost:8443/");
+    // Credentials go before the host, not before the scheme separator
+    assert(buildProxyUrl("http", "proxyhost", 8080, true, "user", "secret") == "http://user:secret@proxyhost:8080/");
+    assert(buildProxyUrl("http", "http://proxyhost", 8080, true, "user", "secret") == "http://user:secret@proxyhost:8080/");
+    assert(buildProxyUrl("http", "proxyhost", 8080, true, "user", "") == "http://user@proxyhost:8080/");
+    assert(buildProxyUrl("http", "proxyhost", 8080, true, "", "secret") == "http://proxyhost:8080/");
+}
+
+/**
  * This class is a composite widget that consists of the VTE Terminal
  * widget and the title bar. From the perspective of a session this is
  * treated as the Terminal, the Session class has no direct access to the
@@ -3425,22 +3465,17 @@ private:
             int port = gsProxyScheme.getInt("port");
             if (host.length == 0 || port == 0) return;
 
-            string value = urlScheme ~ "://";
+            bool useAuthentication = false;
+            string user, password;
             if (scheme == "http") {
                 if (gsProxyScheme.getBoolean("use-authentication")) {
-                    string user = gsProxyScheme.getString("authentication-user");
-                    string pw = gsProxyScheme.getString("authentication-password");
-                    if (user.length > 0) {
-                        value = value ~ "@" ~ user;
-                        if (pw.length > 0) {
-                            value = value ~ ":" ~ pw;
-                        }
-                        value = value ~ "@";
-                    }
+                    useAuthentication = true;
+                    user = gsProxyScheme.getString("authentication-user");
+                    password = gsProxyScheme.getString("authentication-password");
                 }
             }
 
-            value = value ~ format("%s:%d/", host, port);
+            string value = buildProxyUrl(urlScheme, host, port, useAuthentication, user, password);
             envv ~= format("%s=%s",varName,value);
         }
 
