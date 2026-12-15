@@ -17,6 +17,7 @@ import glib.Regex: GRegex = Regex;
 
 import gtk.Box;
 import gtk.Button;
+import gtk.CellArea;
 import gtk.CellRendererCombo;
 import gtk.CellRendererText;
 import gtk.CellRendererToggle;
@@ -37,6 +38,23 @@ import gx.gtk.util;
 import gx.util.string;
 
 import gx.tilix.preferences;
+
+/**
+ * Commits the cell edit still open in a TreeView, if any. Clicking the
+ * dialog's Apply button can otherwise run before the cell's edited
+ * callback and lose the text being edited.
+ */
+private void commitCellEdits(TreeView tv) {
+    if (tv is null) return;
+    if (tv.getColumns() is null) return;
+    foreach (i; 0 .. tv.getColumns().length()) {
+        TreeViewColumn column = tv.getColumn(i);
+        if (column is null) continue;
+        CellArea area = column.getArea();
+        if (area !is null && area.getEditedCell() !is null)
+            area.stopEditing(false);
+    }
+}
 
 /**
  * Dialog for editing custom hyperlinks
@@ -192,9 +210,14 @@ public:
         super(_("Edit Custom Links"), parent, GtkDialogFlags.MODAL + GtkDialogFlags.USE_HEADER_BAR, [_("Apply"), _("Cancel")], [GtkResponseType.APPLY, GtkResponseType.CANCEL]);
         setDefaultResponse(GtkResponseType.APPLY);
         createUI(links);
+        addOnResponse(delegate(int response, Dialog) {
+            if (response == GtkResponseType.APPLY)
+                commitCellEdits(tv);
+        });
     }
 
     string[] getLinks() {
+        commitCellEdits(tv);
         string[] results;
         foreach (TreeIter iter; TreeIterRange(ls)) {
             string regex = ls.getValueString(iter, COLUMN_REGEX);
@@ -362,9 +385,14 @@ public:
         super(_("Edit Triggers"), parent, GtkDialogFlags.MODAL + GtkDialogFlags.USE_HEADER_BAR, [_("Apply"), _("Cancel")], [GtkResponseType.APPLY, GtkResponseType.CANCEL]);
         setDefaultResponse(GtkResponseType.APPLY);
         createUI(gs, showLineSettings);
+        addOnResponse(delegate(int response, Dialog) {
+            if (response == GtkResponseType.APPLY)
+                commitCellEdits(tv);
+        });
     }
 
     string[] getTriggers() {
+        commitCellEdits(tv);
         string[] results;
         foreach (TreeIter iter; TreeIterRange(ls)) {
             string regex = ls.getValueString(iter, COLUMN_REGEX);
