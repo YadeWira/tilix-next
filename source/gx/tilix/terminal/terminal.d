@@ -260,6 +260,34 @@ unittest {
 }
 
 /**
+ * Directory to open for the "Show File Browser..." action.
+ *
+ * The shell reports the current directory with OSC 7 only when the VTE
+ * shell integration is loaded. Without it the local directory is empty,
+ * which made filenameToUri() fail with a null filename (#1270). Prefer the
+ * reported directory, then the terminal's initial working directory, then
+ * the fallback directory.
+ */
+private string fileBrowserDirectory(string currentDirectory, string initialDirectory, string fallbackDirectory) {
+    if (currentDirectory.length > 0)
+        return currentDirectory;
+    if (initialDirectory.length > 0)
+        return initialDirectory;
+    return fallbackDirectory;
+}
+
+unittest {
+    // OSC 7 directory wins when the shell integration is active
+    assert(fileBrowserDirectory("/tmp", "/home/user", "/home/user") == "/tmp");
+    // Without OSC 7, use the directory the terminal was started in
+    assert(fileBrowserDirectory("", "/home/user/project", "/home/user") == "/home/user/project");
+    // With neither, use the fallback directory
+    assert(fileBrowserDirectory("", "", "/home/user") == "/home/user");
+    // Null slices (the initial state of TerminalState.directory) count as empty
+    assert(fileBrowserDirectory(null, null, "/home/user") == "/home/user");
+}
+
+/**
  * This class is a composite widget that consists of the VTE Terminal
  * widget and the title bar. From the perspective of a session this is
  * treated as the Terminal, the Session class has no direct access to the
@@ -761,8 +789,9 @@ private:
         //Open CWD in Browser
         registerActionWithSettings(group, ACTION_PREFIX, ACTION_FILE_BROWSER, gsShortcuts, delegate(GVariant state, SimpleAction sa) {
             // Only support local directories for now
-            string uri = URI.filenameToUri(gst.currentLocalDirectory, null);
-            tracef("Opening directory: %s, hostname: %s, uri: %s", gst.currentDirectory, gst.currentHostname, uri);
+            string directory = fileBrowserDirectory(gst.currentLocalDirectory, gst.initialCWD, Util.getCurrentDir());
+            string uri = URI.filenameToUri(directory, null);
+            tracef("Opening directory: %s, hostname: %s, uri: %s", directory, gst.currentHostname, uri);
             MountOperation.showUri(null, uri, Main.getCurrentEventTime);
         });
 
