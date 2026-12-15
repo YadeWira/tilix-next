@@ -1,2 +1,2 @@
-[po4a_paths] "@pot@" @locale@:"@po@"
-[type: man] "@master@" @locale@:"@localized@"
+[po4a_paths] @pot@ @locale@:@po@
+[type: man] @master@ @locale@:@localized@
