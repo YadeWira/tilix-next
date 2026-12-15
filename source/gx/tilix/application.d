@@ -406,62 +406,71 @@ private:
                     return 0;
                 }
             } else {
-                AppWindow aw = getActiveAppWindow();
-                if (aw !is null) {
-                    string instanceAction = gsGeneral.getString(SETTINGS_NEW_INSTANCE_MODE_KEY);
-                    //If focus-window command line parameter was passed, override setting
-                    if (cp.focusWindow) instanceAction = SETTINGS_NEW_INSTANCE_MODE_FOCUS_WINDOW_VALUE;
-                    switch (instanceAction) {
-                        //New Session
-                        case SETTINGS_NEW_INSTANCE_MODE_NEW_SESSION_VALUE:
-                            activateWindow(aw);
-                            if (cp.session.length > 0) {
-                                // This will use global override and load sessions
-                                aw.initialize();
-                            } else {
-                                aw.createSession();
-                            }
-                            return cp.exitCode;
-                        //Split Right, Split Down
-                        case SETTINGS_NEW_INSTANCE_MODE_SPLIT_RIGHT_VALUE, SETTINGS_NEW_INSTANCE_MODE_SPLIT_DOWN_VALUE:
-                            if (cp.session.length > 0) break;
-                            activateWindow(aw);
-                            //If workingDir is not set, override it with cwd so that it takes priority for
-                            //executing actions below
-                            if (cp.workingDir.length == 0) {
-                                cp.workingDir = cp.cwd;
-                            }
-                            if (instanceAction == SETTINGS_NEW_INSTANCE_MODE_SPLIT_RIGHT_VALUE)
-                                executeAction(aw.getActiveTerminalUUID, AppWindow.ACTION_PREFIX ~ "-" ~ AppWindow.ACTION_SESSION_ADD_RIGHT);
-                            else
-                                executeAction(aw.getActiveTerminalUUID, AppWindow.ACTION_PREFIX ~ "-" ~ AppWindow.ACTION_SESSION_ADD_DOWN);
-
-                            return cp.exitCode;
-                        //Focus Window
-                        case SETTINGS_NEW_INSTANCE_MODE_FOCUS_WINDOW_VALUE:
-                            trace("Focus existing window");
-                            if (cp.session.length > 0) {
-                                // This will use global override and load sessions
-                                aw.initialize();
-                            }
-                            activateWindow(aw);
-                            aw.getActiveTerminal().focusTerminal();
-                            return cp.exitCode;
-                        default:
-                            //Fall through to activate
-                    }
-                }
+                if (activateExistingInstance(getActiveAppWindow()))
+                    return cp.exitCode;
             }
         }
         activate();
         return cp.exitCode;
     }
 
+    /**
+     * Applies the configured new-instance-mode to an existing window.
+     * Returns true when the activation was handled without creating a
+     * window. Used for command-line activation and for D-Bus activation
+     * from the desktop launcher.
+     */
+    bool activateExistingInstance(AppWindow aw) {
+        if (aw is null) return false;
+        string instanceAction = gsGeneral.getString(SETTINGS_NEW_INSTANCE_MODE_KEY);
+        //If focus-window command line parameter was passed, override setting
+        if (cp.focusWindow) instanceAction = SETTINGS_NEW_INSTANCE_MODE_FOCUS_WINDOW_VALUE;
+        switch (instanceAction) {
+            //New Session
+            case SETTINGS_NEW_INSTANCE_MODE_NEW_SESSION_VALUE:
+                activateWindow(aw);
+                if (cp.session.length > 0) {
+                    // This will use global override and load sessions
+                    aw.initialize();
+                } else {
+                    aw.createSession();
+                }
+                return true;
+            //Split Right, Split Down
+            case SETTINGS_NEW_INSTANCE_MODE_SPLIT_RIGHT_VALUE, SETTINGS_NEW_INSTANCE_MODE_SPLIT_DOWN_VALUE:
+                if (cp.session.length > 0) return false;
+                activateWindow(aw);
+                //If workingDir is not set, override it with cwd so that it takes priority for
+                //executing actions below
+                if (cp.workingDir.length == 0) {
+                    cp.workingDir = cp.cwd;
+                }
+                if (instanceAction == SETTINGS_NEW_INSTANCE_MODE_SPLIT_RIGHT_VALUE)
+                    executeAction(aw.getActiveTerminalUUID, AppWindow.ACTION_PREFIX ~ "-" ~ AppWindow.ACTION_SESSION_ADD_RIGHT);
+                else
+                    executeAction(aw.getActiveTerminalUUID, AppWindow.ACTION_PREFIX ~ "-" ~ AppWindow.ACTION_SESSION_ADD_DOWN);
+                return true;
+            //Focus Window
+            case SETTINGS_NEW_INSTANCE_MODE_FOCUS_WINDOW_VALUE:
+                trace("Focus existing window");
+                if (cp.session.length > 0) {
+                    // This will use global override and load sessions
+                    aw.initialize();
+                }
+                activateWindow(aw);
+                aw.getActiveTerminal().focusTerminal();
+                return true;
+            default:
+                //Fall through to activate
+                return false;
+        }
+    }
+
     void onAppActivate(GApplication app) {
         trace("Activate App Signal");
         if (!app.getIsRemote()) {
             if (cp.preferences) presentPreferences();
-            else createAppWindow();
+            else if (!activateExistingInstance(getActiveAppWindow())) createAppWindow();
         }
         cp.clear();
     }
