@@ -421,6 +421,16 @@ private:
         insertTerminal(terminal, newTerminal, orientation, 2);
         trace("Initializing terminal with " ~ terminal.currentLocalDirectory);
         newTerminal.initTerminal(terminal.currentLocalDirectory, false);
+        if (gsSettings.getBoolean(SETTINGS_TERMINAL_FOCUS_FOLLOWS_MOUSE_KEY)) {
+            // Reparenting the split can synthesize an enter event under the
+            // stationary pointer, which would focus the old terminal again.
+            // Re-focus the new terminal once those events have been processed.
+            threadsAddIdleDelegate(delegate() {
+                if (terminals.canFind(newTerminal))
+                    newTerminal.focusTerminal();
+                return false;
+            });
+        }
     }
 
     /**
