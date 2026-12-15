@@ -664,12 +664,16 @@ private:
         saCopy = registerActionWithSettings(group, ACTION_PREFIX, ACTION_COPY, gsShortcuts, delegate(GVariant, SimpleAction) {
             if (vte.getHasSelection()) {
                 vte.copyClipboard();
+            } else if (ctrlCIsCopyShortcut()) {
+                vte.feedChild("\u0003");
             }
         });
         if (checkVTEVersion(VTE_VERSION_COPY_AS_HTML)) {
             saCopyAsHtml = registerActionWithSettings(group, ACTION_PREFIX, ACTION_COPY_AS_HTML, gsShortcuts, delegate(GVariant, SimpleAction) {
                 if (vte.getHasSelection()) {
                     vte.copyClipboardFormat(VteFormat.HTML);
+                } else if (ctrlCIsCopyShortcut()) {
+                    vte.feedChild("\u0003");
                 }
             });
         }
@@ -1268,25 +1272,6 @@ private:
         }, GConnectFlags.AFTER);
 
         vteHandlers ~= vte.addOnButtonPress(&onTerminalButtonPress);
-        vteHandlers ~= vte.addOnKeyRelease(delegate(Event event, Widget widget) {
-            if (vte is null) return false;
-
-            // If copy is assigned to control-c, check if VTE has selection and then
-            // copy otherwise pass it on to VTE as interrupt
-            uint keyval;
-            event.getKeyval(keyval);
-            if ((keyval == GdkKeysyms.GDK_c) && (event.key.state & ModifierType.CONTROL_MASK)) {
-                string[] actions = tilix.getActionsForAccel("<Ctrl>c");
-                if (actions.length > 0 &&
-                   (actions[0] == getActionDetailedName(ACTION_PREFIX,ACTION_COPY) || actions[0] == getActionDetailedName(ACTION_PREFIX,ACTION_COPY_AS_HTML)) &&
-                   !vte.getHasSelection()) {
-                    string controlc = "\u0003";
-                    vte.feedChild(controlc);
-                    return true;
-                }
-            }
-            return false;
-        });
         vteHandlers ~= vte.addOnKeyPress(delegate(Event event, Widget widget) {
             if (vte is null) return false;
 
@@ -2327,6 +2312,16 @@ private:
             }
         }
         return false;
+    }
+
+    /**
+     * Whether Ctrl+C is currently assigned to Copy or Copy as HTML.
+     */
+    bool ctrlCIsCopyShortcut() {
+        string[] actions = tilix.getActionsForAccel("<Ctrl>c");
+        return actions.length > 0 &&
+               (actions[0] == getActionDetailedName(ACTION_PREFIX, ACTION_COPY) ||
+                actions[0] == getActionDetailedName(ACTION_PREFIX, ACTION_COPY_AS_HTML));
     }
 
     void showContextPopover(Event event = null) {
