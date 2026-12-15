@@ -1962,13 +1962,14 @@ public:
 
         string workingDir;
         string profileUUID = prfMgr.getDefaultProfile();
-
-        // Inherit current session directory unless overrides exist, fix #343
-        if (tilix.getGlobalOverrides().cwd.length ==0 && tilix.getGlobalOverrides().workingDir.length == 0) {
-            ITerminal terminal = getActiveTerminal();
-            if (terminal !is null) {
+        ITerminal terminal = getActiveTerminal();
+        if (terminal !is null) {
+            // Inherit the active terminal's profile even when a working
+            // directory override is in effect (for example -a app-new-session)
+            profileUUID = terminal.defaultProfileUUID;
+            // Inherit current session directory unless overrides exist, fix #343
+            if (tilix.getGlobalOverrides().cwd.length ==0 && tilix.getGlobalOverrides().workingDir.length == 0) {
                 workingDir = inheritedWorkingDirectory();
-                profileUUID = terminal.defaultProfileUUID;
             }
         }
         if (gsSettings.getBoolean(SETTINGS_PROMPT_ON_NEW_SESSION_KEY)) {
