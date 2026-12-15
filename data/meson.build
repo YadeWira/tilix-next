@@ -100,7 +100,7 @@ install_data(
 
 # Copying Nautilus extension
 install_data(
-    'nautilus/open-tilix.py',
+    'nautilus/open-tilix-ng.py',
     install_dir: datadir / 'nautilus-python' / 'extensions'
 )
 

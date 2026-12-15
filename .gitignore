@@ -6,13 +6,15 @@ __dummy.html
 *.obj
 *.zip
 /tilix
+/tilix-ng
 /tilix-test-default
+/tilix-ng-test-default
 __test__library__
 .vscode
 backup
 tilix.gresource
-data/desktop/com.gexperts.Tilix.desktop
-data/metainfo/com.gexperts.Tilix.appdata.xml
+data/desktop/com.gexperts.TilixNG.desktop
+data/metainfo/com.gexperts.TilixNG.appdata.xml
 data/man/man
 *.pkg.tar.xz
 *~

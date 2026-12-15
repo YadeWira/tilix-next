@@ -63,7 +63,7 @@ private:
     enum COLUMN_NAME = 0;
     enum COLUMN_ID = 1;
 
-    enum SCHEMA_NAME = "com.gexperts.tilix.Password";
+    enum SCHEMA_NAME = "com.gexperts.TilixNG.Password";
 
     enum ATTRIBUTE_ID = "id";
     enum ATTRIBUTE_DESCRIPTION = "description";
@@ -379,7 +379,7 @@ public:
         EMPTY_ATTRIBUTES = createHashTable();
         attrID = toStringz(ATTRIBUTE_ID);
         attrDescription = toStringz(ATTRIBUTE_DESCRIPTION);
-        descriptionValue = toStringz("Tilix Password");
+        descriptionValue = toStringz("Tilix-NG Password");
         trace("Retrieving secret service");
         createSchema();
         createUI();

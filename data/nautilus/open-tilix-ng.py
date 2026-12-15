@@ -1,6 +1,6 @@
 # -*- coding: UTF-8 -*-
 # This example is contributed by Martin Enlund
-# Example modified for Tilix
+# Example modified for Tilix-NG
 # Shortcuts Provider was inspired by captain nemo extension
 
 from gettext import gettext, textdomain
@@ -21,11 +21,11 @@ if hasattr(Nautilus, "LocationWidgetProvider"):
     from gi.repository import Gtk
 
 
-TERMINAL = shutil.which("tilix")
-TILIX_KEYBINDINGS = "com.gexperts.Tilix.Keybindings"
+TERMINAL = shutil.which("tilix-ng")
+TILIX_KEYBINDINGS = "com.gexperts.TilixNG.Keybindings"
 GSETTINGS_OPEN_TERMINAL = "nautilus-open"
 REMOTE_URI_SCHEME = ['ftp', 'sftp']
-textdomain("tilix")
+textdomain("tilix-ng")
 _ = gettext
 
 def _checkdecode(s):
@@ -116,15 +116,15 @@ class OpenTilixExtension(GObject.GObject, Nautilus.MenuProvider):
             if file_.get_uri_scheme() in REMOTE_URI_SCHEME:
                 uri = _checkdecode(file_.get_uri())
                 item = Nautilus.MenuItem(name='NautilusPython::open_remote_item',
-                                         label=_(u'Open Remote Tilix'),
-                                         tip=_(u'Open Remote Tilix In {}').format(uri))
+                                         label=_(u'Open Remote Tilix-NG'),
+                                         tip=_(u'Open Remote Tilix-NG In {}').format(uri))
                 item.connect('activate', self._menu_activate_cb, file_)
                 items.append(item)
 
             filename = _checkdecode(file_.get_name())
             item = Nautilus.MenuItem(name='NautilusPython::open_file_item',
-                                     label=_(u'Open In Tilix'),
-                                     tip=_(u'Open Tilix In {}').format(filename))
+                                     label=_(u'Open In Tilix-NG'),
+                                     tip=_(u'Open Tilix-NG In {}').format(filename))
             item.connect('activate', self._menu_activate_cb, file_)
             items.append(item)
 
@@ -135,14 +135,14 @@ class OpenTilixExtension(GObject.GObject, Nautilus.MenuProvider):
         items = []
         if file_.get_uri_scheme() in REMOTE_URI_SCHEME:
             item = Nautilus.MenuItem(name='NautilusPython::open_bg_remote_item',
-                                     label=_(u'Open Remote Tilix Here'),
-                                     tip=_(u'Open Remote Tilix In This Directory'))
+                                     label=_(u'Open Remote Tilix-NG Here'),
+                                     tip=_(u'Open Remote Tilix-NG In This Directory'))
             item.connect('activate', self._menu_activate_cb, file_)
             items.append(item)
 
         item = Nautilus.MenuItem(name='NautilusPython::open_bg_file_item',
-                                 label=_(u'Open Tilix Here'),
-                                 tip=_(u'Open Tilix In This Directory'))
+                                 label=_(u'Open Tilix-NG Here'),
+                                 tip=_(u'Open Tilix-NG In This Directory'))
         item.connect('activate', self._menu_background_activate_cb, file_)
         items.append(item)
         return items

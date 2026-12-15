@@ -629,7 +629,7 @@ public:
             // problem by finding their bookmarks gone after a restart
             if (!_saveErrorShown && tilix !is null) {
                 _saveErrorShown = true;
-                showErrorDialog(tilix.getActiveWindow(), format(_("Bookmarks could not be saved to %s, so changes will be lost when Tilix exits.\n\n%s"), filename, e.msg), _("Error Saving Bookmarks"));
+                showErrorDialog(tilix.getActiveWindow(), format(_("Bookmarks could not be saved to %s, so changes will be lost when Tilix-NG exits.\n\n%s"), filename, e.msg), _("Error Saving Bookmarks"));
             }
             return false;
         }

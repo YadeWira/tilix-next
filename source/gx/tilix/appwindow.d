@@ -236,7 +236,7 @@ private:
         if (useTabs) {
             nb.getStyleContext().addClass("tilix-background");
             nb.setScrollable(true);
-            nb.setGroupName("tilix");
+            nb.setGroupName("tilix-ng");
             nb.addOnCreateWindow(&onCreateWindow);
             nb.setCanFocus(false);
         }
@@ -701,7 +701,7 @@ private:
         GMenu mPrefSection = new GMenu();
         mPrefSection.appendItem(new GMenuItem(_("Preferences"), getActionDetailedName(ACTION_PREFIX_APP, ACTION_PREFERENCES)));
         mPrefSection.appendItem(new GMenuItem(_("Keyboard Shortcuts"), getActionDetailedName(ACTION_PREFIX_APP, ACTION_SHORTCUTS)));
-        mPrefSection.append(_("About Tilix"), getActionDetailedName(ACTION_PREFIX_APP, ACTION_ABOUT));
+        mPrefSection.append(_("About Tilix-NG"), getActionDetailedName(ACTION_PREFIX_APP, ACTION_ABOUT));
 
 
         model.appendSection(null, mPrefSection);
@@ -1686,8 +1686,8 @@ public:
         gsSettings.addOnChanged(delegate(string key, GSettings) {
             applyPreference(key);
         });
-        setTitle(_("Tilix"));
-        setIconName("com.gexperts.Tilix");
+        setTitle(_(APPLICATION_NAME));
+        setIconName(APPLICATION_ICON_NAME);
         setWindowStyle();
         loadRecentSessionFileList();
         gsSettings.addOnChanged(delegate(string key, GSettings) {

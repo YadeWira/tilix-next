@@ -1,5 +1,6 @@
 {
     "name": "tilix",
+    "targetName": "tilix-ng",
     "description": "A VTE based terminal emulator for Linux",
     "copyright": "Copyright © 2016, Gerald Nunn",
     "authors": ["Gerald Nunn"],
