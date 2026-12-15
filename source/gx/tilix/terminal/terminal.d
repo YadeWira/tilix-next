@@ -1124,6 +1124,9 @@ private:
      */
     Widget createVTE() {
         vte = new ExtendedVTE();
+        if (checkVTEVersion(VTE_VERSION_SCROLL_UNIT_IS_PIXELS)) {
+            vte.setScrollUnitIsPixels(true);
+        }
         // Basic widget properties
         vte.setHexpand(true);
         vte.setVexpand(true);
