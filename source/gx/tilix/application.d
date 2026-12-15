@@ -793,6 +793,10 @@ public:
         return null;
     }
 
+    bool isPreferencesVisible() {
+        return preferenceDialog !is null && preferenceDialog.getVisible();
+    }
+
     void presentPreferences() {
         tracef("*** Application ID %s",getApplicationId());
 
