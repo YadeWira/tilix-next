@@ -3091,8 +3091,14 @@ private:
         } else {
             args ~= shell;
             if (gsProfile.getBoolean(SETTINGS_PROFILE_LOGIN_SHELL_KEY)) {
-                args ~= format("-%s", shell);
-                flags = flags | GSpawnFlags.FILE_AND_ARGV_ZERO;
+                if (isFlatpak()) {
+                    // The Flatpak host command does not apply argv[0] the
+                    // way FILE_AND_ARGV_ZERO does, so pass -l as an argument.
+                    args ~= "-l";
+                } else {
+                    args ~= format("-%s", shell);
+                    flags = flags | GSpawnFlags.FILE_AND_ARGV_ZERO;
+                }
             }
         }
         string[] envv = ["TILIX_ID=" ~ uuid];
