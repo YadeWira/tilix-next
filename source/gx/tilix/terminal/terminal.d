@@ -3058,7 +3058,20 @@ private:
                 }
             }
         }
-        string[] envv = ["TILIX_ID=" ~ uuid];
+        string[] envv;
+        // A remote invocation sends its environment when it activates the
+        // primary instance. Pass it to the child so extra `VAR=value tilix`
+        // starts see the caller's environment (#35).
+        foreach (entry; overrides.environment) {
+            auto separator = entry.indexOf('=');
+            if (separator <= 0)
+                continue;
+            string name = entry[0 .. separator];
+            if (name == "TILIX_ID" || name == "TILIX_QUAKE" || name == "PWD")
+                continue;
+            envv ~= entry;
+        }
+        envv ~= ["TILIX_ID=" ~ uuid];
         if (tilix.isQuake) {
             envv ~= ["TILIX_QUAKE=1"];
         }

@@ -712,7 +712,7 @@ private:
 public:
 
     this(bool newProcess, string group=null) {
-        ApplicationFlags flags = ApplicationFlags.HANDLES_COMMAND_LINE;
+        ApplicationFlags flags = ApplicationFlags.HANDLES_COMMAND_LINE | ApplicationFlags.SEND_ENVIRONMENT;
         if (newProcess) flags |= ApplicationFlags.NON_UNIQUE;
         //flags |= ApplicationFlags.CAN_OVERRIDE_APP_ID;
         super(APPLICATION_ID, flags);

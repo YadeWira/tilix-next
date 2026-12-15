@@ -71,6 +71,7 @@ private:
     string _terminalUUID;
     string _cwd;
     string _pwd;
+    string[] _environ;
     string _title;
     string _windowStyle;
     Geometry _geometry;
@@ -159,6 +160,8 @@ public:
 
     this(ApplicationCommandLine acl) {
         _cmdLine = acl.getCwd();
+        if (acl.getIsRemote())
+            _environ = acl.getEnviron();
 
         //Declare a string variant type
         GVariantType vts = new GVariantType("s");
@@ -242,6 +245,7 @@ public:
         _terminalUUID.length = 0;
         _cwd.length = 0;
         _pwd.length = 0;
+        _environ.length = 0;
         _windowStyle.length = 0;
         _maximize = false;
         _minimize = false;
@@ -271,6 +275,10 @@ public:
 
     @property string pwd() {
         return _pwd;
+    }
+
+    @property string[] environment() {
+        return _environ;
     }
 
     @property string profileName() {
