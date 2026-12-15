@@ -1197,7 +1197,7 @@ private:
             // Also check that the terminal has been initialized
             // Finally check that the VTE cursor position is greater then 0,0, this is a fix for #425. Not sure why
             // but passing command parameters causes contentschanged signal to fire twice even though there is no change in content.
-            if (terminalInitialized && tilix.testVTEConfig() && gst.currentLocalDirectory.length == 0 && _overrideCommand.length == 0) {
+            if (terminalInitialized && tilix.testVTEConfig() && gst.currentDirectory.length == 0 && _overrideCommand.length == 0) {
                 glong cursorCol, cursorRow;
                 vte.getCursorPosition(cursorCol, cursorRow);
                 //tracef("\trow=%d, column=%d",cursorRow,cursorCol);
@@ -4896,6 +4896,128 @@ struct DragInfo {
 private:
 
 /**
+ * Normalizes a hostname for local/remote comparisons: case-insensitive and
+ * ignoring a trailing dot.
+ */
+private string normalizeHostname(string hostname) {
+    string result = hostname.toLower();
+    if (result.endsWith("."))
+        result = result[0 .. $ - 1];
+    return result;
+}
+
+/**
+ * Returns true when an OSC 7/reported hostname refers to this machine.
+ *
+ * Besides exact case-insensitive matches, short and fully qualified forms
+ * of the local hostname are treated as the same host. "localhost" and
+ * "localhost.localdomain" are always local. See #52.
+ */
+private bool hostnameMatchesLocal(string hostname, const(string)[] localHostnames) {
+    if (hostname.length == 0)
+        return true;
+
+    string reported = normalizeHostname(hostname);
+    if (reported.length == 0)
+        return true;
+    if (reported == "localhost" || reported == "localhost.localdomain")
+        return true;
+
+    string reportedShort = reported;
+    auto reportedDot = reported.indexOf('.');
+    if (reportedDot > 0)
+        reportedShort = reported[0 .. reportedDot];
+
+    foreach (localHostname; localHostnames) {
+        string local = normalizeHostname(localHostname);
+        if (local.length == 0)
+            continue;
+        if (reported == local || reportedShort == local)
+            return true;
+        auto localDot = local.indexOf('.');
+        if (localDot > 0) {
+            string localShort = local[0 .. localDot];
+            if (reported == localShort || reportedShort == localShort)
+                return true;
+        }
+    }
+    return false;
+}
+
+unittest {
+    assert(hostnameMatchesLocal("", ["lord"]));
+    assert(hostnameMatchesLocal("lord", ["lord"]));
+    assert(hostnameMatchesLocal("LORD", ["lord"]));
+    assert(hostnameMatchesLocal("lord.", ["lord"]));
+    assert(hostnameMatchesLocal("lord.example.com", ["lord"]));
+    assert(hostnameMatchesLocal("lord", ["lord.example.com"]));
+    assert(hostnameMatchesLocal("localhost.localdomain", ["fedora"]));
+    assert(!hostnameMatchesLocal("other", ["lord"]));
+    assert(!hostnameMatchesLocal("fedora", ["localhost.localdomain"]));
+}
+
+/**
+ * Best-effort query of systemd-hostnamed for the transient and static
+ * hostnames. On distributions where gethostname() returns the static name
+ * while shells report the transient one in OSC 7, both must be considered
+ * local (e.g. Fedora 33, gnunn1/tilix#1954). Returns an empty array when
+ * systemd-hostnamed is unavailable.
+ */
+private string[] hostnamedHostnameCache;
+private bool hostnamedHostnamesLoaded;
+
+private string[] hostnamedHostnames() {
+    if (hostnamedHostnamesLoaded)
+        return hostnamedHostnameCache;
+    hostnamedHostnamesLoaded = true;
+
+    try {
+        import gio.DBusConnection;
+        import gtkc.glib : g_variant_new;
+
+        DBusConnection connection = DBusConnection.getSync(GBusType.SYSTEM, null);
+        if (connection is null)
+            return hostnamedHostnameCache;
+
+        foreach (property; ["Hostname", "StaticHostname"]) {
+            try {
+                immutable(char)* iface = toStringz("org.freedesktop.hostname1");
+                immutable(char)* prop = toStringz(property);
+                auto parameters = new GVariant(g_variant_new("(ss)", iface, prop), true);
+                GVariant reply = connection.callSync(
+                    "org.freedesktop.hostname1",
+                    "/org/freedesktop/hostname1",
+                    "org.freedesktop.DBus.Properties",
+                    "Get",
+                    parameters,
+                    new GVariantType("(v)"),
+                    GDBusCallFlags.NONE,
+                    500,
+                    null
+                );
+                if (reply is null)
+                    continue;
+                auto value = reply.getChildValue(0);
+                if (value is null)
+                    continue;
+                auto inner = value.getVariant();
+                if (inner is null)
+                    continue;
+                size_t length;
+                string name = inner.getString(length);
+                if (name.length > 0)
+                    hostnamedHostnameCache ~= name;
+            } catch (Exception e) {
+                tracef("Could not query hostnamed property %s: %s", property, e.msg);
+            }
+        }
+    } catch (Exception e) {
+        tracef("Could not connect to system bus for hostnamed: %s", e.msg);
+    }
+    return hostnamedHostnameCache;
+}
+
+/**
  * Struct for remembering terminal state, used to track
  * local and remote (i.e. SSH) states.
  */
@@ -4922,11 +5044,22 @@ private:
     TerminalState local;
     TerminalState remote;
     string _localHostname;
+    string[] _localHostnames;
     string _initialCWD;
     bool _initialized = false;
 
+    bool isLocalHostname(string hostname) {
+        if (hostname.length == 0 || hostnameMatchesLocal(hostname, _localHostnames))
+            return true;
+        auto extra = hostnamedHostnames();
+        if (extra.length == 0)
+            return false;
+        _localHostnames ~= extra;
+        return hostnameMatchesLocal(hostname, _localHostnames);
+    }
+
     void updateHostname(string hostname) {
-        if (hostname.length > 0 && hostname != _localHostname) {
+        if (hostname.length > 0 && !isLocalHostname(hostname)) {
             if (remote.hostname != hostname) {
                 remote.hostname = hostname;
                 remote.username.length = 0;
@@ -4970,6 +5103,7 @@ public:
         char[1024] systemHostname;
         if (gethostname(cast(char*)&systemHostname, 1024) == 0) {
             _localHostname = to!string(cast(char*)&systemHostname);
+            _localHostnames ~= _localHostname;
             trace("Local Hostname: " ~ _localHostname);
         }
         //Initialize the local username so ${username} and profile matching work
@@ -5022,7 +5156,7 @@ public:
 
     void updateState(string hostname, string directory) {
         //Is this a remote host?
-        if (hostname.length > 0 && hostname != localHostname) {
+        if (hostname.length > 0 && !isLocalHostname(hostname)) {
             remote.hostname = hostname;
             remote.directory = directory;
         } else {
