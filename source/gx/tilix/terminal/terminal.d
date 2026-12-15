@@ -2480,25 +2480,17 @@ private:
     // Preferences go here
 private:
 
-    enum VTEColorSet {normal, dim}
-
     RGBA vteFG;
-    RGBA dimFG;
     RGBA vteBG;
     RGBA vteBGClear;
     RGBA vteHighlightFG;
     RGBA vteHighlightBG;
     RGBA vteCursorFG;
     RGBA vteCursorBG;
-    RGBA vteDimBG;
     RGBA[16] vtePalette;
-    RGBA[16] dimPalette;
     RGBA vteBadge;
     RGBA vteBold;
-    RGBA dimBold;
     double dimPercent;
-
-    VTEColorSet currentColorSet = VTEColorSet.normal;
 
     /**
      * CSSProvider to enhance terminal scrollbar
@@ -2512,40 +2504,17 @@ private:
 
     void initColors() {
         vteFG = new RGBA();
-        dimFG = new RGBA();
         vteBG = new RGBA();
         vteHighlightFG = new RGBA();
         vteHighlightBG = new RGBA();
         vteCursorFG = new RGBA();
         vteCursorBG = new RGBA();
-        vteDimBG = new RGBA();
         vteBadge = new RGBA();
         vteBold = new RGBA();
-        dimBold = new RGBA();
 
         vtePalette = new RGBA[16];
-        dimPalette = new RGBA[16];
         for (int i = 0; i < 16; i++) {
             vtePalette[i] = new RGBA();
-            dimPalette[i] = new RGBA();
-        }
-    }
-
-    void dimColor(RGBA original, RGBA dim, double cf) {
-        double r, g, b;
-        adjustColor(cf, original, r, g, b);
-        dim.red = r;
-        dim.green = g;
-        dim.blue = b;
-        dim.alpha = original.alpha;
-    }
-
-    void updateDimColors() {
-        double cf = (vteBG.red + vteBG.green + vteBG.blue > 1.5)?dimPercent:-dimPercent;
-        dimColor(vteFG, dimFG, cf);
-        dimColor(vteBold, dimBold, cf);
-        foreach(i, color; vtePalette) {
-            dimColor(color, dimPalette[i], cf);
         }
     }
 
@@ -2557,22 +2526,12 @@ private:
         }
     }
 
-    void setVTEColors(bool force = false) {
-        // Determine colorset needed and only set if different
-        VTEColorSet desired = (isTerminalWidgetFocused() || dimPercent == 0)? VTEColorSet.normal: VTEColorSet.dim;
-        if (desired == currentColorSet && !force) return;
-
-//        tracef("vteBGUsed: %f, %f, %f, %f", vteBG.red, vteBG.green, vteBG.blue, vteBG.alpha);
-        if (isTerminalWidgetFocused() || dimPercent == 0) {
-//            tracef("vteFG: %f, %f, %f", vteFG.red, vteFG.green, vteFG.blue);
-            vte.setColors(vteFG, vteBG, vtePalette);
-            setBoldColor(vteBold);
-            currentColorSet = VTEColorSet.normal;
-        } else {
-//            tracef("dimFG: %f, %f, %f", dimFG.red, dimFG.green, dimFG.blue);
-            vte.setColors(dimFG, vteBG, dimPalette);
-            setBoldColor(dimBold);
-            currentColorSet = VTEColorSet.dim;
+    void setVTEColors() {
+        vte.setColors(vteFG, vteBG, vtePalette);
+        setBoldColor(vteBold);
+        if (dimPercent > 0) {
+            // Repaint with the new focus state so the dim overlay is updated
+            vte.queueDraw();
         }
         applySecondaryColorPreferences();
     }
@@ -2623,8 +2582,7 @@ private:
                 }
             }
             dimPercent = to!double(gsProfile.getInt(SETTINGS_PROFILE_DIM_TRANSPARENCY_KEY)) / 100.0;
-            updateDimColors();
-            setVTEColors(true);
+            setVTEColors();
 
             // Enhance scrollbar for supported themes, requires a theme specific css file in
             // tilix resources
@@ -2648,8 +2606,7 @@ private:
             if (!vteBold.parse(boldColor)) {
                 error("Parsing Bold color failed");
             }
-            updateDimColors();
-            setVTEColors(true);
+            setVTEColors();
             break;
         case SETTINGS_PROFILE_USE_HIGHLIGHT_COLOR_KEY, SETTINGS_PROFILE_HIGHLIGHT_FG_COLOR_KEY, SETTINGS_PROFILE_HIGHLIGHT_BG_COLOR_KEY:
             if (gsProfile.getBoolean(SETTINGS_PROFILE_USE_HIGHLIGHT_COLOR_KEY)) {
@@ -3980,19 +3937,41 @@ private:
 
     enum STROKE_WIDTH = 4;
 
-    //Draw the drag hint if dragging is occurring
+    /**
+     * Whether the terminal should be dimmed because it (or its window) is not
+     * focused. Popovers owned by this terminal keep it visible.
+     */
+    bool shouldDimTerminal() {
+        if (dimPercent <= 0)
+            return false;
+        Window window = cast(Window) getToplevel();
+        bool windowActive = (window is null) ? false : window.isActive();
+        if (!windowActive)
+            return true;
+        if (isTerminalWidgetFocused())
+            return false;
+        if (pmContext !is null && pmContext.isVisible())
+            return false;
+        if (mbTitle !is null && mbTitle.getPopover() !is null && mbTitle.getPopover().isVisible())
+            return false;
+        return true;
+    }
+
+    //Draw the unfocused dim overlay and the drag hint if dragging is occurring
     bool onVTEDraw(Scoped!Context cr, Widget widget) {
-        /*
-        if (dimPercent > 0) {
-            Window window = cast(Window) getToplevel();
-            bool windowActive = (window is null)?false:window.isActive();
-            if (!windowActive || (!vte.isFocus() && !rFind.isSearchEntryFocus() && !pmContext.isVisible() && !mbTitle.getPopover().isVisible())) {
-                cr.setSourceRgba(vteDimBG.red, vteDimBG.green, vteDimBG.blue, dimPercent);
-                cr.setOperator(cairo_operator_t.ATOP);
-                cr.paint();
-            }
+        if (shouldDimTerminal()) {
+            // Blend towards the terminal background in the draw handler so
+            // truecolor text and OSC 4/256 palette colors are dimmed too.
+            // ATOP preserves the background transparency.
+            RGBA bg = vteBG;
+            if (isVTEBackgroundDrawEnabled() && checkVTEVersion(VTE_VERSION_BACKGROUND_GET_COLOR) && drawBG !is null)
+                bg = drawBG;
+            cr.save();
+            cr.setSourceRgba(bg.red, bg.green, bg.blue, dimPercent);
+            cr.setOperator(cairo_operator_t.ATOP);
+            cr.paint();
+            cr.restore();
         }
-        */
         //Dragging happening?
         if (!dragInfo.isDragActive)
             return false;
