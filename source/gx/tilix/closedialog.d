@@ -80,12 +80,19 @@ private:
     void createUI() {
         // Create icons
         IconTheme iconTheme = new IconTheme();
-        IconInfo iconInfo = iconTheme.lookupIcon("utilities-terminal", 16, cast(IconLookupFlags) 0);
-        if (iconInfo !is null) {
-            pbTerminal = iconInfo.loadIcon();
-            tracef("Pixbuf width,height = %d,%d", pbTerminal.getWidth(), pbTerminal.getHeight());
-        } else {
-            warning("Could not load icon for 'utilities-terminal'");
+        try {
+            IconInfo iconInfo = iconTheme.lookupIcon("utilities-terminal", 16, cast(IconLookupFlags) 0);
+            if (iconInfo !is null) {
+                pbTerminal = iconInfo.loadIcon();
+            }
+            if (pbTerminal !is null) {
+                tracef("Pixbuf width,height = %d,%d", pbTerminal.getWidth(), pbTerminal.getHeight());
+            } else {
+                warning("Could not load icon for 'utilities-terminal'");
+            }
+        } catch (Exception e) {
+            warning(format("Could not load icon for 'utilities-terminal': %s", e.msg));
+            pbTerminal = null;
         }
         setAllMargins(getContentArea(), 18);
         Box box = new Box(Orientation.VERTICAL, 6);

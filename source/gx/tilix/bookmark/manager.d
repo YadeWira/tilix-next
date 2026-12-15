@@ -689,9 +689,18 @@ Pixbuf[] getBookmarkIcons(Widget widget) {
         return [null, null, null, null];
     }
     foreach(name; names) {
-        IconInfo iconInfo = iconTheme.lookupIcon(name, 16, IconLookupFlags.GENERIC_FALLBACK);
-        bool wasSymbolic;
-        icons ~= iconInfo.loadSymbolic(fg, null, null, null, wasSymbolic);
+        try {
+            IconInfo iconInfo = iconTheme.lookupIcon(name, 16, IconLookupFlags.GENERIC_FALLBACK);
+            if (iconInfo is null) {
+                icons ~= null;
+                continue;
+            }
+            bool wasSymbolic;
+            icons ~= iconInfo.loadSymbolic(fg, null, null, null, wasSymbolic);
+        } catch (Exception e) {
+            warning(format("Could not load icon '%s' from the icon theme: %s", name, e.msg));
+            icons ~= null;
+        }
     }
     bmIcons = icons;
     return icons;
