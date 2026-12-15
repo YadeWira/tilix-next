@@ -530,7 +530,7 @@ private:
                     setColorScheme(scheme);
                 }
             }
-            btnExport.setSensitive(cb.getActive() == schemes.length);
+            updateExportButton();
         });
 
         btnExport = new Button(_("Export"));
@@ -877,6 +877,14 @@ private:
         } finally {
             Signals.handlerUnblock(cbScheme, schemeOnChangedHandle);
         }
+        updateExportButton();
+    }
+
+    /**
+     * Enables the export button only when the Custom scheme is selected.
+     */
+    void updateExportButton() {
+        btnExport.setSensitive(cbScheme.getActive() == schemes.length);
     }
 
     /**
