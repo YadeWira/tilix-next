@@ -560,6 +560,8 @@ private:
         // If terminal is not null, its from this session. If it
         // is null then dropped from a different session, maybe different window
         if (src !is null) {
+            if (maximizedInfo.isMaximized && maximizedInfo.terminal == src)
+                restoreTerminal(src);
             unparentTerminal(src);
         } else {
             trace("Moving terminal from different session");
@@ -700,6 +702,7 @@ private:
         trace("Switching stack to maximized page");
         terminal.show();
         setVisibleChild(stackMaximized);
+        terminal.setWindowState(TerminalWindowState.MAXIMIZED);
         notifySessionStateChange(SessionStateChange.TERMINAL_MAXIMIZED);
         return true;
     }
@@ -738,6 +741,7 @@ private:
         maximizedInfo.parent = null;
         maximizedInfo.terminal = null;
         setVisibleChild(stackGroup);
+        terminal.setWindowState(TerminalWindowState.NORMAL);
         notifySessionStateChange(SessionStateChange.TERMINAL_RESTORED);
         return true;
     }

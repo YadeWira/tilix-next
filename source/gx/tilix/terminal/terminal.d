@@ -4258,6 +4258,17 @@ public:
     }
 
     /**
+     * Updates the tracked window state without requesting another change.
+     * Used by the session when it restores or re-maximizes a terminal directly.
+     */
+    void setWindowState(TerminalWindowState state) {
+        if (terminalWindowState != state) {
+            terminalWindowState = state;
+            updateActions();
+        }
+    }
+
+    /**
      * Maximizes or restores terminal by requesting
      * state change from container.
      */
