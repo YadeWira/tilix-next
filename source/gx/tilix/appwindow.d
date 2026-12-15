@@ -1406,7 +1406,7 @@ private:
         // Calculate Height and offset for bottom positioning
         int height = to!int(rect.height * heightPercent);
         if (!wayland && heightPercent < 1 && gsSettings.getString(SETTINGS_QUAKE_WINDOW_POSITION_KEY)==SETTINGS_QUAKE_WINDOW_POSITION_VALUES[1]) {
-            rect.y = rect.height - height;
+            rect.y = rect.y + rect.height - height;
         }
         rect.height = height;
 
