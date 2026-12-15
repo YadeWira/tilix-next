@@ -891,6 +891,7 @@ private:
                 pdm.showAll();
                 int response = pdm.run();
                 if (vte is null) return;
+                vte.grabFocus();
                 if (response == ResponseType.APPLY) {
                     string password = pdm.password;
                     vte.feedChild(password);
