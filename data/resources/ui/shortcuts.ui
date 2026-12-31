@@ -486,6 +486,18 @@
               </object>
             </child>
             <child>
+              <object class="GtkShortcutsShortcut" id ="terminal-scroll-top">
+                <property name="visible">1</property>
+                <property name="title" translatable="yes" context="shortcut window">Scroll to the beginning</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut" id ="terminal-scroll-bottom">
+                <property name="visible">1</property>
+                <property name="title" translatable="yes" context="shortcut window">Scroll to the end</property>
+              </object>
+            </child>
+            <child>
               <object class="GtkShortcutsShortcut" id ="terminal-page-up">
                 <property name="visible">1</property>
                 <property name="title" translatable="yes" context="shortcut window">Page up</property>

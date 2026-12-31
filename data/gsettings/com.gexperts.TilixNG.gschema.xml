@@ -1271,6 +1271,14 @@
       <default>'&lt;Ctrl&gt;&lt;Shift&gt;Up'</default>
       <summary>Keyboard shortcut to scroll up</summary>
     </key>
+    <key name="terminal-scroll-top" type="s">
+      <default>'disabled'</default>
+      <summary>Keyboard shortcut to scroll to the beginning</summary>
+    </key>
+    <key name="terminal-scroll-bottom" type="s">
+      <default>'disabled'</default>
+      <summary>Keyboard shortcut to scroll to the end</summary>
+    </key>
     <key name="terminal-scroll-down" type="s">
       <default>'&lt;Ctrl&gt;&lt;Shift&gt;Down'</default>
       <summary>Keyboard shortcut to scroll down</summary>
