@@ -781,12 +781,18 @@ private:
 
     void addSession(Session session) {
         int index;
-        if (!useTabs) {
-            index = nb.appendPage(session, session.name);
-        } else {
-            SessionTabLabel label = new SessionTabLabel(nb.getTabPos, session.displayName, session);
-            index = nb.appendPage(session, label);
+        // A position of -1 appends the page
+        int position = -1;
+        if (gsSettings.getBoolean(SETTINGS_NEW_SESSION_AFTER_CURRENT_KEY) && nb.getNPages() > 0) {
+            position = nb.getCurrentPage() + 1;
         }
+        Widget label;
+        if (!useTabs) {
+            label = new Label(session.name);
+        } else {
+            label = new SessionTabLabel(nb.getTabPos, session.displayName, session);
+        }
+        index = nb.insertPage(session, label, position);
         nb.showAll();
         nb.setCurrentPage(index);
         updateUIState();

@@ -235,6 +235,11 @@
       <summary>Whether splitters use a narrow (default) or wide handle</summary>
       <description>If true, splitters between terminals use a wide handle. Only supported in GTK 2.16 and later.</description>
     </key>
+    <key name="new-session-after-current" type="b">
+      <default>false</default>
+      <summary>Whether new sessions open next to the current one</summary>
+      <description>If true, a new session is inserted after the current session instead of at the end.</description>
+    </key>
     <key name="close-with-last-session" type="b">
       <default>true</default>
       <summary>Whether the window should close when the last session is closed</summary>

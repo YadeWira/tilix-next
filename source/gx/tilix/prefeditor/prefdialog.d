@@ -1575,6 +1575,10 @@ private:
         bh.bind(SETTINGS_CLOSE_WITH_LAST_SESSION_KEY, cbCloseWithLastSession, "active", GSettingsBindFlags.DEFAULT);
         add(cbCloseWithLastSession);
 
+        CheckButton cbAfterCurrent = new CheckButton(_("Open new sessions next to the current one"));
+        bh.bind(SETTINGS_NEW_SESSION_AFTER_CURRENT_KEY, cbAfterCurrent, "active", GSettingsBindFlags.DEFAULT);
+        add(cbAfterCurrent);
+
         // Save window state (maximized, minimized, fullscreen) between invocations
         CheckButton cbWindowSaveState = new CheckButton(_("Save and restore window state"));
         bh.bind(SETTINGS_WINDOW_SAVE_STATE_KEY, cbWindowSaveState, "active", GSettingsBindFlags.DEFAULT);
