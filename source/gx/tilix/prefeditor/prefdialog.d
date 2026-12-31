@@ -1299,6 +1299,13 @@ class AppearancePreferences: Box {
                 add(cbWideHandle);
             }
 
+            Box bPadding = new Box(Orientation.HORIZONTAL, 6);
+            bPadding.add(new Label(_("Padding around the terminal")));
+            SpinButton sbPadding = new SpinButton(0, 64, 1);
+            bh.bind(SETTINGS_TERMINAL_PADDING_KEY, sbPadding, "value", GSettingsBindFlags.DEFAULT);
+            bPadding.add(sbPadding);
+            add(bPadding);
+
             CheckButton cbRightSidebar = new CheckButton(_("Place the sidebar on the right"));
             bh.bind(SETTINGS_SIDEBAR_RIGHT, cbRightSidebar, "active", GSettingsBindFlags.DEFAULT);
             add(cbRightSidebar);

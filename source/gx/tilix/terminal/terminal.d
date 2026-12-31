@@ -357,6 +357,7 @@ private:
     gulong[] vteHandlers;
     Overlay terminalOverlay;
     ScrolledWindow sw;
+    CssProvider cssPadding;
     Scrollbar sb;
 
     GPid gpid = 0;
@@ -2724,6 +2725,9 @@ private:
         case SETTINGS_AUTO_HIDE_MOUSE_KEY:
             vte.setMouseAutohide(gsSettings.getBoolean(SETTINGS_AUTO_HIDE_MOUSE_KEY));
             break;
+        case SETTINGS_TERMINAL_PADDING_KEY:
+            applyPadding();
+            break;
         case SETTINGS_TERMINAL_TITLE_STYLE_KEY:
             string value = gsSettings.getString(SETTINGS_TERMINAL_TITLE_STYLE_KEY);
             if (value == SETTINGS_TERMINAL_TITLE_STYLE_VALUE_SMALL) {
@@ -2847,6 +2851,7 @@ private:
             SETTINGS_PROFILE_FONT_KEY,
             SETTINGS_PROFILE_TITLE_KEY,
             SETTINGS_TERMINAL_TITLE_STYLE_KEY, SETTINGS_AUTO_HIDE_MOUSE_KEY,
+            SETTINGS_TERMINAL_PADDING_KEY,
             SETTINGS_PROFILE_USE_CURSOR_COLOR_KEY,
             SETTINGS_PROFILE_USE_HIGHLIGHT_COLOR_KEY,
             SETTINGS_ALL_CUSTOM_HYPERLINK_KEY,
@@ -2871,6 +2876,14 @@ private:
         foreach (key; keys) {
             applyPreference(key);
         }
+    }
+
+    void applyPadding() {
+        if (cssPadding is null) {
+            cssPadding = new CssProvider();
+            vte.getStyleContext().addProvider(cssPadding, STYLE_PROVIDER_PRIORITY_APPLICATION);
+        }
+        cssPadding.loadFromData(format("vte-terminal { padding: %dpx; }", gsSettings.getInt(SETTINGS_TERMINAL_PADDING_KEY)));
     }
 
     VteTextBlinkMode getTextBlinkMode(string mode) {
