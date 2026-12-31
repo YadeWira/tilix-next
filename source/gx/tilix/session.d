@@ -1214,6 +1214,10 @@ public:
      * This is public because the window can use it to resolve these variables
      * for the active terminal for it's own name shown in the sidebar.
      */
+    @property size_t terminalCount() {
+        return terminals.length;
+    }
+
     string getDisplayText(string text) {
         string result = text;
         result = result.replace(VARIABLE_TERMINAL_COUNT, to!string(terminals.length));

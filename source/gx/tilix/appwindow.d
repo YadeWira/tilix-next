@@ -752,7 +752,7 @@ private:
 
         if (useTabs) {
             SessionTabLabel label = cast(SessionTabLabel) nb.getTabLabel(page);
-            label.onCloseClicked.connect(&closeSession);
+            label.onCloseClicked.connect(&onTabCloseClicked);
             nb.setTabReorderable(session, true);
             nb.setTabDetachable(session, true);
         }
@@ -836,13 +836,9 @@ private:
         if (sessionUUID.length > 0) {
             Session session = getSession(sessionUUID);
             if (session !is null) {
-                ProcessInformation pi = session.getProcessInformation();
-                if (pi.children.length > 0) {
-                    bool canClose = promptCanCloseProcesses(gsSettings, this, pi);
-                    if (!canClose) {
-                        result.addResult(false);
-                        return;
-                    }
+                if (!confirmCloseSession(session)) {
+                    result.addResult(false);
+                    return;
                 }
                 closeSession(session);
                 result.addResult(true);
@@ -853,12 +849,34 @@ private:
         return;
     }
 
+    /**
+     * Ask the user before closing a session. The process dialog already asks,
+     * so the terminal count prompt is only shown when no process is running.
+     */
+    bool confirmCloseSession(Session session) {
+        ProcessInformation pi = session.getProcessInformation();
+        if (pi.children.length > 0 && gsSettings.getBoolean(SETTINGS_PROMPT_ON_CLOSE_PROCESS_KEY)) {
+            return promptCanCloseProcesses(gsSettings, this, pi);
+        }
+        if (session.terminalCount > 1 && gsSettings.getBoolean(SETTINGS_PROMPT_ON_CLOSE_SESSION_KEY)) {
+            return showConfirmDialog(this, format(_("This session has %d terminals, close it anyway?"), session.terminalCount),
+                    gsSettings, SETTINGS_PROMPT_ON_CLOSE_SESSION_KEY);
+        }
+        return true;
+    }
+
+    void onTabCloseClicked(Session session) {
+        if (confirmCloseSession(session)) {
+            closeSession(session);
+        }
+    }
+
     void closeSession(Session session) {
         //remove session reference from label
         if (useTabs) {
             SessionTabLabel label = cast(SessionTabLabel) nb.getTabLabel(session);
             if (label !is null) {
-                label.onCloseClicked.disconnect(&closeSession);
+                label.onCloseClicked.disconnect(&onTabCloseClicked);
                 label.clear();
             }
         }
@@ -996,7 +1014,7 @@ private:
         trace("Detaching tab, create new window");
         SessionTabLabel label = cast(SessionTabLabel) nb.getTabLabel(page);
         if (label !is null) {
-            label.onCloseClicked.disconnect(&closeSession);
+            label.onCloseClicked.disconnect(&onTabCloseClicked);
         }
         AppWindow window = cloneWindow();
         window.move(x, y);

@@ -1545,6 +1545,10 @@ private:
         bh.bind(SETTINGS_PROMPT_ON_CLOSE_KEY, cbPromptClose, "active", GSettingsBindFlags.DEFAULT);
         add(cbPromptClose);
 
+        CheckButton cbPromptSession = new CheckButton(_("Prompt when closing a session with several terminals"));
+        bh.bind(SETTINGS_PROMPT_ON_CLOSE_SESSION_KEY, cbPromptSession, "active", GSettingsBindFlags.DEFAULT);
+        add(cbPromptSession);
+
         //Focus follows the mouse
         CheckButton cbFocusMouse = new CheckButton(_("Focus a terminal when the mouse moves over it"));
         bh.bind(SETTINGS_TERMINAL_FOCUS_FOLLOWS_MOUSE_KEY, cbFocusMouse, "active", GSettingsBindFlags.DEFAULT);
