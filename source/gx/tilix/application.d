@@ -527,13 +527,14 @@ private:
     }
 
     void setShortcut(string actionName, string shortcut) {
-        if (shortcut == SHORTCUT_DISABLED) {
+        string[] accels = splitShortcut(shortcut);
+        if (accels.length == 0) {
             char** tmp = (new char*[1]).ptr;
             tmp[0] = cast(char*) '\0';
             gtk_application_set_accels_for_action(gtkApplication, Str.toStringz(actionName), tmp);
             trace("Removing accelerator");
         } else {
-            setAccelsForAction(actionName, [shortcut]);
+            setAccelsForAction(actionName, accels);
         }
     }
 
