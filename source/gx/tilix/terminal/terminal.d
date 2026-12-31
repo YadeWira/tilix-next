@@ -2314,6 +2314,15 @@ private:
                     return true;
 
                 widget.grabFocus();
+                if (gsSettings.getBoolean(SETTINGS_PASTE_ON_RIGHT_CLICK_KEY) &&
+                        !(event.button.state & (GdkModifierType.SHIFT_MASK | GdkModifierType.CONTROL_MASK | GdkModifierType.MOD1_MASK))) {
+                    if (gsSettings.getBoolean(SETTINGS_PASTE_ADVANCED_DEFAULT_KEY)) {
+                        advancedPaste(GDK_SELECTION_CLIPBOARD);
+                    } else {
+                        paste(GDK_SELECTION_CLIPBOARD);
+                    }
+                    return true;
+                }
                 showContextPopover(event);
                 return true;
             case MouseButton.MIDDLE:

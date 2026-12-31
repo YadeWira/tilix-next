@@ -1637,6 +1637,10 @@ private:
         bh.bind(SETTINGS_STRIP_TRAILING_WHITESPACE, cbStripTrailing, "active", GSettingsBindFlags.DEFAULT);
         add(cbStripTrailing);
 
+        CheckButton cbRightPaste = new CheckButton(_("Paste with right click (Shift+right click opens the menu)"));
+        bh.bind(SETTINGS_PASTE_ON_RIGHT_CLICK_KEY, cbRightPaste, "active", GSettingsBindFlags.DEFAULT);
+        add(cbRightPaste);
+
         //Copy on Select
         CheckButton cbCopyOnSelect = new CheckButton(_("Automatically copy text to clipboard when selecting"));
         bh.bind(SETTINGS_COPY_ON_SELECT_KEY, cbCopyOnSelect, "active", GSettingsBindFlags.DEFAULT);
