@@ -1150,6 +1150,17 @@ private:
         if (checkVTEVersion(VTE_VERSION_HYPERLINK)) {
             vte.setAllowHyperlink(true);
         }
+        if (checkVTEVersion(VTE_VERSION_HYPERLINK)) {
+            // Show the target of OSC 8 links, the visible text need not match it
+            vteHandlers ~= vte.addOnHyperlinkHoverUriChanged(delegate(string uri, GdkRectangle*, VTE) {
+                if (vte is null) return;
+                if (uri.length > 0) {
+                    vte.setTooltipText(uri);
+                } else {
+                    vte.setHasTooltip(false);
+                }
+            });
+        }
         //Event handlers
         vteHandlers ~= vte.addOnChildExited(&onTerminalChildExited);
         vte.addOnBell(delegate(VTE) {
