@@ -137,6 +137,7 @@ private:
     enum ACTION_SESSION_TERMINAL_X = "switch-to-terminal-";
     enum ACTION_RESIZE_TERMINAL_DIRECTION = "resize-terminal-";
     enum ACTION_SESSION_SAVE = "save";
+    enum ACTION_SESSION_ROTATE = "rotate";
     enum ACTION_SESSION_SAVE_AS = "save-as";
     enum ACTION_SESSION_OPEN = "open";
     enum ACTION_SESSION_SYNC_INPUT = "synchronize-input";
@@ -590,6 +591,11 @@ private:
             onUserSessionClose(getCurrentSession().uuid, results);
         });
 
+        //Rotate Layout
+        registerActionWithSettings(sessionActions, ACTION_PREFIX, ACTION_SESSION_ROTATE, gsShortcuts, delegate(GVariant, SimpleAction) {
+            getCurrentSession().rotateLayout();
+        });
+
         //Load Session
         registerActionWithSettings(sessionActions, ACTION_PREFIX, ACTION_SESSION_OPEN, gsShortcuts, delegate(GVariant, SimpleAction) { loadSession(); });
 
@@ -696,6 +702,7 @@ private:
         GMenu mSessionSection = new GMenu();
         mSessionSection.appendItem(new GMenuItem(_("Name…"), getActionDetailedName(ACTION_PREFIX, ACTION_SESSION_NAME)));
         mSessionSection.appendItem(new GMenuItem(_("Synchronize Input"), getActionDetailedName(ACTION_PREFIX, ACTION_SESSION_SYNC_INPUT)));
+        mSessionSection.appendItem(new GMenuItem(_("Rotate Layout"), getActionDetailedName(ACTION_PREFIX, ACTION_SESSION_ROTATE)));
         model.appendSection(null, mSessionSection);
 
         GMenu mPrefSection = new GMenu();

@@ -1015,6 +1015,10 @@
       <default>'&lt;Shift&gt;&lt;Ctrl&gt;o'</default>
       <summary>Keyboard shortcut to open a previously saved session</summary>
     </key>
+    <key name="session-rotate" type="s">
+      <default>'disabled'</default>
+      <summary>Keyboard shortcut: Rotate the layout</summary>
+    </key>
     <key name="session-save" type="s">
       <default>'&lt;Shift&gt;&lt;Ctrl&gt;s'</default>
       <summary>Keyboard shortcut to save the current session</summary>

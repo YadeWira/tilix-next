@@ -1508,6 +1508,42 @@ public:
     }
 
     /**
+     * Rotate the whole layout a quarter turn clockwise. Side by side panes
+     * become stacked, and stacked panes become side by side with the top one
+     * on the right.
+     */
+    void rotateLayout() {
+        restoreMaximized();
+        TerminalPaned[] panes = gx.gtk.util.getChildren!TerminalPaned(groupChild, true);
+        // Read every ratio before the first change invalidates the allocations
+        foreach (paned; panes) {
+            paned.updateRatio();
+        }
+        foreach (paned; panes) {
+            if (paned.getOrientation() == Orientation.HORIZONTAL) {
+                paned.setOrientation(Orientation.VERTICAL);
+            } else {
+                Widget first = paned.getChild1();
+                Widget second = paned.getChild2();
+                paned.remove(first);
+                paned.remove(second);
+                paned.pack1(second, PANED_RESIZE_MODE, PANED_SHRINK_MODE);
+                paned.pack2(first, PANED_RESIZE_MODE, PANED_SHRINK_MODE);
+                paned.ratio = 1.0 - paned.ratio;
+                paned.setOrientation(Orientation.HORIZONTAL);
+            }
+            paned.ignoreRatio = false;
+        }
+        foreach (paned; panes) {
+            paned.updatePosition(true);
+        }
+        showAll();
+        if (currentTerminal !is null) {
+            currentTerminal.focusTerminal();
+        }
+    }
+
+    /**
      * Adds a new terminal to the currently focused terminal
      */
     void addTerminal(Orientation orientation) {
