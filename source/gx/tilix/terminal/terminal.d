@@ -1162,6 +1162,7 @@ private:
             } else {
                 deferShowBell = true;
             }
+            notifyBell();
         });
 
         vteHandlers ~= vte.addOnWindowTitleChanged(delegate(VTE terminal) {
@@ -1718,6 +1719,20 @@ private:
      */
     bool isPasteUnsafe(string text) {
         return (text.indexOf("sudo") > -1) && (text.indexOf("\n") > -1);
+    }
+
+    /**
+     * Send a desktop notification for a bell the user cannot see.
+     */
+    void notifyBell() {
+        if (!gsSettings.getBoolean(SETTINGS_NOTIFY_ON_BELL_KEY)) return;
+        Window window = cast(Window) getToplevel();
+        if (window !is null && window.isActive() && vte.getMapped()) return;
+
+        GNotification n = new GNotification(_("Terminal bell"));
+        n.setBody(getDisplayText(VARIABLE_TERMINAL_TITLE));
+        // Using the terminal UUID as ID replaces the previous one instead of stacking
+        tilix.sendNotification("bell-" ~ uuid, n);
     }
 
     void advancedPaste(GdkAtom source) {

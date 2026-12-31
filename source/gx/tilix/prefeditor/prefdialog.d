@@ -1590,6 +1590,10 @@ private:
         bh.bind(SETTINGS_NEW_SESSION_AFTER_CURRENT_KEY, cbAfterCurrent, "active", GSettingsBindFlags.DEFAULT);
         add(cbAfterCurrent);
 
+        CheckButton cbNotifyBell = new CheckButton(_("Send desktop notification on terminal bell"));
+        bh.bind(SETTINGS_NOTIFY_ON_BELL_KEY, cbNotifyBell, "active", GSettingsBindFlags.DEFAULT);
+        add(cbNotifyBell);
+
         // Save window state (maximized, minimized, fullscreen) between invocations
         CheckButton cbWindowSaveState = new CheckButton(_("Save and restore window state"));
         bh.bind(SETTINGS_WINDOW_SAVE_STATE_KEY, cbWindowSaveState, "active", GSettingsBindFlags.DEFAULT);

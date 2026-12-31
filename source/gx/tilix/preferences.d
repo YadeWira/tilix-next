@@ -67,6 +67,7 @@ enum SETTINGS_AUTO_HIDE_MOUSE_KEY = "auto-hide-mouse";
 enum SETTINGS_PROMPT_ON_NEW_SESSION_KEY = "prompt-on-new-session";
 enum SETTINGS_ENABLE_TRANSPARENCY_KEY = "enable-transparency";
 enum SETTINGS_CLOSE_WITH_LAST_SESSION_KEY = "close-with-last-session";
+enum SETTINGS_NOTIFY_ON_BELL_KEY = "notify-on-bell";
 enum SETTINGS_TERMINAL_PADDING_KEY = "terminal-padding";
 enum SETTINGS_COPY_STRIP_TRAILING_WHITESPACE_KEY = "copy-strip-trailing-whitespace";
 enum SETTINGS_PASTE_ON_RIGHT_CLICK_KEY = "paste-on-right-click";
