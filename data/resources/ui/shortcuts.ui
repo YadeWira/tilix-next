@@ -166,6 +166,24 @@
               </object>
             </child>
             <child>
+              <object class="GtkShortcutsShortcut" id ="session-move-to-next-session">
+                <property name="visible">1</property>
+                <property name="title" translatable="yes" context="shortcut window">Move terminal to the next session</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut" id ="session-move-to-previous-session">
+                <property name="visible">1</property>
+                <property name="title" translatable="yes" context="shortcut window">Move terminal to the previous session</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut" id ="session-move-to-new-session">
+                <property name="visible">1</property>
+                <property name="title" translatable="yes" context="shortcut window">Move terminal to a new session</property>
+              </object>
+            </child>
+            <child>
               <object class="GtkShortcutsShortcut" id ="session-save">
                 <property name="visible">1</property>
                 <property name="title" translatable="yes" context="shortcut window">Save the current session</property>

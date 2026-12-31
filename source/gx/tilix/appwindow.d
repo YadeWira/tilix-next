@@ -137,6 +137,9 @@ private:
     enum ACTION_SESSION_TERMINAL_X = "switch-to-terminal-";
     enum ACTION_RESIZE_TERMINAL_DIRECTION = "resize-terminal-";
     enum ACTION_SESSION_SAVE = "save";
+    enum ACTION_SESSION_MOVE_NEXT = "move-to-next-session";
+    enum ACTION_SESSION_MOVE_PREVIOUS = "move-to-previous-session";
+    enum ACTION_SESSION_MOVE_NEW = "move-to-new-session";
     enum ACTION_SESSION_ROTATE = "rotate";
     enum ACTION_SESSION_SAVE_AS = "save-as";
     enum ACTION_SESSION_OPEN = "open";
@@ -596,6 +599,17 @@ private:
             getCurrentSession().rotateLayout();
         });
 
+        //Move the active terminal between sessions
+        registerActionWithSettings(sessionActions, ACTION_PREFIX, ACTION_SESSION_MOVE_NEXT, gsShortcuts, delegate(GVariant, SimpleAction) {
+            moveTerminalToSession(1);
+        });
+        registerActionWithSettings(sessionActions, ACTION_PREFIX, ACTION_SESSION_MOVE_PREVIOUS, gsShortcuts, delegate(GVariant, SimpleAction) {
+            moveTerminalToSession(-1);
+        });
+        registerActionWithSettings(sessionActions, ACTION_PREFIX, ACTION_SESSION_MOVE_NEW, gsShortcuts, delegate(GVariant, SimpleAction) {
+            moveTerminalToNewSession();
+        });
+
         //Load Session
         registerActionWithSettings(sessionActions, ACTION_PREFIX, ACTION_SESSION_OPEN, gsShortcuts, delegate(GVariant, SimpleAction) { loadSession(); });
 
@@ -704,6 +718,12 @@ private:
         mSessionSection.appendItem(new GMenuItem(_("Synchronize Input"), getActionDetailedName(ACTION_PREFIX, ACTION_SESSION_SYNC_INPUT)));
         mSessionSection.appendItem(new GMenuItem(_("Rotate Layout"), getActionDetailedName(ACTION_PREFIX, ACTION_SESSION_ROTATE)));
         model.appendSection(null, mSessionSection);
+
+        GMenu mMoveSection = new GMenu();
+        mMoveSection.appendItem(new GMenuItem(_("Move Terminal to Next Session"), getActionDetailedName(ACTION_PREFIX, ACTION_SESSION_MOVE_NEXT)));
+        mMoveSection.appendItem(new GMenuItem(_("Move Terminal to Previous Session"), getActionDetailedName(ACTION_PREFIX, ACTION_SESSION_MOVE_PREVIOUS)));
+        mMoveSection.appendItem(new GMenuItem(_("Move Terminal to New Session"), getActionDetailedName(ACTION_PREFIX, ACTION_SESSION_MOVE_NEW)));
+        model.appendSection(null, mMoveSection);
 
         GMenu mPrefSection = new GMenu();
         mPrefSection.appendItem(new GMenuItem(_("Preferences"), getActionDetailedName(ACTION_PREFIX_APP, ACTION_PREFERENCES)));
@@ -922,6 +942,34 @@ private:
         if (uuid) {
             activateSession(uuid);
         }
+    }
+
+    /**
+     * Move the active terminal into the session offset places away, wrapping
+     * around at the ends.
+     */
+    void moveTerminalToSession(int offset) {
+        int count = nb.getNPages();
+        if (count < 2) return;
+        Session source = getCurrentSession();
+        Session target = getSession((nb.getCurrentPage() + offset + count) % count);
+        auto terminal = source.takeActiveTerminal();
+        if (terminal is null) return;
+        // Show the target first so the terminal is split with its real size
+        nb.setCurrentPage(nb.pageNum(target));
+        target.receiveTerminal(terminal);
+        updateUIState();
+        updateTitle();
+    }
+
+    void moveTerminalToNewSession() {
+        Session source = getCurrentSession();
+        // A lone terminal already has a session of its own
+        if (source.terminalCount < 2) return;
+        auto terminal = source.takeActiveTerminal();
+        if (terminal is null) return;
+        addSession(Session.fromTerminal(gsSettings.getString(SETTINGS_SESSION_NAME_KEY), terminal));
+        updateTitle();
     }
 
     void reorderCurrentSessionRelative(int offset) {

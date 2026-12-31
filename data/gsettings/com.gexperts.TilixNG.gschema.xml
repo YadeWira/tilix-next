@@ -1019,6 +1019,18 @@
       <default>'disabled'</default>
       <summary>Keyboard shortcut: Rotate the layout</summary>
     </key>
+    <key name="session-move-to-next-session" type="s">
+      <default>'disabled'</default>
+      <summary>Keyboard shortcut: Move terminal to the next session</summary>
+    </key>
+    <key name="session-move-to-previous-session" type="s">
+      <default>'disabled'</default>
+      <summary>Keyboard shortcut: Move terminal to the previous session</summary>
+    </key>
+    <key name="session-move-to-new-session" type="s">
+      <default>'disabled'</default>
+      <summary>Keyboard shortcut: Move terminal to a new session</summary>
+    </key>
     <key name="session-save" type="s">
       <default>'&lt;Shift&gt;&lt;Ctrl&gt;s'</default>
       <summary>Keyboard shortcut to save the current session</summary>

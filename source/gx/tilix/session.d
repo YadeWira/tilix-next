@@ -1544,6 +1544,36 @@ public:
     }
 
     /**
+     * Remove the active terminal without ending its process so another
+     * session can adopt it. Closes this session if it was the only one.
+     */
+    Terminal takeActiveTerminal() {
+        restoreMaximized();
+        Terminal terminal = currentTerminal;
+        if (terminal is null && mruTerminals.length > 0) terminal = mruTerminals[$ - 1];
+        if (terminal is null && terminals.length > 0) terminal = terminals[0];
+        if (terminal !is null) removeTerminal(terminal);
+        return terminal;
+    }
+
+    /**
+     * Adopt a terminal taken from another session, placing it to the right of
+     * the active one.
+     */
+    void receiveTerminal(Terminal terminal) {
+        restoreMaximized();
+        Terminal dest = currentTerminal;
+        if (dest is null && mruTerminals.length > 0) dest = mruTerminals[$ - 1];
+        if (dest is null) dest = terminals[0];
+        addTerminal(terminal);
+        insertTerminal(dest, terminal, Orientation.HORIZONTAL, 2);
+    }
+
+    static Session fromTerminal(string name, Terminal terminal) {
+        return new Session(name, terminal);
+    }
+
+    /**
      * Adds a new terminal to the currently focused terminal
      */
     void addTerminal(Orientation orientation) {
