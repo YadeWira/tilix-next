@@ -298,6 +298,9 @@ private:
         // into terminal but had lot's of other issues with it so commented
         // it out.
         //window.realize();
+        if (cp.role.length > 0) {
+            window.setRole(cp.role);
+        }
         window.initialize();
         window.showAll();
     }
@@ -704,6 +707,8 @@ private:
         addMainOption(CMD_VERSION, 'v', GOptionFlags.NONE, GOptionArg.NONE, _("Show the Tilix-NG and dependent component versions"), null);
         addMainOption(CMD_PREFERENCES, '\0', GOptionFlags.NONE, GOptionArg.NONE, _("Show the Tilix-NG preferences dialog directly"), null);
         addMainOption(CMD_GROUP, 'g', GOptionFlags.NONE, GOptionArg.STRING, _("Group tilix-ng instances into different processes (Experimental, not recommended)"), _("GROUP_NAME"));
+
+        addMainOption(CMD_ROLE, '\0', GOptionFlags.NONE, GOptionArg.STRING, _("Set the window role"), _("ROLE"));
 
         //Hidden options used to communicate with primary instance
         addMainOption(CMD_TERMINAL_UUID, '\0', GOptionFlags.HIDDEN, GOptionArg.STRING, _("Hidden argument to pass terminal UUID"), _("TERMINAL_UUID"));
