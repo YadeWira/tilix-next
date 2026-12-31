@@ -771,6 +771,14 @@ private:
         session.onProcessNotification.disconnect(&onSessionProcessNotification);
     }
 
+    /**
+     * The session name as shown in tabs and the sidebar, with the tokens
+     * that depend on the session's position resolved.
+     */
+    string sessionLabelText(Session session) {
+        return session.displayName.replace(VARIABLE_SESSION_NUMBER, to!string(nb.pageNum(session) + 1));
+    }
+
     void addSession(Session session) {
         int index;
         if (!useTabs) {
@@ -889,6 +897,7 @@ private:
         int page = nb.getCurrentPage();
         Session session = getCurrentSession();
         nb.reorderChild(session, page + offset);
+        updateTitle();
         updateUIState();
     }
 
@@ -1025,7 +1034,7 @@ private:
         if (useTabs) {
             if (((stateChange == SessionStateChange.TERMINAL_TITLE) || (stateChange == SessionStateChange.SESSION_TITLE)) || (stateChange == SessionStateChange.TERMINAL_FOCUSED)) {
                 SessionTabLabel label = cast(SessionTabLabel) nb.getTabLabel(session);
-                if (label !is null) label.text=session.displayName;
+                if (label !is null) label.text=sessionLabelText(session);
             }
             if (getCurrentSession() != session && stateChange == SessionStateChange.TERMINAL_OUTPUT) {
                 SessionTabLabel label = cast(SessionTabLabel) nb.getTabLabel(session);
@@ -1045,6 +1054,7 @@ private:
                 Session s = getSession(i);
                 SessionTabLabel label = cast(SessionTabLabel) nb.getTabLabel(s);
                 if (label is null) continue;
+                label.text = sessionLabelText(s);
                 if (s.uuid in sessionNotifications) {
                     label.updateNotifications(sessionNotifications[s.uuid].messages);
                 } else {
@@ -1076,7 +1086,7 @@ private:
             title = session.getDisplayText(title);
             title = title.replace(VARIABLE_SESSION_NUMBER, to!string(nb.getCurrentPage()+1));
             title = title.replace(VARIABLE_SESSION_COUNT, to!string(nb.getNPages()));
-            title = title.replace(VARIABLE_SESSION_NAME, session.displayName);
+            title = title.replace(VARIABLE_SESSION_NAME, sessionLabelText(session));
         } else {
             title = title.replace(VARIABLE_SESSION_NUMBER, to!string(nb.getCurrentPage()+1));
             title = title.replace(VARIABLE_SESSION_COUNT, to!string(nb.getNPages()));

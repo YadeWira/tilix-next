@@ -7,6 +7,7 @@ module gx.tilix.sidebar;
 import std.algorithm;
 import std.conv;
 import std.format;
+import std.string : replace;
 import std.experimental.logger;
 
 import gdk.Atom;
@@ -51,6 +52,7 @@ static import gx.util.array;
 import gx.gtk.threads;
 
 import gx.tilix.common;
+import gx.tilix.constants;
 import gx.tilix.preferences;
 import gx.tilix.session;
 
@@ -578,7 +580,7 @@ private:
         img.setFromPixbuf(pb);
         // Fix #1637
         _sessionUUID = session.uuid;
-        lblName.setText(session.displayName);
+        lblName.setText(session.displayName.replace(VARIABLE_SESSION_NUMBER, lblIndex.getText()));
         if (session.uuid in notifications) {
             SessionNotification sn = notifications[session.uuid];
             lblNCount.setText(format("%d", sn.messages.length));
@@ -710,5 +712,6 @@ public:
 
     @property void sessionIndex(ulong value) {
         lblIndex.setText(to!string(value));
+        lblName.setText(lblName.getText().replace(VARIABLE_SESSION_NUMBER, to!string(value)));
     }
 }

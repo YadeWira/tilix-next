@@ -165,13 +165,15 @@ enum VARIABLE_ACTIVE_TERMINAL_TITLE = "${activeTerminalTitle}";
 immutable string[] VARIABLE_SESSION_VALUES = [
     VARIABLE_TERMINAL_COUNT,
     VARIABLE_TERMINAL_NUMBER,
-    VARIABLE_ACTIVE_TERMINAL_TITLE
+    VARIABLE_ACTIVE_TERMINAL_TITLE,
+    VARIABLE_SESSION_NUMBER
 ];
 
 immutable string[] VARIABLE_SESSION_LOCALIZED = [
     N_("Terminal count"),
     N_("Terminal number"),
-    N_("Active terminal title")
+    N_("Active terminal title"),
+    N_("Session number")
 ];
 
 // Application Window Title tokens
