@@ -663,7 +663,7 @@ private:
         //Clipboard actions
         saCopy = registerActionWithSettings(group, ACTION_PREFIX, ACTION_COPY, gsShortcuts, delegate(GVariant, SimpleAction) {
             if (vte.getHasSelection()) {
-                vte.copyClipboard();
+                copySelection();
             } else if (ctrlCIsCopyShortcut()) {
                 vte.feedChild("\u0003");
             }
@@ -1334,7 +1334,7 @@ private:
             if (vte is null) return;
 
             if (vte.getHasSelection() && gsSettings.getBoolean(SETTINGS_COPY_ON_SELECT_KEY)) {
-                vte.copyClipboard();
+                copySelection();
             }
         });
 
@@ -1750,6 +1750,24 @@ private:
             }
         }
         focusTerminal();
+    }
+
+    /**
+     * Copy the selection to the clipboard, optionally without the blanks
+     * that pad the end of each line.
+     */
+    void copySelection() {
+        vte.copyClipboard();
+        if (!gsSettings.getBoolean(SETTINGS_COPY_STRIP_TRAILING_WHITESPACE_KEY)) return;
+
+        // We own the clipboard at this point so this does not block
+        Clipboard clipboard = Clipboard.get(GDK_SELECTION_CLIPBOARD);
+        string text = clipboard.waitForText();
+        if (text.length == 0) return;
+        string stripped = text.split("\n").map!(line => line.stripRight()).join("\n");
+        if (stripped != text) {
+            clipboard.setText(stripped, cast(int) stripped.length);
+        }
     }
 
     void paste(GdkAtom source) {

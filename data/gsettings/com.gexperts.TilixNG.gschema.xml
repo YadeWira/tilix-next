@@ -250,6 +250,11 @@
       <summary>Paste the clipboard with the right mouse button</summary>
       <description>If true, a right click pastes the clipboard. Ctrl, Shift or Alt with right click, or the Menu key, open the context menu.</description>
     </key>
+    <key name="copy-strip-trailing-whitespace" type="b">
+      <default>false</default>
+      <summary>Strip trailing whitespace on copy.</summary>
+      <description>If true, trailing whitespace is removed from each copied line.</description>
+    </key>
     <key name="close-with-last-session" type="b">
       <default>true</default>
       <summary>Whether the window should close when the last session is closed</summary>

@@ -1641,6 +1641,10 @@ private:
         bh.bind(SETTINGS_PASTE_ON_RIGHT_CLICK_KEY, cbRightPaste, "active", GSettingsBindFlags.DEFAULT);
         add(cbRightPaste);
 
+        CheckButton cbStripCopy = new CheckButton(_("Strip trailing whitespaces on copy"));
+        bh.bind(SETTINGS_COPY_STRIP_TRAILING_WHITESPACE_KEY, cbStripCopy, "active", GSettingsBindFlags.DEFAULT);
+        add(cbStripCopy);
+
         //Copy on Select
         CheckButton cbCopyOnSelect = new CheckButton(_("Automatically copy text to clipboard when selecting"));
         bh.bind(SETTINGS_COPY_ON_SELECT_KEY, cbCopyOnSelect, "active", GSettingsBindFlags.DEFAULT);
