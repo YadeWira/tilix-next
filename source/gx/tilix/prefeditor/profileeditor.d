@@ -505,6 +505,9 @@ private:
 
     Button btnExport;
 
+    FileChooserButton fcbBgImage;
+    Entry eLogDirectory;
+
     void createUI() {
         Grid grid = new Grid();
         grid.setColumnSpacing(12);
@@ -627,19 +630,18 @@ private:
         CheckButton cbLog = new CheckButton(_("Log output to files in"));
         bh.bind(SETTINGS_PROFILE_LOG_OUTPUT_KEY, cbLog, "active", GSettingsBindFlags.DEFAULT);
         row.add(cbLog);
-        Entry eDirectory = new Entry();
-        eDirectory.setHexpand(true);
-        eDirectory.setPlaceholderText(_("Default log directory"));
+        eLogDirectory = new Entry();
+        eLogDirectory.setHexpand(true);
+        eLogDirectory.setPlaceholderText(_("Default log directory"));
         // Applied on Enter or focus loss, a log must not be opened per keystroke
-        eDirectory.setText(gsProfile.getString(SETTINGS_PROFILE_LOG_DIRECTORY_KEY));
         void save() {
-            if (eDirectory.getText() != gsProfile.getString(SETTINGS_PROFILE_LOG_DIRECTORY_KEY)) {
-                gsProfile.setString(SETTINGS_PROFILE_LOG_DIRECTORY_KEY, eDirectory.getText());
+            if (gsProfile !is null && eLogDirectory.getText() != gsProfile.getString(SETTINGS_PROFILE_LOG_DIRECTORY_KEY)) {
+                gsProfile.setString(SETTINGS_PROFILE_LOG_DIRECTORY_KEY, eLogDirectory.getText());
             }
         }
-        eDirectory.addOnActivate(delegate(Entry) { save(); });
-        eDirectory.addOnFocusOut(delegate bool(Event e, Widget w) { save(); return false; });
-        row.add(eDirectory);
+        eLogDirectory.addOnActivate(delegate(Entry) { save(); });
+        eLogDirectory.addOnFocusOut(delegate bool(Event e, Widget w) { save(); return false; });
+        row.add(eLogDirectory);
         return row;
     }
 
@@ -647,23 +649,21 @@ private:
         Box row = new Box(Orientation.HORIZONTAL, 6);
         row.add(new Label(_("Background image")));
 
-        FileChooserButton fcbImage = new FileChooserButton(_("Select Image"), FileChooserAction.OPEN);
-        fcbImage.setHexpand(true);
+        fcbBgImage = new FileChooserButton(_("Select Image"), FileChooserAction.OPEN);
+        fcbBgImage.setHexpand(true);
         FileFilter ff = new FileFilter();
         ff.setName(_("All Image Files"));
         ff.addPixbufFormats();
-        fcbImage.addFilter(ff);
-        string filename = gsProfile.getString(SETTINGS_PROFILE_BG_IMAGE_KEY);
-        if (filename.length > 0) fcbImage.setFilename(filename);
-        fcbImage.addOnFileSet(delegate(FileChooserButton fcb) {
+        fcbBgImage.addFilter(ff);
+        fcbBgImage.addOnFileSet(delegate(FileChooserButton fcb) {
             gsProfile.setString(SETTINGS_PROFILE_BG_IMAGE_KEY, fcb.getFilename());
         });
-        row.add(fcbImage);
+        row.add(fcbBgImage);
 
         Button btnReset = new Button("edit-delete-symbolic", IconSize.BUTTON);
         btnReset.setTooltipText(_("Remove the background image"));
         btnReset.addOnClicked(delegate(Button) {
-            fcbImage.unselectAll();
+            fcbBgImage.unselectAll();
             gsProfile.reset(SETTINGS_PROFILE_BG_IMAGE_KEY);
         });
         row.add(btnReset);
@@ -1071,6 +1071,11 @@ public:
         if (gsProfile !is null) {
             bindColorButtons();
             initColorSchemeCombo();
+            // These two have no binding, load them for the new profile
+            string image = gsProfile.getString(SETTINGS_PROFILE_BG_IMAGE_KEY);
+            if (image.length > 0) fcbBgImage.setFilename(image);
+            else fcbBgImage.unselectAll();
+            eLogDirectory.setText(gsProfile.getString(SETTINGS_PROFILE_LOG_DIRECTORY_KEY));
         }
     }
 }
