@@ -179,10 +179,6 @@ public:
 		}
 	}
 
-    public bool getDisableBGDraw() {
-		return vte_terminal_get_disable_bg_draw(vteTerminal) != 0;
-    }
-
     public void setDisableBGDraw(bool isDisabled) {
 		vte_terminal_set_disable_bg_draw(vteTerminal, isDisabled);
     }

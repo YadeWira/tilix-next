@@ -963,28 +963,6 @@ private:
         closeSession(session);
     }
 
-    void onFileSelected(string file) {
-        if (file) {
-            try {
-                loadSession(file);
-            }
-            catch (SessionCreationException e) {
-                removeRecentSessionFile(file);
-                showErrorDialog(this, e.msg);
-            }
-        }
-    }
-
-    void onFileRemoved(string file) {
-        removeRecentSessionFile(file);
-    }
-
-    void onOpenSelected(string uuid) {
-        if (uuid) {
-            activateSession(uuid);
-        }
-    }
-
     /**
      * Move the active terminal into the session offset places away, wrapping
      * around at the ends.

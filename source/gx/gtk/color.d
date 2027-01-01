@@ -56,12 +56,6 @@ string rgbaTo16bitHex(RGBA color, bool includeAlpha = false, bool includeHash = 
     }
 }
 
-RGBA getOppositeColor(RGBA rgba) {
-    RGBA result = new RGBA(1.0 - rgba.red, 1 - rgba.green, 1 - rgba.blue, rgba.alpha);
-    tracef("Original: %s, New: %s", rgbaTo8bitHex(rgba, true, true), rgbaTo8bitHex(result, true, true));
-    return result;
-}
-
 void contrast(double percent, RGBA rgba, out double r, out double g, out double b) {
     double brightness = ((rgba.red * 299.0) + (rgba.green * 587.0) + (rgba.blue * 114.0)) / 1000;
     if (brightness > 0.5) darken(percent, rgba, r, g, b);
