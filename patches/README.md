@@ -91,7 +91,7 @@ Then run Tilix against it and turn on the Sixel preference in
 **Preferences → Profile → Compatibility**:
 
 ```sh
-LD_LIBRARY_PATH="$HOME/.local/vte-sixel/lib/x86_64-linux-gnu" tilix
+LD_LIBRARY_PATH="$HOME/.local/vte-sixel/lib/x86_64-linux-gnu" tilix-next
 ```
 
 Test with `img2sixel some-image.png`. Note that `fastfetch` is a poor test

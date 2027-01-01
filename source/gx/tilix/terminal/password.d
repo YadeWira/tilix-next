@@ -63,7 +63,7 @@ private:
     enum COLUMN_NAME = 0;
     enum COLUMN_ID = 1;
 
-    enum SCHEMA_NAME = "com.gexperts.TilixNG.Password";
+    enum SCHEMA_NAME = "com.gexperts.TilixNext.Password";
 
     enum ATTRIBUTE_ID = "id";
     enum ATTRIBUTE_DESCRIPTION = "description";
@@ -379,7 +379,7 @@ public:
         EMPTY_ATTRIBUTES = createHashTable();
         attrID = toStringz(ATTRIBUTE_ID);
         attrDescription = toStringz(ATTRIBUTE_DESCRIPTION);
-        descriptionValue = toStringz("Tilix-NG Password");
+        descriptionValue = toStringz("Tilix-Next Password");
         trace("Retrieving secret service");
         createSchema();
         createUI();
@@ -457,7 +457,7 @@ private:
         grid.attach(eConfirmPassword, 1, row, 1, 1);
         row++;
 
-        lblMatch = new Label("Password does not match confirmation");
+        lblMatch = new Label(_("Password does not match confirmation"));
         lblMatch.setSensitive(false);
         lblMatch.setNoShowAll(true);
         lblMatch.setHalign(GtkAlign.CENTER);

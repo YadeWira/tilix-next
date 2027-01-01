@@ -13,17 +13,17 @@ fi
 
 echo "Uninstalling from prefix ${PREFIX}"
 
-rm ${PREFIX}/bin/tilix-ng
-rm ${PREFIX}/share/glib-2.0/schemas/com.gexperts.TilixNG.gschema.xml
+rm ${PREFIX}/bin/tilix-next
+rm ${PREFIX}/share/glib-2.0/schemas/com.gexperts.TilixNext.gschema.xml
 glib-compile-schemas ${PREFIX}/share/glib-2.0/schemas/
-rm -rf ${PREFIX}/share/tilix-ng
+rm -rf ${PREFIX}/share/tilix-next
 
-find ${PREFIX}/share/locale -type f -name "tilix-ng.mo" -delete
-find ${PREFIX}/share/icons/hicolor -type f -name "com.gexperts.TilixNG.png" -delete
-find ${PREFIX}/share/icons/hicolor -type f -name "com.gexperts.TilixNG*.svg" -delete
-rm ${PREFIX}/share/nautilus-python/extensions/open-tilix-ng.py
-rm ${PREFIX}/share/dbus-1/services/com.gexperts.TilixNG.service
-rm ${PREFIX}/share/applications/com.gexperts.TilixNG.desktop
-rm ${PREFIX}/share/metainfo/com.gexperts.TilixNG.appdata.xml
-rm ${PREFIX}/share/man/man1/tilix-ng.1.gz
-rm ${PREFIX}/share/man/*/man1/tilix-ng.1.gz
+find ${PREFIX}/share/locale -type f -name "tilix-next.mo" -delete
+find ${PREFIX}/share/icons/hicolor -type f -name "com.gexperts.TilixNext.png" -delete
+find ${PREFIX}/share/icons/hicolor -type f -name "com.gexperts.TilixNext*.svg" -delete
+rm ${PREFIX}/share/nautilus-python/extensions/open-tilix-next.py
+rm ${PREFIX}/share/dbus-1/services/com.gexperts.TilixNext.service
+rm ${PREFIX}/share/applications/com.gexperts.TilixNext.desktop
+rm ${PREFIX}/share/metainfo/com.gexperts.TilixNext.appdata.xml
+rm ${PREFIX}/share/man/man1/tilix-next.1.gz
+rm -f ${PREFIX}/share/man/*/man1/tilix-next.1.gz

@@ -1,15 +1,18 @@
 #!/bin/sh
 set -e
 
-DOMAIN=tilix-ng
+DOMAIN=tilix-next
 BASEDIR=$(cd "$(dirname "$0")/.." && pwd)
 OUTPUT_FILE=${BASEDIR}/po/${DOMAIN}.pot
+
+# Relative paths keep the location of this checkout out of the catalogs
+cd "$BASEDIR"
 
 echo "Extracting translatable strings... "
 
 # Extract the strings from D source code. Since xgettext does not support D
 # as a language we use Vala, which works reasonable well.
-find ${BASEDIR}/source -name '*.d' | xgettext \
+find source -name '*.d' | xgettext \
   --output $OUTPUT_FILE \
   --files-from=- \
   --directory=$BASEDIR \
@@ -22,10 +25,10 @@ xgettext \
   --join-existing \
   --output $OUTPUT_FILE \
   --directory=$BASEDIR \
-  ${BASEDIR}/data/nautilus/open-tilix-ng.py
+  data/nautilus/open-tilix-next.py
 
 # Glade UI Files
-find ${BASEDIR}/data/resources/ui -name '*.ui' | xgettext \
+find data/resources/ui -name '*.ui' | xgettext \
   --join-existing \
   --output $OUTPUT_FILE \
   --files-from=- \
@@ -41,12 +44,12 @@ xgettext \
   --directory=$BASEDIR \
   --foreign-user \
   --language=Desktop \
-  ${BASEDIR}/data/desktop/com.gexperts.TilixNG.desktop.in
+  data/desktop/com.gexperts.TilixNext.desktop.in
 
-TMP_METAINFO_FILE=${BASEDIR}/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in
+TMP_METAINFO_FILE=${BASEDIR}/data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in
 appstreamcli news-to-metainfo ${BASEDIR}/NEWS \
-  ${BASEDIR}/data/metainfo/com.gexperts.TilixNG.appdata.xml.in \
-  ${TMP_METAINFO_FILE}
+  ${BASEDIR}/data/metainfo/com.gexperts.TilixNext.appdata.xml.in \
+  data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in
 xgettext \
   --join-existing \
   --output $OUTPUT_FILE \
@@ -55,7 +58,7 @@ xgettext \
   --directory=$BASEDIR \
   --foreign-user \
   --language=appdata \
-  ${TMP_METAINFO_FILE}
+  data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in
 rm -f ${TMP_METAINFO_FILE}
 
 # Merge the messages with existing po files
@@ -78,10 +81,10 @@ find ${BASEDIR}/po \
 echo "Updating manpage translations..."
 if type po4a-updatepo >/dev/null 2>&1; then
   MANDIR=${BASEDIR}/data/man
-  po4a-gettextize -f man -m ${MANDIR}/tilix-ng.1 -p ${MANDIR}/po/tilix-ng.1.man.pot
+  po4a-gettextize -f man -m ${MANDIR}/tilix-next.1 -p ${MANDIR}/po/tilix-next.1.man.pot
   for file in ${MANDIR}/po/*.man.po
   do
     echo -n $file
-    po4a-updatepo -f man -m ${MANDIR}/tilix-ng.1 -p $file
+    po4a-updatepo -f man -m ${MANDIR}/tilix-next.1 -p $file
   done
 fi

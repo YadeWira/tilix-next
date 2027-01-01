@@ -1,1 +1,1 @@
-i18n.gettext('tilix-ng', preset: 'glib')
+i18n.gettext('tilix-next', preset: 'glib')

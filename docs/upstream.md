@@ -14,7 +14,7 @@ upstream is in maintenance mode.
 ## What is not
 
 * The build system, packaging and release process, which this fork owns.
-* The installed identity: binary `tilix-ng`, app id `com.gexperts.TilixNG`
+* The installed identity: binary `tilix-next`, app id `com.gexperts.TilixNext`
   and separate settings.
 * The GTK 4 work. The notes in [gtk4-port.md](gtk4-port.md) are copied from
   the `gtk4-port` branch for reference.

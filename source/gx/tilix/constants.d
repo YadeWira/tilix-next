@@ -51,21 +51,21 @@ enum GTK_VERSION_PATCH = 0;
 enum GTK_SCROLLEDWINDOW_VERSION = 22;
 
 // GetText Domain
-enum TILIX_DOMAIN = "tilix-ng";
+enum TILIX_DOMAIN = "tilix-next";
 
 /**
  * Application ID
  */
-enum APPLICATION_ID = "com.gexperts.TilixNG";
+enum APPLICATION_ID = "com.gexperts.TilixNext";
 
 // Application values used in About Dialog
-enum APPLICATION_NAME = "Tilix-NG";
+enum APPLICATION_NAME = "Tilix-Next";
 enum APPLICATION_VERSION = "1.9.7-alpha";
 enum APPLICATION_AUTHOR = "Gerald Nunn";
 enum APPLICATION_COPYRIGHT = "Copyright \xc2\xa9 2020 " ~ APPLICATION_AUTHOR;
 enum APPLICATION_COMMENTS = N_("A VTE based terminal emulator for Linux");
 enum APPLICATION_LICENSE = N_("This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.");
-enum APPLICATION_ICON_NAME = "com.gexperts.TilixNG";
+enum APPLICATION_ICON_NAME = "com.gexperts.TilixNext";
 
 immutable string[] APPLICATION_AUTHORS = [APPLICATION_AUTHOR];
 string[] APPLICATION_CREDITS = [
@@ -100,11 +100,11 @@ enum ACTION_SHORTCUTS = "shortcuts";
 enum ACTION_NEW_WINDOW = "new-window";
 
 //Config Folder
-enum APPLICATION_CONFIG_FOLDER = "tilix-ng";
+enum APPLICATION_CONFIG_FOLDER = "tilix-next";
 
 //RESOURCES
 enum APPLICATION_RESOURCES = buildPath(APPLICATION_CONFIG_FOLDER, "resources/tilix.gresource");
-enum APPLICATION_RESOURCE_ROOT = "/com/gexperts/TilixNG";
+enum APPLICATION_RESOURCE_ROOT = "/com/gexperts/TilixNext";
 immutable string[] APPLICATION_CSS_RESOURCES = ["css/tilix.base.css","css/tilix.base320.css"];
 immutable string[] THEME_CSS_RESOURCES = ["css/tilix.base.theme.css"];
 

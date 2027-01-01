@@ -243,7 +243,7 @@ private:
         if (useTabs) {
             nb.getStyleContext().addClass("tilix-background");
             nb.setScrollable(true);
-            nb.setGroupName("tilix-ng");
+            nb.setGroupName("tilix-next");
             nb.addOnCreateWindow(&onCreateWindow);
             nb.setCanFocus(false);
         }
@@ -334,6 +334,8 @@ private:
     Widget createQuakeResizeHandle() {
         EventBox handle = new EventBox();
         handle.setSizeRequest(-1, 5);
+        // Without it the strip is transparent in a window with an RGBA visual
+        handle.getStyleContext().addClass("background");
         handle.setTooltipText(_("Drag to resize"));
         handle.addOnRealize(delegate(Widget w) {
             w.getWindow().setCursor(new Cursor(w.getDisplay(), "ns-resize"));
@@ -782,7 +784,7 @@ private:
         GMenu mPrefSection = new GMenu();
         mPrefSection.appendItem(new GMenuItem(_("Preferences"), getActionDetailedName(ACTION_PREFIX_APP, ACTION_PREFERENCES)));
         mPrefSection.appendItem(new GMenuItem(_("Keyboard Shortcuts"), getActionDetailedName(ACTION_PREFIX_APP, ACTION_SHORTCUTS)));
-        mPrefSection.append(_("About Tilix-NG"), getActionDetailedName(ACTION_PREFIX_APP, ACTION_ABOUT));
+        mPrefSection.append(_("About Tilix-Next"), getActionDetailedName(ACTION_PREFIX_APP, ACTION_ABOUT));
 
 
         model.appendSection(null, mPrefSection);
@@ -1602,7 +1604,7 @@ private:
                 }
             }
             catch (Exception e) {
-                throw new SessionCreationException("Session could not be created due to error: " ~ e.msg, e);
+                throw new SessionCreationException(_("Session could not be created due to error: ") ~ e.msg, e);
             }
         }
 		addRecentSessionFile(filename);

@@ -141,7 +141,7 @@ Done. Patched VTE installed to: $PREFIX
 
 Run Tilix against it with:
 
-    LD_LIBRARY_PATH="$LIBDIR" tilix
+    LD_LIBRARY_PATH="$LIBDIR" tilix-next
 
 Then enable images in Preferences -> Profile -> Compatibility ->
 "Enable Sixel image support", and try:

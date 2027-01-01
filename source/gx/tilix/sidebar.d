@@ -88,14 +88,17 @@ private:
             row.setVisible(match);
             if (match && first is null) first = row;
         }
+        // With every row hidden the list has no width, keep the one it had
+        if (text.length == 0) sw.setSizeRequest(-1, -1);
+        else sw.setSizeRequest(sw.getAllocatedWidth(), -1);
         lblFilter.setText(to!string(filter));
         lblFilter.setVisible(filter.length > 0);
         SideBarRow selected = cast(SideBarRow) lbSessions.getSelectedRow();
-        if (first !is null && (selected is null || !selected.isVisible())) {
+        if (first !is null && (selected is null || !selected.getVisible())) {
             selected = first;
             lbSessions.selectRow(selected);
         }
-        if (selected !is null && selected.isVisible()) selected.grabFocus();
+        if (selected !is null && selected.getVisible()) selected.grabFocus();
     }
 
     void onRowActivated(ListBoxRow row, ListBox) {

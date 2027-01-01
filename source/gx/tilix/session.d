@@ -1134,7 +1134,7 @@ public:
         }
         catch (Exception e) {
             error("Session could not be created due to error", e);
-            throw new SessionCreationException("Session could not be created due to error: " ~ e.msg, e);
+            throw new SessionCreationException(_("Session could not be created due to error: ") ~ e.msg, e);
         }
     }
 
@@ -1203,7 +1203,7 @@ public:
             height = to!int(value[NODE_HEIGHT].integer());
         }
         catch (Exception e) {
-            throw new SessionCreationException("Session could not be created due to error: " ~ e.msg, e);
+            throw new SessionCreationException(_("Session could not be created due to error: ") ~ e.msg, e);
         }
     }
 
@@ -1222,10 +1222,12 @@ public:
         string result = text;
         result = result.replace(VARIABLE_TERMINAL_COUNT, to!string(terminals.length));
 
-        if (currentTerminal !is null) {
-            result = result.replace(VARIABLE_ACTIVE_TERMINAL_TITLE, currentTerminal.title);
-            result = result.replace(VARIABLE_TERMINAL_NUMBER, to!string(currentTerminal.terminalID));
-            result = currentTerminal.getDisplayText(result);
+        // A session that was never focused has no current terminal yet
+        auto terminal = currentTerminal !is null ? currentTerminal : (terminals.length > 0 ? terminals[0] : null);
+        if (terminal !is null) {
+            result = result.replace(VARIABLE_ACTIVE_TERMINAL_TITLE, terminal.title);
+            result = result.replace(VARIABLE_TERMINAL_NUMBER, to!string(terminal.terminalID));
+            result = terminal.getDisplayText(result);
         } else {
             result = result.replace(VARIABLE_TERMINAL_NUMBER, "");
             result = result.replace(VARIABLE_ACTIVE_TERMINAL_TITLE, "");
