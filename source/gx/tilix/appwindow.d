@@ -72,6 +72,8 @@ import gtk.ListBoxRow;
 import gtk.MenuButton;
 import gtk.MessageDialog;
 import gtk.Notebook;
+import gdk.MonitorG;
+import gdk.Cursor;
 import gtk.Overlay;
 import gtk.Popover;
 import gtk.Revealer;
@@ -158,6 +160,7 @@ private:
     bool useTabs = false;
 
     Notebook nb;
+    bool resizingQuake;
     HeaderBar hb;
     SideBar sb;
     ToggleButton tbSideBar;
@@ -301,6 +304,9 @@ private:
             if (isQuake()) {
                 box.getStyleContext().addClass("tilix-quake-frame");
             }
+            if (isQuake()) {
+                box.packEnd(createQuakeResizeHandle(), false, false, 0);
+            }
             add(box);
             hb.setNoShowAll(hideToolbar());
         } else {
@@ -310,6 +316,41 @@ private:
             if (overlay !is null) add(overlay);
             else add(nb);
         }
+    }
+
+    /**
+     * A strip under the quake window, dragging it sets the height percentage.
+     */
+    Widget createQuakeResizeHandle() {
+        EventBox handle = new EventBox();
+        handle.setSizeRequest(-1, 5);
+        handle.setTooltipText(_("Drag to resize"));
+        handle.addOnRealize(delegate(Widget w) {
+            w.getWindow().setCursor(new Cursor(w.getDisplay(), "ns-resize"));
+        });
+        handle.addOnButtonPress(delegate bool(Event event, Widget w) {
+            resizingQuake = event.button.button == MouseButton.PRIMARY;
+            return resizingQuake;
+        });
+        handle.addOnButtonRelease(delegate bool(Event event, Widget w) {
+            resizingQuake = false;
+            return false;
+        });
+        handle.addOnMotionNotify(delegate bool(Event event, Widget w) {
+            if (!resizingQuake) return false;
+            GdkRectangle quake;
+            getQuakePosition(quake);
+            GdkRectangle monitor;
+            getDisplay().getMonitorAtWindow(getWindow()).getGeometry(monitor);
+            if (monitor.height <= 0) return true;
+            int percent = to!int((event.motion.yRoot - quake.y) * 100 / monitor.height);
+            percent = clamp(percent, 10, 100);
+            if (percent != gsSettings.getInt(SETTINGS_QUAKE_HEIGHT_PERCENT_KEY)) {
+                gsSettings.setInt(SETTINGS_QUAKE_HEIGHT_PERCENT_KEY, percent);
+            }
+            return true;
+        });
+        return handle;
     }
 
     HeaderBar createHeaderBar() {
