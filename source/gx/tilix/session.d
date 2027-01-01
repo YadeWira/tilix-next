@@ -1214,6 +1214,10 @@ public:
      * This is public because the window can use it to resolve these variables
      * for the active terminal for it's own name shown in the sidebar.
      */
+    @property size_t terminalCount() {
+        return terminals.length;
+    }
+
     string getDisplayText(string text) {
         string result = text;
         result = result.replace(VARIABLE_TERMINAL_COUNT, to!string(terminals.length));
@@ -1501,6 +1505,80 @@ public:
     void restoreMaximized() {
         if (maximizedInfo.isMaximized)
             restoreTerminal(maximizedInfo.terminal);
+    }
+
+    /**
+     * Rotate the whole layout a quarter turn clockwise. Side by side panes
+     * become stacked, and stacked panes become side by side with the top one
+     * on the right.
+     */
+    void rotateLayout() {
+        restoreMaximized();
+        TerminalPaned[] panes = gx.gtk.util.getChildren!TerminalPaned(groupChild, true);
+        // Read every ratio before the first change invalidates the allocations
+        foreach (paned; panes) {
+            paned.updateRatio();
+        }
+        foreach (paned; panes) {
+            if (paned.getOrientation() == Orientation.HORIZONTAL) {
+                paned.setOrientation(Orientation.VERTICAL);
+            } else {
+                Widget first = paned.getChild1();
+                Widget second = paned.getChild2();
+                paned.remove(first);
+                paned.remove(second);
+                paned.pack1(second, PANED_RESIZE_MODE, PANED_SHRINK_MODE);
+                paned.pack2(first, PANED_RESIZE_MODE, PANED_SHRINK_MODE);
+                paned.ratio = 1.0 - paned.ratio;
+                paned.setOrientation(Orientation.HORIZONTAL);
+            }
+            paned.ignoreRatio = false;
+        }
+        foreach (paned; panes) {
+            paned.updatePosition(true);
+        }
+        showAll();
+        // GTK clamps a position against size requests that still reflect the
+        // old layout, so apply the ratios again once the new one is allocated
+        threadsAddIdleDelegate(delegate() {
+            foreach (paned; panes) {
+                paned.updatePosition(true);
+            }
+            return false;
+        });
+        if (currentTerminal !is null) {
+            currentTerminal.focusTerminal();
+        }
+    }
+
+    /**
+     * Remove the active terminal without ending its process so another
+     * session can adopt it. Closes this session if it was the only one.
+     */
+    Terminal takeActiveTerminal() {
+        restoreMaximized();
+        Terminal terminal = currentTerminal;
+        if (terminal is null && mruTerminals.length > 0) terminal = mruTerminals[$ - 1];
+        if (terminal is null && terminals.length > 0) terminal = terminals[0];
+        if (terminal !is null) removeTerminal(terminal);
+        return terminal;
+    }
+
+    /**
+     * Adopt a terminal taken from another session, placing it to the right of
+     * the active one.
+     */
+    void receiveTerminal(Terminal terminal) {
+        restoreMaximized();
+        Terminal dest = currentTerminal;
+        if (dest is null && mruTerminals.length > 0) dest = mruTerminals[$ - 1];
+        if (dest is null) dest = terminals[0];
+        addTerminal(terminal);
+        insertTerminal(dest, terminal, Orientation.HORIZONTAL, 2);
+    }
+
+    static Session fromTerminal(string name, Terminal terminal) {
+        return new Session(name, terminal);
     }
 
     /**

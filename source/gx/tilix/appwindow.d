@@ -72,6 +72,8 @@ import gtk.ListBoxRow;
 import gtk.MenuButton;
 import gtk.MessageDialog;
 import gtk.Notebook;
+import gdk.MonitorG;
+import gdk.Cursor;
 import gtk.Overlay;
 import gtk.Popover;
 import gtk.Revealer;
@@ -137,6 +139,10 @@ private:
     enum ACTION_SESSION_TERMINAL_X = "switch-to-terminal-";
     enum ACTION_RESIZE_TERMINAL_DIRECTION = "resize-terminal-";
     enum ACTION_SESSION_SAVE = "save";
+    enum ACTION_SESSION_MOVE_NEXT = "move-to-next-session";
+    enum ACTION_SESSION_MOVE_PREVIOUS = "move-to-previous-session";
+    enum ACTION_SESSION_MOVE_NEW = "move-to-new-session";
+    enum ACTION_SESSION_ROTATE = "rotate";
     enum ACTION_SESSION_SAVE_AS = "save-as";
     enum ACTION_SESSION_OPEN = "open";
     enum ACTION_SESSION_SYNC_INPUT = "synchronize-input";
@@ -154,6 +160,7 @@ private:
     bool useTabs = false;
 
     Notebook nb;
+    bool resizingQuake;
     HeaderBar hb;
     SideBar sb;
     ToggleButton tbSideBar;
@@ -241,6 +248,10 @@ private:
             nb.setCanFocus(false);
         }
         nb.addOnPageAdded(&onPageAdded);
+        nb.addOnPageReordered(delegate(Widget, uint, Notebook) {
+            updateUIState();
+            updateTitle();
+        }, ConnectFlags.AFTER);
         nb.addOnPageRemoved(&onPageRemoved);
         nb.addOnSwitchPage(delegate(Widget page, uint, Notebook) {
             trace("Switched Sessions");
@@ -297,6 +308,15 @@ private:
             if (isQuake()) {
                 box.getStyleContext().addClass("tilix-quake-frame");
             }
+            if (isQuake()) {
+                Widget handle = createQuakeResizeHandle();
+                if (isQuakeAtBottom()) {
+                    box.packStart(handle, false, false, 0);
+                    box.reorderChild(handle, 0);
+                } else {
+                    box.packEnd(handle, false, false, 0);
+                }
+            }
             add(box);
             hb.setNoShowAll(hideToolbar());
         } else {
@@ -306,6 +326,44 @@ private:
             if (overlay !is null) add(overlay);
             else add(nb);
         }
+    }
+
+    /**
+     * A strip under the quake window, dragging it sets the height percentage.
+     */
+    Widget createQuakeResizeHandle() {
+        EventBox handle = new EventBox();
+        handle.setSizeRequest(-1, 5);
+        handle.setTooltipText(_("Drag to resize"));
+        handle.addOnRealize(delegate(Widget w) {
+            w.getWindow().setCursor(new Cursor(w.getDisplay(), "ns-resize"));
+        });
+        handle.addOnButtonPress(delegate bool(Event event, Widget w) {
+            resizingQuake = event.button.button == MouseButton.PRIMARY;
+            return resizingQuake;
+        });
+        handle.addOnButtonRelease(delegate bool(Event event, Widget w) {
+            resizingQuake = false;
+            return false;
+        });
+        handle.addOnMotionNotify(delegate bool(Event event, Widget w) {
+            if (!resizingQuake) return false;
+            GdkRectangle area;
+            getDisplay().getMonitorAtWindow(getWindow()).getWorkarea(area);
+            if (area.height <= 0) return true;
+            double height = isQuakeAtBottom() ? area.y + area.height - event.motion.yRoot : event.motion.yRoot - area.y;
+            int percent = to!int(height * 100 / area.height);
+            percent = clamp(percent, 10, 100);
+            if (percent != gsSettings.getInt(SETTINGS_QUAKE_HEIGHT_PERCENT_KEY)) {
+                gsSettings.setInt(SETTINGS_QUAKE_HEIGHT_PERCENT_KEY, percent);
+            }
+            return true;
+        });
+        return handle;
+    }
+
+    bool isQuakeAtBottom() {
+        return gsSettings.getString(SETTINGS_QUAKE_WINDOW_POSITION_KEY) == SETTINGS_QUAKE_WINDOW_POSITION_VALUES[1];
     }
 
     HeaderBar createHeaderBar() {
@@ -590,6 +648,22 @@ private:
             onUserSessionClose(getCurrentSession().uuid, results);
         });
 
+        //Rotate Layout
+        registerActionWithSettings(sessionActions, ACTION_PREFIX, ACTION_SESSION_ROTATE, gsShortcuts, delegate(GVariant, SimpleAction) {
+            getCurrentSession().rotateLayout();
+        });
+
+        //Move the active terminal between sessions
+        registerActionWithSettings(sessionActions, ACTION_PREFIX, ACTION_SESSION_MOVE_NEXT, gsShortcuts, delegate(GVariant, SimpleAction) {
+            moveTerminalToSession(1);
+        });
+        registerActionWithSettings(sessionActions, ACTION_PREFIX, ACTION_SESSION_MOVE_PREVIOUS, gsShortcuts, delegate(GVariant, SimpleAction) {
+            moveTerminalToSession(-1);
+        });
+        registerActionWithSettings(sessionActions, ACTION_PREFIX, ACTION_SESSION_MOVE_NEW, gsShortcuts, delegate(GVariant, SimpleAction) {
+            moveTerminalToNewSession();
+        });
+
         //Load Session
         registerActionWithSettings(sessionActions, ACTION_PREFIX, ACTION_SESSION_OPEN, gsShortcuts, delegate(GVariant, SimpleAction) { loadSession(); });
 
@@ -696,7 +770,14 @@ private:
         GMenu mSessionSection = new GMenu();
         mSessionSection.appendItem(new GMenuItem(_("Name…"), getActionDetailedName(ACTION_PREFIX, ACTION_SESSION_NAME)));
         mSessionSection.appendItem(new GMenuItem(_("Synchronize Input"), getActionDetailedName(ACTION_PREFIX, ACTION_SESSION_SYNC_INPUT)));
+        mSessionSection.appendItem(new GMenuItem(_("Rotate Layout"), getActionDetailedName(ACTION_PREFIX, ACTION_SESSION_ROTATE)));
         model.appendSection(null, mSessionSection);
+
+        GMenu mMoveSection = new GMenu();
+        mMoveSection.appendItem(new GMenuItem(_("Move Terminal to Next Session"), getActionDetailedName(ACTION_PREFIX, ACTION_SESSION_MOVE_NEXT)));
+        mMoveSection.appendItem(new GMenuItem(_("Move Terminal to Previous Session"), getActionDetailedName(ACTION_PREFIX, ACTION_SESSION_MOVE_PREVIOUS)));
+        mMoveSection.appendItem(new GMenuItem(_("Move Terminal to New Session"), getActionDetailedName(ACTION_PREFIX, ACTION_SESSION_MOVE_NEW)));
+        model.appendSection(null, mMoveSection);
 
         GMenu mPrefSection = new GMenu();
         mPrefSection.appendItem(new GMenuItem(_("Preferences"), getActionDetailedName(ACTION_PREFIX_APP, ACTION_PREFERENCES)));
@@ -752,7 +833,7 @@ private:
 
         if (useTabs) {
             SessionTabLabel label = cast(SessionTabLabel) nb.getTabLabel(page);
-            label.onCloseClicked.connect(&closeSession);
+            label.onCloseClicked.connect(&onTabCloseClicked);
             nb.setTabReorderable(session, true);
             nb.setTabDetachable(session, true);
         }
@@ -771,14 +852,28 @@ private:
         session.onProcessNotification.disconnect(&onSessionProcessNotification);
     }
 
+    /**
+     * The session name as shown in tabs and the sidebar, with the tokens
+     * that depend on the session's position resolved.
+     */
+    string sessionLabelText(Session session) {
+        return session.displayName.replace(VARIABLE_SESSION_NUMBER, to!string(nb.pageNum(session) + 1));
+    }
+
     void addSession(Session session) {
         int index;
-        if (!useTabs) {
-            index = nb.appendPage(session, session.name);
-        } else {
-            SessionTabLabel label = new SessionTabLabel(nb.getTabPos, session.displayName, session);
-            index = nb.appendPage(session, label);
+        // A position of -1 appends the page
+        int position = -1;
+        if (gsSettings.getBoolean(SETTINGS_NEW_SESSION_AFTER_CURRENT_KEY) && nb.getNPages() > 0) {
+            position = nb.getCurrentPage() + 1;
         }
+        Widget label;
+        if (!useTabs) {
+            label = new Label(session.name);
+        } else {
+            label = new SessionTabLabel(nb.getTabPos, session.displayName, session);
+        }
+        index = nb.insertPage(session, label, position);
         nb.showAll();
         nb.setCurrentPage(index);
         updateUIState();
@@ -822,13 +917,9 @@ private:
         if (sessionUUID.length > 0) {
             Session session = getSession(sessionUUID);
             if (session !is null) {
-                ProcessInformation pi = session.getProcessInformation();
-                if (pi.children.length > 0) {
-                    bool canClose = promptCanCloseProcesses(gsSettings, this, pi);
-                    if (!canClose) {
-                        result.addResult(false);
-                        return;
-                    }
+                if (!confirmCloseSession(session)) {
+                    result.addResult(false);
+                    return;
                 }
                 closeSession(session);
                 result.addResult(true);
@@ -839,12 +930,34 @@ private:
         return;
     }
 
+    /**
+     * Ask the user before closing a session. The process dialog already asks,
+     * so the terminal count prompt is only shown when no process is running.
+     */
+    bool confirmCloseSession(Session session) {
+        ProcessInformation pi = session.getProcessInformation();
+        if (pi.children.length > 0 && gsSettings.getBoolean(SETTINGS_PROMPT_ON_CLOSE_PROCESS_KEY)) {
+            return promptCanCloseProcesses(gsSettings, this, pi);
+        }
+        if (session.terminalCount > 1 && gsSettings.getBoolean(SETTINGS_PROMPT_ON_CLOSE_SESSION_KEY)) {
+            return showConfirmDialog(this, format(_("This session has %d terminals, close it anyway?"), session.terminalCount),
+                    gsSettings, SETTINGS_PROMPT_ON_CLOSE_SESSION_KEY);
+        }
+        return true;
+    }
+
+    void onTabCloseClicked(Session session) {
+        if (confirmCloseSession(session)) {
+            closeSession(session);
+        }
+    }
+
     void closeSession(Session session) {
         //remove session reference from label
         if (useTabs) {
             SessionTabLabel label = cast(SessionTabLabel) nb.getTabLabel(session);
             if (label !is null) {
-                label.onCloseClicked.disconnect(&closeSession);
+                label.onCloseClicked.disconnect(&onTabCloseClicked);
                 label.clear();
             }
         }
@@ -863,32 +976,39 @@ private:
         closeSession(session);
     }
 
-    void onFileSelected(string file) {
-        if (file) {
-            try {
-                loadSession(file);
-            }
-            catch (SessionCreationException e) {
-                removeRecentSessionFile(file);
-                showErrorDialog(this, e.msg);
-            }
-        }
+    /**
+     * Move the active terminal into the session offset places away, wrapping
+     * around at the ends.
+     */
+    void moveTerminalToSession(int offset) {
+        int count = nb.getNPages();
+        if (count < 2) return;
+        Session source = getCurrentSession();
+        Session target = getSession((nb.getCurrentPage() + offset + count) % count);
+        auto terminal = source.takeActiveTerminal();
+        if (terminal is null) return;
+        // Show the target first so the terminal is split with its real size
+        nb.setCurrentPage(nb.pageNum(target));
+        target.receiveTerminal(terminal);
+        updateUIState();
+        updateTitle();
     }
 
-    void onFileRemoved(string file) {
-        removeRecentSessionFile(file);
-    }
-
-    void onOpenSelected(string uuid) {
-        if (uuid) {
-            activateSession(uuid);
-        }
+    void moveTerminalToNewSession() {
+        Session source = getCurrentSession();
+        // A lone terminal already has a session of its own
+        if (source.terminalCount < 2) return;
+        auto terminal = source.takeActiveTerminal();
+        if (terminal is null) return;
+        addSession(Session.fromTerminal(gsSettings.getString(SETTINGS_SESSION_NAME_KEY), terminal));
+        updateTitle();
     }
 
     void reorderCurrentSessionRelative(int offset) {
         int page = nb.getCurrentPage();
         Session session = getCurrentSession();
         nb.reorderChild(session, page + offset);
+        updateTitle();
         updateUIState();
     }
 
@@ -981,7 +1101,7 @@ private:
         trace("Detaching tab, create new window");
         SessionTabLabel label = cast(SessionTabLabel) nb.getTabLabel(page);
         if (label !is null) {
-            label.onCloseClicked.disconnect(&closeSession);
+            label.onCloseClicked.disconnect(&onTabCloseClicked);
         }
         AppWindow window = cloneWindow();
         window.move(x, y);
@@ -1025,7 +1145,7 @@ private:
         if (useTabs) {
             if (((stateChange == SessionStateChange.TERMINAL_TITLE) || (stateChange == SessionStateChange.SESSION_TITLE)) || (stateChange == SessionStateChange.TERMINAL_FOCUSED)) {
                 SessionTabLabel label = cast(SessionTabLabel) nb.getTabLabel(session);
-                if (label !is null) label.text=session.displayName;
+                if (label !is null) label.text=sessionLabelText(session);
             }
             if (getCurrentSession() != session && stateChange == SessionStateChange.TERMINAL_OUTPUT) {
                 SessionTabLabel label = cast(SessionTabLabel) nb.getTabLabel(session);
@@ -1045,6 +1165,7 @@ private:
                 Session s = getSession(i);
                 SessionTabLabel label = cast(SessionTabLabel) nb.getTabLabel(s);
                 if (label is null) continue;
+                label.text = sessionLabelText(s);
                 if (s.uuid in sessionNotifications) {
                     label.updateNotifications(sessionNotifications[s.uuid].messages);
                 } else {
@@ -1076,7 +1197,7 @@ private:
             title = session.getDisplayText(title);
             title = title.replace(VARIABLE_SESSION_NUMBER, to!string(nb.getCurrentPage()+1));
             title = title.replace(VARIABLE_SESSION_COUNT, to!string(nb.getNPages()));
-            title = title.replace(VARIABLE_SESSION_NAME, session.displayName);
+            title = title.replace(VARIABLE_SESSION_NAME, sessionLabelText(session));
         } else {
             title = title.replace(VARIABLE_SESSION_NUMBER, to!string(nb.getCurrentPage()+1));
             title = title.replace(VARIABLE_SESSION_COUNT, to!string(nb.getNPages()));

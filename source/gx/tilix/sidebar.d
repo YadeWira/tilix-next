@@ -7,6 +7,10 @@ module gx.tilix.sidebar;
 import std.algorithm;
 import std.conv;
 import std.format;
+import std.ascii : isDigit;
+import std.uni : isControl, isWhite, toLower;
+import gdk.Keymap;
+import std.string : indexOf, replace;
 import std.experimental.logger;
 
 import gdk.Atom;
@@ -51,6 +55,7 @@ static import gx.util.array;
 import gx.gtk.threads;
 
 import gx.tilix.common;
+import gx.tilix.constants;
 import gx.tilix.preferences;
 import gx.tilix.session;
 
@@ -67,8 +72,31 @@ private:
 
     ListBox lbSessions;
     ScrolledWindow sw;
+    Label lblFilter;
 
     bool blockSelectedHandler;
+
+    // Text typed while the sidebar is open, rows not matching it are hidden
+    dstring filter;
+
+    void applyFilter() {
+        SideBarRow[] rows = gx.gtk.util.getChildren!SideBarRow(lbSessions, false);
+        string text = to!string(filter).toLower();
+        SideBarRow first;
+        foreach (row; rows) {
+            bool match = text.length == 0 || row.name.toLower().indexOf(text) >= 0;
+            row.setVisible(match);
+            if (match && first is null) first = row;
+        }
+        lblFilter.setText(to!string(filter));
+        lblFilter.setVisible(filter.length > 0);
+        SideBarRow selected = cast(SideBarRow) lbSessions.getSelectedRow();
+        if (first !is null && (selected is null || !selected.isVisible())) {
+            selected = first;
+            lbSessions.selectRow(selected);
+        }
+        if (selected !is null && selected.isVisible()) selected.grabFocus();
+    }
 
     void onRowActivated(ListBoxRow row, ListBox) {
         SideBarRow sr = cast(SideBarRow) row;
@@ -168,6 +196,19 @@ private:
     bool onKeyPress(Event event, Widget w) {
         uint keyval;
         if (event.getKeyval(keyval)) {
+            if (keyval == GdkKeysyms.GDK_BackSpace && filter.length > 0) {
+                filter = filter[0 .. $ - 1];
+                applyFilter();
+                return true;
+            }
+            dchar c = cast(dchar) Keymap.keyvalToUnicode(keyval);
+            // Digits and space keep their meaning until a filter is started
+            if (!(event.key.state & (ModifierType.CONTROL_MASK | ModifierType.MOD1_MASK)) &&
+                    c != 0 && !isControl(c) && (filter.length > 0 || !(isDigit(c) || isWhite(c)))) {
+                filter ~= c;
+                applyFilter();
+                return true;
+            }
             switch (keyval) {
             case GdkKeysyms.GDK_Page_Up:
                 if (event.key.state & ModifierType.CONTROL_MASK) {
@@ -218,6 +259,7 @@ private:
             case GdkKeysyms.GDK_0:
             ..
             case GdkKeysyms.GDK_9:
+                if (filter.length > 0) break;
                 int num = keyval - GdkKeysyms.GDK_0 - 1;
                 if (num == -1) num = 10;
                 ListBoxRow row = lbSessions.getRowAtIndex(num);
@@ -314,6 +356,10 @@ public:
         sw.setPolicy(PolicyType.NEVER, PolicyType.AUTOMATIC);
         sw.setShadowType(ShadowType.IN);
 
+        lblFilter = new Label("");
+        lblFilter.setNoShowAll(true);
+        lblFilter.getStyleContext().addClass("background");
+
         sw.addOnUnmap(delegate(Widget) {
            if (hasGrab()) {
                 grabRemove();
@@ -336,7 +382,10 @@ public:
             });
         }, ConnectFlags.AFTER);
 
-        add(sw);
+        Box box = new Box(Orientation.VERTICAL, 0);
+        box.packStart(lblFilter, false, false, 0);
+        box.packStart(sw, true, true, 0);
+        add(box);
     }
 
     /**
@@ -385,6 +434,8 @@ public:
             }
         }
         lbSessions.showAll();
+        filter = null;
+        applyFilter();
     }
 
     override void setRevealChild(bool revealChild) {
@@ -459,6 +510,7 @@ private:
 class SideBarRow : ListBoxRow {
 private:
     string _sessionUUID;
+    string rawName;
     Label lblIndex;
     SideBar sidebar;
     Window dragImage;
@@ -578,7 +630,8 @@ private:
         img.setFromPixbuf(pb);
         // Fix #1637
         _sessionUUID = session.uuid;
-        lblName.setText(session.displayName);
+        rawName = session.displayName;
+        updateName();
         if (session.uuid in notifications) {
             SessionNotification sn = notifications[session.uuid];
             lblNCount.setText(format("%d", sn.messages.length));
@@ -704,11 +757,20 @@ public:
         updateUI(session, notifications, width, height);
     }
 
+    private void updateName() {
+        lblName.setText(rawName.replace(VARIABLE_SESSION_NUMBER, lblIndex.getText()));
+    }
+
+    @property string name() {
+        return lblName.getText();
+    }
+
     @property string sessionUUID() {
         return _sessionUUID;
     }
 
     @property void sessionIndex(ulong value) {
         lblIndex.setText(to!string(value));
+        updateName();
     }
 }

@@ -5,6 +5,7 @@
 module gx.tilix.shortcuts;
 
 import std.algorithm;
+import std.array : join;
 import std.experimental.logger;
 import std.path;
 
@@ -51,7 +52,7 @@ ShortcutsWindow getShortcutWindow() {
         ShortcutsShortcut ss = cast(ShortcutsShortcut) builder.getObject(key);
         if (ss !is null) {
             string accelName = gsShortcuts.getString(key);
-            if (accelName == SHORTCUT_DISABLED) accelName.length = 0;
+            accelName = splitShortcut(accelName).join(" ");
             ss.setProperty("accelerator", accelName);
         } else {
             trace("Could not find shortcut for " ~ key);

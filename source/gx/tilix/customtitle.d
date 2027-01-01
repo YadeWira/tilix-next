@@ -149,11 +149,6 @@ private:
         return false;
     }
 
-    bool onSingleClickTimer() {
-        doEdit();
-        return false;
-    }
-
     enum ViewMode {LABEL, EDITOR}
 
     void setViewMode(ViewMode mode) {

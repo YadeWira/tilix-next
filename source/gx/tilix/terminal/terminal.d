@@ -20,6 +20,7 @@ import std.csv;
 import std.datetime;
 import std.exception;
 import std.experimental.logger;
+import std.file : exists;
 import std.format;
 import std.json;
 import std.math;
@@ -80,6 +81,7 @@ import gtk.Dialog;
 import gtk.DragAndDrop;
 import gtk.Entry;
 import gtk.EventBox;
+import cairo.ImageSurface;
 import gtk.FileChooserDialog;
 import gtk.FileFilter;
 import gtk.Frame;
@@ -150,6 +152,7 @@ import gx.tilix.terminal.layout;
 import gx.tilix.terminal.password;
 import gx.tilix.terminal.regex;
 import gx.tilix.terminal.search;
+import gx.tilix.terminal.sessionlog;
 import gx.tilix.terminal.util;
 import gx.tilix.terminal.monitor;
 import gx.tilix.terminal.activeprocess;
@@ -357,6 +360,10 @@ private:
     gulong[] vteHandlers;
     Overlay terminalOverlay;
     ScrolledWindow sw;
+    CssProvider cssPadding;
+    SessionLog sessionLog;
+    ImageSurface bgImage;
+    double bgImageOpacity = 0.2;
     Scrollbar sb;
 
     GPid gpid = 0;
@@ -663,8 +670,8 @@ private:
         //Clipboard actions
         saCopy = registerActionWithSettings(group, ACTION_PREFIX, ACTION_COPY, gsShortcuts, delegate(GVariant, SimpleAction) {
             if (vte.getHasSelection()) {
-                vte.copyClipboard();
-            } else if (ctrlCIsCopyShortcut()) {
+                copySelection();
+            } else if (ctrlCIsCopyShortcut() && isCtrlCEvent()) {
                 vte.feedChild("\u0003");
             }
         });
@@ -672,7 +679,7 @@ private:
             saCopyAsHtml = registerActionWithSettings(group, ACTION_PREFIX, ACTION_COPY_AS_HTML, gsShortcuts, delegate(GVariant, SimpleAction) {
                 if (vte.getHasSelection()) {
                     vte.copyClipboardFormat(VteFormat.HTML);
-                } else if (ctrlCIsCopyShortcut()) {
+                } else if (ctrlCIsCopyShortcut() && isCtrlCEvent()) {
                     vte.feedChild("\u0003");
                 }
             });
@@ -957,6 +964,16 @@ private:
             vte.getVadjustment().setValue(vte.getVadjustment().getValue() + 1);
         }, null, null);
 
+        // Scroll to the beginning
+        registerActionWithSettings(group, ACTION_PREFIX, ACTION_SCROLL_TOP, gsShortcuts, delegate(GVariant value, SimpleAction sa) {
+            vte.getVadjustment().setValue(vte.getVadjustment().getLower());
+        }, null, null);
+
+        // Scroll to the end
+        registerActionWithSettings(group, ACTION_PREFIX, ACTION_SCROLL_BOTTOM, gsShortcuts, delegate(GVariant value, SimpleAction sa) {
+            vte.getVadjustment().setValue(vte.getVadjustment().getUpper() - vte.getVadjustment().getPageSize());
+        }, null, null);
+
         // Page Up
         registerActionWithSettings(group, ACTION_PREFIX, ACTION_PAGE_UP, gsShortcuts, delegate(GVariant value, SimpleAction sa) {
             vte.getVadjustment().setValue(vte.getVadjustment().getValue() - vte.getVadjustment().getPageSize());
@@ -1139,8 +1156,21 @@ private:
         if (checkVTEVersion(VTE_VERSION_HYPERLINK)) {
             vte.setAllowHyperlink(true);
         }
+        if (checkVTEVersion(VTE_VERSION_HYPERLINK)) {
+            // Show the target of OSC 8 links, the visible text need not match it
+            vteHandlers ~= vte.addOnHyperlinkHoverUriChanged(delegate(string uri, GdkRectangle*, VTE) {
+                if (vte is null) return;
+                if (uri.length > 0) {
+                    vte.setTooltipText(uri);
+                } else {
+                    vte.setHasTooltip(false);
+                }
+            });
+        }
         //Event handlers
         vteHandlers ~= vte.addOnChildExited(&onTerminalChildExited);
+        // Lets the log notice a new width before more output arrives
+        vteHandlers ~= vte.addOnSizeAllocate(delegate(GdkRectangle*, Widget) { updateLog(); }, ConnectFlags.AFTER);
         vte.addOnBell(delegate(VTE) {
             // Originally planned on not showing bell when window is not active but too many edge cases
             // like window is active in different monitor, window is visible but not active, just a message
@@ -1151,6 +1181,7 @@ private:
             } else {
                 deferShowBell = true;
             }
+            notifyBell();
         });
 
         vteHandlers ~= vte.addOnWindowTitleChanged(delegate(VTE terminal) {
@@ -1187,6 +1218,7 @@ private:
         });
         vteHandlers ~= vte.addOnContentsChanged(delegate(VTE) {
             if (vte is null) return;
+            updateLog();
 
             // VTE configuration problem, Issue #34
             // This emits the CTE configuration warning based on whether the currentLocalDirectory is being set.
@@ -1324,7 +1356,7 @@ private:
             if (vte is null) return;
 
             if (vte.getHasSelection() && gsSettings.getBoolean(SETTINGS_COPY_ON_SELECT_KEY)) {
-                vte.copyClipboard();
+                copySelection();
             }
         });
 
@@ -1709,6 +1741,20 @@ private:
         return (text.indexOf("sudo") > -1) && (text.indexOf("\n") > -1);
     }
 
+    /**
+     * Send a desktop notification for a bell the user cannot see.
+     */
+    void notifyBell() {
+        if (!gsSettings.getBoolean(SETTINGS_NOTIFY_ON_BELL_KEY)) return;
+        Window window = cast(Window) getToplevel();
+        if (window !is null && window.isActive() && vte.getMapped()) return;
+
+        GNotification n = new GNotification(_("Terminal bell"));
+        n.setBody(getDisplayText(VARIABLE_TERMINAL_TITLE));
+        // Using the terminal UUID as ID replaces the previous one instead of stacking
+        tilix.sendNotification("bell-" ~ uuid, n);
+    }
+
     void advancedPaste(GdkAtom source) {
         string pasteText = Clipboard.get(source).waitForText();
         // waitForText() runs a nested main loop until the clipboard owner answers or
@@ -1740,6 +1786,24 @@ private:
             }
         }
         focusTerminal();
+    }
+
+    /**
+     * Copy the selection to the clipboard, optionally without the blanks
+     * that pad the end of each line.
+     */
+    void copySelection() {
+        vte.copyClipboard();
+        if (!gsSettings.getBoolean(SETTINGS_COPY_STRIP_TRAILING_WHITESPACE_KEY)) return;
+
+        // We own the clipboard at this point so this does not block
+        Clipboard clipboard = Clipboard.get(GDK_SELECTION_CLIPBOARD);
+        string text = clipboard.waitForText();
+        if (text.length == 0) return;
+        string stripped = text.split("\n").map!(line => line.stripRight()).join("\n");
+        if (stripped != text) {
+            clipboard.setText(stripped, cast(int) stripped.length);
+        }
     }
 
     void paste(GdkAtom source) {
@@ -2111,6 +2175,7 @@ private:
         gpid = -1;
         trace("Exit code received is " ~ to!string(status));
         if (vte is null) return;
+        updateLog(true);
 
         switch (gsProfile.getString(SETTINGS_PROFILE_EXIT_ACTION_KEY)) {
         case SETTINGS_PROFILE_EXIT_ACTION_RESTART_VALUE:
@@ -2304,6 +2369,15 @@ private:
                     return true;
 
                 widget.grabFocus();
+                if (gsSettings.getBoolean(SETTINGS_PASTE_ON_RIGHT_CLICK_KEY) &&
+                        !(event.button.state & (GdkModifierType.SHIFT_MASK | GdkModifierType.CONTROL_MASK | GdkModifierType.MOD1_MASK))) {
+                    if (gsSettings.getBoolean(SETTINGS_PASTE_ADVANCED_DEFAULT_KEY)) {
+                        advancedPaste(GDK_SELECTION_CLIPBOARD);
+                    } else {
+                        paste(GDK_SELECTION_CLIPBOARD);
+                    }
+                    return true;
+                }
                 showContextPopover(event);
                 return true;
             case MouseButton.MIDDLE:
@@ -2324,6 +2398,21 @@ private:
     /**
      * Whether Ctrl+C is currently assigned to Copy or Copy as HTML.
      */
+    bool isCtrlCEvent() {
+        import gtk.Main : Main;
+        import gdk.Keymap : Keymap;
+
+        Event event = Main.getCurrentEvent();
+        if (event is null || event.type != EventType.KEY_PRESS) return false;
+        if (!(event.key.state & GdkModifierType.CONTROL_MASK)) return false;
+        if (event.key.state & (GdkModifierType.SHIFT_MASK | GdkModifierType.MOD1_MASK)) return false;
+        if (event.key.keyval == GdkKeysyms.GDK_c) return true;
+        // Accelerators also match by key position on non Latin layouts
+        GdkKeymapKey[] keys;
+        if (!Keymap.getDefault().getEntriesForKeyval(GdkKeysyms.GDK_c, keys)) return false;
+        return keys.canFind!(k => k.keycode == event.key.hardwareKeycode);
+    }
+
     bool ctrlCIsCopyShortcut() {
         string[] actions = tilix.getActionsForAccel("<Ctrl>c");
         return actions.length > 0 &&
@@ -2687,6 +2776,20 @@ private:
         case SETTINGS_AUTO_HIDE_MOUSE_KEY:
             vte.setMouseAutohide(gsSettings.getBoolean(SETTINGS_AUTO_HIDE_MOUSE_KEY));
             break;
+        case SETTINGS_PROFILE_BG_IMAGE_KEY:
+            loadProfileBackgroundImage();
+            vte.queueDraw();
+            break;
+        case SETTINGS_PROFILE_BG_IMAGE_OPACITY_KEY:
+            bgImageOpacity = gsProfile.getInt(SETTINGS_PROFILE_BG_IMAGE_OPACITY_KEY) / 100.0;
+            vte.queueDraw();
+            break;
+        case SETTINGS_PROFILE_LOG_OUTPUT_KEY, SETTINGS_PROFILE_LOG_DIRECTORY_KEY:
+            applyLogging();
+            break;
+        case SETTINGS_TERMINAL_PADDING_KEY:
+            applyPadding();
+            break;
         case SETTINGS_TERMINAL_TITLE_STYLE_KEY:
             string value = gsSettings.getString(SETTINGS_TERMINAL_TITLE_STYLE_KEY);
             if (value == SETTINGS_TERMINAL_TITLE_STYLE_VALUE_SMALL) {
@@ -2810,6 +2913,10 @@ private:
             SETTINGS_PROFILE_FONT_KEY,
             SETTINGS_PROFILE_TITLE_KEY,
             SETTINGS_TERMINAL_TITLE_STYLE_KEY, SETTINGS_AUTO_HIDE_MOUSE_KEY,
+            SETTINGS_TERMINAL_PADDING_KEY,
+            SETTINGS_PROFILE_LOG_OUTPUT_KEY,
+            SETTINGS_PROFILE_BG_IMAGE_KEY,
+            SETTINGS_PROFILE_BG_IMAGE_OPACITY_KEY,
             SETTINGS_PROFILE_USE_CURSOR_COLOR_KEY,
             SETTINGS_PROFILE_USE_HIGHLIGHT_COLOR_KEY,
             SETTINGS_ALL_CUSTOM_HYPERLINK_KEY,
@@ -2834,6 +2941,82 @@ private:
         foreach (key; keys) {
             applyPreference(key);
         }
+    }
+
+    void loadProfileBackgroundImage() {
+        if (bgImage !is null) {
+            bgImage.destroy();
+            bgImage = null;
+        }
+        string filename = gsProfile.getString(SETTINGS_PROFILE_BG_IMAGE_KEY);
+        if (filename.length == 0 || !exists(filename)) return;
+        try {
+            // Bounded so a huge photo does not get held in every terminal
+            Pixbuf image = new Pixbuf(filename, 1920, 1200, true);
+            bgImage = renderImage(image, true);
+            image.destroy();
+        } catch (GException ge) {
+            errorf("Could not load image '%s': %s", filename, ge.msg);
+        }
+    }
+
+    // Start or stop logging to match the profile
+    void applyLogging() {
+        closeLog();
+        if (!gsProfile.getBoolean(SETTINGS_PROFILE_LOG_OUTPUT_KEY)) return;
+        glong row, column;
+        vte.getCursorPosition(column, row);
+        try {
+            sessionLog = new SessionLog(gsProfile.getString(SETTINGS_PROFILE_LOG_DIRECTORY_KEY), _terminalUUID, row,
+                    vte.getColumnCount());
+        } catch (Exception e) {
+            error("Could not create the terminal log", e);
+        }
+    }
+
+    // includeCursorRow is set for the last write, when no more output follows
+    void updateLog(bool includeCursorRow = false) {
+        if (sessionLog is null || vte is null) return;
+        if (currentScreen != TerminalScreen.NORMAL) return;
+        glong row, column;
+        vte.getCursorPosition(column, row);
+        try {
+            SessionLog.Screen screen;
+            screen.endRow = includeCursorRow ? row + 1 : row;
+            screen.columns = vte.getColumnCount();
+            screen.visibleRows = vte.getRowCount();
+            // The adjustment is in rows or pixels, the page is the visible rows
+            auto adjustment = vte.getVadjustment();
+            screen.ringRows = adjustment.getPageSize() > 0 ?
+                    cast(long) (adjustment.getUpper() * screen.visibleRows / adjustment.getPageSize() + 0.5) : screen.visibleRows;
+            screen.scrollback = gsProfile.getBoolean(SETTINGS_PROFILE_UNLIMITED_SCROLL_KEY) ||
+                    gsProfile.getInt(SETTINGS_PROFILE_SCROLLBACK_LINES_KEY) > 0;
+            sessionLog.update(screen, includeCursorRow, delegate(long first, long last) {
+                return getTerminalTextRange(cast(glong) first, 0, cast(glong) last, vte.getColumnCount());
+            });
+        } catch (Exception e) {
+            error("Could not write the terminal log", e);
+            closeLog();
+        }
+    }
+
+    void closeLog() {
+        if (sessionLog is null) return;
+        SessionLog log = sessionLog;
+        sessionLog = null;
+        try {
+            log.close();
+        } catch (Exception e) {
+            error("Could not close the terminal log", e);
+        }
+    }
+
+    void applyPadding() {
+        if (cssPadding is null) {
+            cssPadding = new CssProvider();
+            vte.getStyleContext().addProvider(cssPadding, STYLE_PROVIDER_PRIORITY_APPLICATION);
+        }
+        cssPadding.loadFromData(format("vte-terminal { padding: %dpx; }", gsSettings.getInt(SETTINGS_TERMINAL_PADDING_KEY)));
     }
 
     VteTextBlinkMode getTextBlinkMode(string mode) {
@@ -3853,14 +4036,28 @@ private:
             cr.paint();
             cr.resetClip();
         }
+        //Draw the profile background image
+        if (bgImage !is null) {
+            cr.save();
+            cr.pushGroup();
+            renderImage(cr, bgImage, to!int(width), to!int(height), ImageLayoutMode.SCALE);
+            cr.popGroupToSource();
+            cr.paintWithAlpha(bgImageOpacity);
+            cr.restore();
+        }
+
         //Draw Margin line
         if (margin > 0 && marginEnabled) {
             double r, g, b;
             contrast(0.40, vteFG, r, g, b);
             cr.setSourceRgba(r, g, b, 1.0);
             cr.setDash(marginDash, 0.0);
-            cr.moveTo(vte.getCharWidth() * margin, 0);
-            cr.lineTo(vte.getCharWidth() * margin, height);
+            import gtk.Border : Border;
+            Border padding;
+            vte.getStyleContext().getPadding(vte.getStateFlags(), padding);
+            double x = padding.left() + vte.getCharWidth() * margin;
+            cr.moveTo(x, 0);
+            cr.lineTo(x, height);
             cr.stroke();
         }
 
@@ -4217,6 +4414,12 @@ public:
      * called multiple times with no ill effect.
      */
     void finalizeTerminal() {
+        updateLog(true);
+        closeLog();
+        if (bgImage !is null) {
+            bgImage.destroy();
+            bgImage = null;
+        }
         // Disconnect all the VTE handlers, check for null since this
         // method can be called multiple times
         if (vte !is null) {

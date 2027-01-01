@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tilix\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-01 15:32-0500\n"
+"POT-Creation-Date: 2026-12-31 19:10-0500\n"
 "PO-Revision-Date: 2024-01-17 12:06+0000\n"
 "Last-Translator: Ecron <ecron_89@hotmail.com>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/tilix/"
@@ -18,33 +18,58 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.4-dev\n"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:4
-#: data/pkg/desktop/com.gexperts.Tilix.desktop.in:4
-#: source/gx/tilix/application.d:321 source/gx/tilix/appwindow.d:1694
-msgid "Tilix"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/desktop/com.gexperts.TilixNG.desktop.in:3
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:4
+#, fuzzy
+msgid "Tilix-NG"
 msgstr "Tilix"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:5
-#: data/pkg/desktop/com.gexperts.Tilix.desktop.in:5
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/desktop/com.gexperts.TilixNG.desktop.in:4
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:5
 msgid "A tiling terminal for GNOME"
 msgstr "Un mosaic de Terminals per a Gnome"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:9
-msgid "Tilix is a tiling terminal emulator."
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/desktop/com.gexperts.TilixNG.desktop.in:5
+#, fuzzy
+msgid "shell;prompt;command;commandline;cmd;terminal;"
+msgstr "intèrpret d'ordres;indicador;ordre;línia d'ordres;"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/desktop/com.gexperts.TilixNG.desktop.in:16
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:746
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1663
+msgid "New Window"
+msgstr "Finestra nova"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/desktop/com.gexperts.TilixNG.desktop.in:20
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1663
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/session.d:1718
+msgid "New Session"
+msgstr "Sessió nova"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/desktop/com.gexperts.TilixNG.desktop.in:24
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:770
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:264
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:415
+msgid "Preferences"
+msgstr "Preferències"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:9
+#, fuzzy
+msgid "Tilix-NG is a tiling terminal emulator."
 msgstr "El Tilix és un emulador de terminals en mosaic."
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:12
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:12
 msgid "It lets you:"
 msgstr "Us permet:"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:14
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:14
 msgid ""
 "Layout terminals in any fashion by splitting them horizontally or vertically"
 msgstr ""
 "Disposar les terminals de qualsevol manera dividint-les horitzontalment o "
 "verticalment"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:15
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:15
 msgid ""
 "Terminals can be re-arranged using drag and drop both within and between "
 "windows"
@@ -52,13 +77,13 @@ msgstr ""
 "Els terminals es poden tornar a organitzar arrossegant-les i soltant-les "
 "dins i entre les finestres"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:16
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:16
 msgid "Terminals can be detached into a new window via drag and drop"
 msgstr ""
 "Els terminals es poden desconnectar en una finestra nova mitjançant "
 "arrossegar i soltar"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:17
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:17
 msgid ""
 "Input can be synchronized between terminals so commands typed in one "
 "terminal are replicated to the others"
@@ -66,15 +91,15 @@ msgstr ""
 "L’entrada es pot sincronitzar entre els terminals de manera que les ordres "
 "escrites en un terminal es repliquen als altres"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:18
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:18
 msgid "The grouping of terminals can be saved and loaded from disk"
 msgstr "L’agrupació de terminals es pot desar i carregar des del disc"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:19
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:19
 msgid "Terminals support custom titles"
 msgstr "Els terminals poden tenir títols personalitzats"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:20
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:20
 msgid ""
 "Color schemes are stored in files and custom color schemes can be created by "
 "simply creating a new file"
@@ -82,17 +107,17 @@ msgstr ""
 "Els esquemes de color s'emmagatzemen en fitxers i se'n poden crear de "
 "personalitzats simplement creant un fitxer nou"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:21
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:21
 msgid "Transparent background"
 msgstr "Fons transparent"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:22
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:22
 msgid "Supports notifications when processes are completed out of view"
 msgstr ""
 "Compatible amb les notificacions quan els processos es completen fora de "
 "vista"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:24
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:24
 msgid ""
 "The application was written using GTK 3 and an effort was made to conform to "
 "GNOME Human Interface Guidelines (HIG). As a result, it does use client-side-"
@@ -102,165 +127,287 @@ msgstr ""
 "directrius de la interfície humana de GNOME (HIG). Com a resultat, utilitza "
 "decoracions laterals del client, tot i que es pot desactivar si voleu."
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:28
-msgid "Tilix has been tested with GNOME and with Unity."
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:28
+#, fuzzy
+msgid "Tilix-NG has been tested with GNOME and with Unity."
 msgstr "El Tilix s'ha provat amb el GNOME i amb el Unity."
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:31
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:31
 msgid "Gerald Nunn"
 msgstr "Gerald Nunn"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:61
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:95
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:121
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:61
+msgid ""
+"First tilix-next release, marked alpha: bug fixes and small features picked "
+"up from gnunn1/tilix's open issues and pull requests while that project "
+"looks for maintainers."
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:62
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:95
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:129
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:155
 msgid "This release adds the following features:"
 msgstr "Aquesta versió afegeix les funcions següents:"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:63
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:64
+msgid ""
+"Add ClipboardPrompt trigger action, a safe alternative to OSC 52: matches "
+"visible marker text (not raw escape sequences), decodes it, and shows an "
+"InfoBar with Copy/Ignore buttons, never writing to the clipboard without an "
+"explicit click. Includes contrib/tilix-copy.sh helper script"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:65
+msgid ""
+"Add optional Sixel image protocol support, letting programs draw real images "
+"directly in the terminal (img2sixel, chafa -f sixel, etc.). Off by default, "
+"enabled per profile under Compatibility. This also required fixing VTE "
+"itself, which decodes and stores sixel images but never draws them, leaving "
+"a correctly-sized blank gap where the picture should be: patches/vte-draw-"
+"sixel-images.patch supplies the missing drawing code (43 lines, calling "
+"VTE's own already-written Image::paint()), and contrib/build-vte-sixel.sh "
+"builds a patched VTE into a private prefix without touching the system one. "
+"See the README and patches/README.md. Note that no stable VTE release "
+"contains sixel at all: upstream strips the sixel sources before every "
+"release and restores them afterwards, so 0.76.x through 0.84.1 ship without "
+"them and the enable-sixel API is a silent no-op there"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:66
 #, fuzzy
-msgid "Add close button to search box"
-msgstr "Tanca la caixa de cerca"
+msgid "Add GitHub Dark color scheme"
+msgstr "De fet, instal·la l'esquema de colors Yaru"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:64
-msgid "Replace variables in custom link commands"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:67
+#, fuzzy
+msgid "Add \"Scale (fit)\" background image mode"
+msgstr "Reinicieu la imatge de fons"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:68
+msgid "Add option to remap Ctrl+Backspace (e.g. to Control-W, delete word)"
 msgstr ""
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:65
-msgid "Follow system color-scheme for default theme-variant"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:69
+msgid ""
+"Add \"Clear\" action to clear terminal output while keeping the current "
+"command line intact"
 msgstr ""
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:67
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:101
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:127
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:156
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:166
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:71
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:101
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:135
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:161
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:190
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:200
 msgid "This release fixes the following bugs:"
 msgstr "Aquesta versió corregeix els errors següents:"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:69
-msgid "nautilus: Don't import a specific version"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:73
+msgid ""
+"Fix the entire Triggers feature (UpdateTitle, SendText, SendNotification, "
+"etc.) never firing on any modern/stock VTE: the contents-changed signal was "
+"wired up behind a check for a signal that only ever existed on old, distro-"
+"patched VTE builds, and gtk-d's getTextRange() wrapper always returns empty "
+"text on current VTE due to a deprecated parameter it can't avoid passing"
 msgstr ""
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:70
-msgid "nautilus: Add compatibility with Nautilus 43"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:74
+msgid ""
+"Fix crash on OSC 7 sequences with hostnames GLib rejects (e.g. starting with "
+"a digit, or containing \"_\"), such as from conda or container shells"
 msgstr ""
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:71
-msgid "nautilus: Avoid shell injection in open-tilix plugin"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:75
+msgid ""
+"Fix crash opening Keyboard Shortcuts on systems where GtkBuilder hadn't "
+"already seen GtkShortcutsWindow registered"
 msgstr ""
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:72
-msgid "Drop manpage country names"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:76
+msgid ""
+"Fix invisible drag-icon window blocking clicks after an interrupted title-"
+"bar drag"
 msgstr ""
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:73
-msgid "Replace std.xml with GMarkup-based parser"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:77
+msgid "Fix crash when a terminal title contains an unescaped \"&\""
 msgstr ""
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:74
-msgid "icon: Fix up prompt pictogram alignment"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:78
+msgid "Fix install.sh reporting the wrong missing package for some commands"
 msgstr ""
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:75
-msgid "Fix GLib critical warnings on startup"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:79
+msgid ""
+"Fix build failing at link time with undefined references to inflate/deflate/"
+"etc. (zlib wasn't linked explicitly)"
 msgstr ""
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:77
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:80
+msgid "Work around a dmd template-emission bug that could break builds"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:82
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:111
 #, fuzzy
 msgid "This release includes the following changes:"
 msgstr "Aquesta versió corregeix els errors següents:"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:79
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:84
+msgid "Spanish (es) translation completed to 100%"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:85
+msgid ""
+"po/LINGUAS fixed to include locale files that existed on disk but weren't "
+"being shipped (da, et, hi, ka, pt, ta)"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:86
+msgid "README rewritten to reflect tilix-next as an actively maintained fork"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:88
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:120
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:146
+msgid "With contributions from:"
+msgstr "Amb les aportacions de:"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:89
+msgid ""
+"YadeWira, Tim Purschke, algj, Robert Ruse, Ruby Lazuli, Andrei Horodniceanu, "
+"Hiroki Noda, taoky"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:97
+#, fuzzy
+msgid "Add close button to search box"
+msgstr "Tanca la caixa de cerca"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:98
+msgid "Replace variables in custom link commands"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:99
+msgid "Follow system color-scheme for default theme-variant"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:103
+msgid "nautilus: Don't import a specific version"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:104
+msgid "nautilus: Add compatibility with Nautilus 43"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:105
+msgid "nautilus: Avoid shell injection in open-tilix plugin"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:106
+msgid "Drop manpage country names"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:107
+msgid "Replace std.xml with GMarkup-based parser"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:108
+msgid "icon: Fix up prompt pictogram alignment"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:109
+msgid "Fix GLib critical warnings on startup"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:113
 msgid "Change Gnome to GNOME"
 msgstr ""
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:80
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:114
 msgid "Replaced icon with more proportional one"
 msgstr ""
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:81
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:115
 #, fuzzy
 msgid "Update to GtkD 3.10.0"
 msgstr "Actualització a GtkD 3.9.0"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:82
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:116
 msgid "ci: Run Ubuntu builds in container as well"
 msgstr ""
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:83
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:117
 msgid "Change label of \"view shortcuts\" action"
 msgstr ""
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:84
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:118
 msgid "Clarify tooltip of \"reset to default\" button for keyboard shortcuts"
 msgstr ""
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:86
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:112
-msgid "With contributions from:"
-msgstr "Amb les aportacions de:"
-
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:87
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:121
 msgid ""
 "Aaron Honeycutt, Andrea Agosti, Arne Jørgensen, Eugene Ivanov, Felix "
 "Buehler, Jeremy Bicha, Jiehong Ma, Matthias Klumpp, Waldir Pimenta, Zsombor "
 "Welker, taoky"
 msgstr ""
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:94
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:128
 msgid "Tilix is still looking for a new maintainer!"
 msgstr "Tilix encara està buscant un mantenidor nou!"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:97
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:131
 msgid "Disable advanced paste when there is no linebreak like iTerm2"
 msgstr ""
 "Desactiva l'enganxada avançada quan no hi hagi cap salt de línia com a iTerm2"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:98
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:132
 msgid "Add environment variable when in quake mode"
 msgstr "Afegeix una variable d'entorn quan estigui en mode quake"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:99
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:133
 msgid "Add possibility to configure always enabled regex"
 msgstr "Afegeix possibilitat de configurar una regex sempre habilitada"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:103
-msgid "More appdata -&gt; metainfo move"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:137
+#, fuzzy
+msgid "More appdata -> metainfo move"
 msgstr "Més moviment appdata -&gt; metainfo"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:104
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:138
 msgid "Add meson target for man page translations"
 msgstr "Afegeix un objectiu de mesó per a traduccions de pàgines de manual"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:105
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:139
 msgid "Update flatpak manifest"
 msgstr "Actualitzar el manifest flatpak"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:106
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:140
 msgid "meson: drop unused argument for i18n.merge_file()"
 msgstr "meson: elimina l'argument no utilitzat per a i18n.merge_file()"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:107
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:141
 msgid "Stop using deprecated Meson features"
 msgstr "Deixar d'utilitzar funcions obsoletes de Meson"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:108
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:142
 msgid ""
 "Keep quake window open if focus is restored before timeout has been reached"
 msgstr ""
 "Mantenir oberta la finestra del mode Quake si el focus es restaura abans que "
 "finalitzi el temps d'espera"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:109
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:143
 #, fuzzy
 msgid "Don't check GtkDragResult (Wayland compatibility)"
 msgstr "No marcar GtkDragResult"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:110
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:144
 msgid "Don't add application/x-rootwindow-drop to dragSourceSet targets"
 msgstr "No afegir application/x-rootwindow-drop als objectius dragSourceSet"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:113
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:147
 msgid ""
 "Alan Scherger, Antoine Belvire, David King, Jan Beich, kohnish, luk1337, "
 "matishadow, Winston Hoy, Matthias Klumpp"
@@ -268,7 +415,7 @@ msgstr ""
 "Alan Scherger, Antoine Belvire, David King, Jan Beich, kohnish, luk1337, "
 "matishadow, Winston Hoy, Matthias Klumpp"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:119
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:153
 msgid ""
 "Tilix is looking for maintainers! At the moment, only very minimal "
 "maintenance is done, no new features will be implemented and pull-requests "
@@ -278,91 +425,91 @@ msgstr ""
 "mínim, no s'implementaran noves funcions i les sol·licituds d'extracció es "
 "poden revisar molt lentament."
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:120
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:154
 msgid "If you are interested in helping Tilix, please chime in!"
 msgstr "Si estàs interessat a ajudar a Tilix, si us plau, participa!"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:123
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:157
 msgid "Actually install Yaru color scheme"
 msgstr "De fet, instal·la l'esquema de colors Yaru"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:124
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:158
 #, fuzzy
 msgid "Give every tab the ${title} (instead of \"Default\")"
 msgstr "Posa ${title} a cada pestanya"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:125
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:159
 #, fuzzy
 msgid "Add option to strip trailing whitespace on paste (#1904)"
 msgstr ""
 "Addiciona l'opció de remoure els espais en blanc al final, mentre s'enganxa"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:129
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:163
 msgid "Fix saving of already saved session"
 msgstr "S'ha corregit el desament d'una sessió ja desada"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:130
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:164
 msgid "Add shortcut to \"Unselect all\""
 msgstr "Afegir la drecera «Desmarca-ho tot»"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:131
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:165
 msgid "Many Meson buildsystem fixes"
 msgstr "Moltes correccions al sistema de compilació meson"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:132
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:166
 msgid "Avoid missing the previous command exit code when encoding URLs"
 msgstr ""
 "Quan codifiqueu URL, ja no s'ignora el codi de sortida de l'ordre anterior"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:133
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:167
 msgid "Resolve some D deprecation messages"
 msgstr "Resolució d'alguns missatges d'obsolescència D"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:134
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:168
 msgid "Mention powerline/fonts in README"
 msgstr "Menciona powerline/fonts a README"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:135
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:169
 msgid "Avoid calling `values()` on a shared object"
 msgstr "Eviteu cridar `values()` en un objecte compartit"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:136
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:170
 msgid "Update metainfo data"
 msgstr "Actualitzar les dades metainfo"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:137
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:171
 msgid "Drop compat code for older D frontend versions"
 msgstr ""
 "S'ha eliminat el codi de compatibilitat per a versions anteriors de la "
 "interfície D"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:138
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:172
 msgid "Bump minimum VTE version to 0.46"
 msgstr "Augmenta a la versió mínima 0.46 per a VTE"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:139
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:173
 msgid "Remove deprecated Autotools support"
 msgstr "Elimina el suport obsolet d'Autotools"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:140
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:174
 msgid "Add release notes, NEWS file, automatic metainfo update"
 msgstr ""
 "S'han afegit notes de llançament, fitxer NEWS, actualització automàtica de "
 "metainfo"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:141
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:175
 msgid "Update to GtkD 3.9.0"
 msgstr "Actualització a GtkD 3.9.0"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:143
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:177
 msgid "This release updates translations."
 msgstr "Aquesta versió actualitza les traduccions."
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:148
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:182
 msgid "This release fixes the following bug:"
 msgstr "Aquesta versió soluciona l'error següent:"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:150
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:184
 msgid ""
 "Fixes a problem with the session sidebar getting out of sync after having "
 "deleted a session. See issues #1680, #1637 and #1699."
@@ -371,800 +518,845 @@ msgstr ""
 "sessió després d'haver suprimit una sessió. Vegeu els números 1680, 1637 i "
 "1699."
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:158
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:192
 msgid "Remove app menu for gnome 3.32"
 msgstr "Elimina el menú d'aplicacions per a gnome 3.32"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:159
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:193
 msgid "Update icon"
 msgstr "Actualitza Icona"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:160
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:194
 msgid "Minor fixes"
 msgstr "Correccions menors"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:168
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:202
 msgid "Small release to update localizations"
 msgstr "Petita versió per a actualitzar les localitzacions"
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:169
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:203
 msgid "Update to GtkD 3.8.5 to fix library name in GtkD."
 msgstr ""
 "Actualitzeu-lo al GtkD 3.8.5 per a corregir el nom de la biblioteca al GtkD."
 
-#: data/metainfo/com.gexperts.Tilix.appdata.xml.rel.in:175
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/metainfo/com.gexperts.TilixNG.appdata.xml.rel.in:209
 msgid "Some new features and bug fixes."
 msgstr "Algunes funcions noves i correccions d'errors."
 
-#: data/nautilus/open-tilix.py:119
-msgid "Open Remote Tilix"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/nautilus/open-tilix-ng.py:119
+#, fuzzy
+msgid "Open Remote Tilix-NG"
 msgstr "Obre el Tilix de forma remota"
 
-#: data/nautilus/open-tilix.py:120
-msgid "Open Remote Tilix In {}"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/nautilus/open-tilix-ng.py:120
+#, fuzzy
+msgid "Open Remote Tilix-NG In {}"
 msgstr "Obrir el Tilix remot a {}"
 
-#: data/nautilus/open-tilix.py:126
-msgid "Open In Tilix"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/nautilus/open-tilix-ng.py:126
+#, fuzzy
+msgid "Open In Tilix-NG"
 msgstr "Obre en Tilix"
 
-#: data/nautilus/open-tilix.py:127
-msgid "Open Tilix In {}"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/nautilus/open-tilix-ng.py:127
+#, fuzzy
+msgid "Open Tilix-NG In {}"
 msgstr "Obre el Tilix a {}"
 
-#: data/nautilus/open-tilix.py:138
-msgid "Open Remote Tilix Here"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/nautilus/open-tilix-ng.py:138
+#, fuzzy
+msgid "Open Remote Tilix-NG Here"
 msgstr "Obre el Tilix de forma remota aquí"
 
-#: data/nautilus/open-tilix.py:139
-msgid "Open Remote Tilix In This Directory"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/nautilus/open-tilix-ng.py:139
+#, fuzzy
+msgid "Open Remote Tilix-NG In This Directory"
 msgstr "Obre el Tilix de forma remota en aquest directori"
 
-#: data/nautilus/open-tilix.py:144
-msgid "Open Tilix Here"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/nautilus/open-tilix-ng.py:144
+#, fuzzy
+msgid "Open Tilix-NG Here"
 msgstr "Obre el Tilix aquí"
 
-#: data/nautilus/open-tilix.py:145
-msgid "Open Tilix In This Directory"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/nautilus/open-tilix-ng.py:145
+#, fuzzy
+msgid "Open Tilix-NG In This Directory"
 msgstr "Obre el Tilix en aquest directori"
 
-#: data/pkg/desktop/com.gexperts.Tilix.desktop.in:6
-#, fuzzy
-msgid "shell;prompt;command;commandline;cmd;terminal;"
-msgstr "intèrpret d'ordres;indicador;ordre;línia d'ordres;"
-
-#: data/pkg/desktop/com.gexperts.Tilix.desktop.in:17
-#: source/gx/tilix/appwindow.d:685 source/gx/tilix/prefeditor/prefdialog.d:1596
-msgid "New Window"
-msgstr "Finestra nova"
-
-#: data/pkg/desktop/com.gexperts.Tilix.desktop.in:21
-#: source/gx/tilix/prefeditor/prefdialog.d:1596 source/gx/tilix/session.d:1606
-msgid "New Session"
-msgstr "Sessió nova"
-
-#: data/pkg/desktop/com.gexperts.Tilix.desktop.in:25
-#: source/gx/tilix/appwindow.d:702 source/gx/tilix/prefeditor/prefdialog.d:263
-#: source/gx/tilix/prefeditor/prefdialog.d:414
-msgid "Preferences"
-msgstr "Preferències"
-
-#: data/resources/ui/shortcuts.ui:10 data/resources/ui/shortcuts.ui:15
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:10
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:15
 msgctxt "shortcut window"
 msgid "Application"
 msgstr "Aplicació"
 
-#: data/resources/ui/shortcuts.ui:19
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:19
 msgctxt "shortcut window"
 msgid "Open a new window"
 msgstr "Obre una finestra nova"
 
-#: data/resources/ui/shortcuts.ui:25
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:25
 msgctxt "shortcut window"
 msgid "Open a new session"
 msgstr "Obre una sessió nova"
 
-#: data/resources/ui/shortcuts.ui:31
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:31
 msgctxt "shortcut window"
 msgid "Open preferences"
 msgstr "Obre les preferències"
 
-#: data/resources/ui/shortcuts.ui:37
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:37
 msgctxt "shortcut window"
 msgid "Show keyboard shortcuts"
 msgstr "Mostra les dreceres del teclat"
 
-#: data/resources/ui/shortcuts.ui:45
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:45
 msgctxt "shortcut window"
 msgid "Window"
 msgstr "Finestra"
 
-#: data/resources/ui/shortcuts.ui:49
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:49
 msgctxt "shortcut window"
 msgid "Toggle fullscreen mode"
 msgstr "Commuta el mode a pantalla completa"
 
-#: data/resources/ui/shortcuts.ui:55
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:55
 msgctxt "shortcut window"
 msgid "View session sidebar"
 msgstr "Mostra la barra lateral de la sessió"
 
-#: data/resources/ui/shortcuts.ui:61
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:61
 msgctxt "shortcut window"
 msgid "Switch to next session"
 msgstr "Canvia a la sessió següent"
 
-#: data/resources/ui/shortcuts.ui:67
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:67
 msgctxt "shortcut window"
 msgid "Switch to previous session"
 msgstr "Canvia a la sessió anterior"
 
-#: data/resources/ui/shortcuts.ui:73
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:73
 msgctxt "shortcut window"
 msgid "Reorder to next session"
 msgstr "Reordena a la sessió següent"
 
-#: data/resources/ui/shortcuts.ui:79
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:79
 msgctxt "shortcut window"
 msgid "Reorder to previous session"
 msgstr "Reordena a la sessió anterior"
 
-#: data/resources/ui/shortcuts.ui:85
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:85
 msgctxt "shortcut window"
 msgid "Switch to session 1"
 msgstr "Canvia a la sessió 1"
 
-#: data/resources/ui/shortcuts.ui:91
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:91
 msgctxt "shortcut window"
 msgid "Switch to session 2"
 msgstr "Canvia a la sessió 2"
 
-#: data/resources/ui/shortcuts.ui:97
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:97
 msgctxt "shortcut window"
 msgid "Switch to session 3"
 msgstr "Canvia a la sessió 3"
 
-#: data/resources/ui/shortcuts.ui:103
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:103
 msgctxt "shortcut window"
 msgid "Switch to session 4"
 msgstr "Canvia a la sessió 4"
 
-#: data/resources/ui/shortcuts.ui:109
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:109
 msgctxt "shortcut window"
 msgid "Switch to session 5"
 msgstr "Canvia a la sessió 5"
 
-#: data/resources/ui/shortcuts.ui:115
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:115
 msgctxt "shortcut window"
 msgid "Switch to session 6"
 msgstr "Canvia a la sessió 6"
 
-#: data/resources/ui/shortcuts.ui:121
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:121
 msgctxt "shortcut window"
 msgid "Switch to session 7"
 msgstr "Canvia a la sessió 7"
 
-#: data/resources/ui/shortcuts.ui:127
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:127
 msgctxt "shortcut window"
 msgid "Switch to session 8"
 msgstr "Canvia a la sessió 8"
 
-#: data/resources/ui/shortcuts.ui:133
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:133
 msgctxt "shortcut window"
 msgid "Switch to session 9"
 msgstr "Canvia a la sessió 9"
 
-#: data/resources/ui/shortcuts.ui:139
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:139
 msgctxt "shortcut window"
 msgid "Switch to session 10"
 msgstr "Canvia a la sessió 10"
 
-#: data/resources/ui/shortcuts.ui:150
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:150
 msgctxt "shortcut window"
 msgid "Session"
 msgstr "Sessió"
 
-#: data/resources/ui/shortcuts.ui:155
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:155
 msgctxt "shortcut window"
 msgid "File"
 msgstr "Fitxer"
 
-#: data/resources/ui/shortcuts.ui:159
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:159
 msgctxt "shortcut window"
 msgid "Close the current session"
 msgstr "Tanca la sessió actual"
 
-#: data/resources/ui/shortcuts.ui:165
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:165
+msgctxt "shortcut window"
+msgid "Rotate the layout"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:171
+#, fuzzy
+msgctxt "shortcut window"
+msgid "Move terminal to the next session"
+msgstr "Reordena a la sessió següent"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:177
+#, fuzzy
+msgctxt "shortcut window"
+msgid "Move terminal to the previous session"
+msgstr "Reordena a la sessió anterior"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:183
+#, fuzzy
+msgctxt "shortcut window"
+msgid "Move terminal to a new session"
+msgstr "Crea una sessió nova"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:189
 msgctxt "shortcut window"
 msgid "Save the current session"
 msgstr "Desa la sessió actual"
 
-#: data/resources/ui/shortcuts.ui:171
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:195
 msgctxt "shortcut window"
 msgid "Save the current session with new filename"
 msgstr "Deseu la sessió actual amb un altre nom"
 
-#: data/resources/ui/shortcuts.ui:177
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:201
 msgctxt "shortcut window"
 msgid "Open a saved session"
 msgstr "Obre una sessió desada"
 
-#: data/resources/ui/shortcuts.ui:185
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:209
 msgctxt "shortcut window"
 msgid "Add"
 msgstr "Afegeix"
 
-#: data/resources/ui/shortcuts.ui:189
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:213
 msgctxt "shortcut window"
 msgid "Add terminal right"
 msgstr "Afegeix un terminal a la dreta"
 
-#: data/resources/ui/shortcuts.ui:195
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:219
 msgctxt "shortcut window"
 msgid "Add terminal down"
 msgstr "Afegeix un terminal a sota"
 
-#: data/resources/ui/shortcuts.ui:201
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:225
 msgctxt "shortcut window"
 msgid "Add terminal automatically"
 msgstr "Afegeix un terminal automàticament"
 
-#: data/resources/ui/shortcuts.ui:209
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:233
 msgctxt "shortcut window"
 msgid "Resize"
 msgstr "Canvia la mida"
 
-#: data/resources/ui/shortcuts.ui:213
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:237
 msgctxt "shortcut window"
 msgid "Resize the terminal up"
 msgstr "Canvia la mida del terminal superior"
 
-#: data/resources/ui/shortcuts.ui:219
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:243
 msgctxt "shortcut window"
 msgid "Resize the terminal down"
 msgstr "Canvia la mida del terminal inferior"
 
-#: data/resources/ui/shortcuts.ui:225
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:249
 msgctxt "shortcut window"
 msgid "Resize the terminal left"
 msgstr "Canvia la mida del terminal de l'esquerra"
 
-#: data/resources/ui/shortcuts.ui:231
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:255
 msgctxt "shortcut window"
 msgid "Resize the terminal right"
 msgstr "Canvia la mida del termina de la dreta"
 
-#: data/resources/ui/shortcuts.ui:239 data/resources/ui/shortcuts.ui:517
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:263
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:553
 msgctxt "shortcut window"
 msgid "Other"
 msgstr "Altre"
 
-#: data/resources/ui/shortcuts.ui:243
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:267
 msgctxt "shortcut window"
 msgid "Edit the session name"
 msgstr "Edita el nom de la sessió"
 
-#: data/resources/ui/shortcuts.ui:249
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:273
 msgctxt "shortcut window"
 msgid "Synchronize the input"
 msgstr "Sincronitza l'entrada"
 
-#: data/resources/ui/shortcuts.ui:257 data/resources/ui/shortcuts.ui:299
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:281
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:323
 msgctxt "shortcut window"
 msgid "Switch"
 msgstr "Commutador"
 
-#: data/resources/ui/shortcuts.ui:261
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:285
 msgctxt "shortcut window"
 msgid "Switch to next terminal"
 msgstr "Commuta al terminal següent"
 
-#: data/resources/ui/shortcuts.ui:267
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:291
 msgctxt "shortcut window"
 msgid "Switch to previous terminal"
 msgstr "Commuta al terminal anterior"
 
-#: data/resources/ui/shortcuts.ui:273
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:297
 msgctxt "shortcut window"
 msgid "Switch to the terminal up"
 msgstr "Commuta al terminal superior"
 
-#: data/resources/ui/shortcuts.ui:279
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:303
 msgctxt "shortcut window"
 msgid "Switch to the terminal down"
 msgstr "Commuta al terminal inferior"
 
-#: data/resources/ui/shortcuts.ui:285
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:309
 msgctxt "shortcut window"
 msgid "Switch to the terminal left"
 msgstr "Commuta al terminal esquerre"
 
-#: data/resources/ui/shortcuts.ui:291
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:315
 msgctxt "shortcut window"
 msgid "Switch to the terminal right"
 msgstr "Commuta al terminal dret"
 
-#: data/resources/ui/shortcuts.ui:303
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:327
 msgctxt "shortcut window"
 msgid "Switch to terminal 1"
 msgstr "Commuta al terminal 1"
 
-#: data/resources/ui/shortcuts.ui:309
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:333
 msgctxt "shortcut window"
 msgid "Switch to terminal 2"
 msgstr "Commuta al terminal 2"
 
-#: data/resources/ui/shortcuts.ui:315
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:339
 msgctxt "shortcut window"
 msgid "Switch to terminal 3"
 msgstr "Commuta al terminal 3"
 
-#: data/resources/ui/shortcuts.ui:321
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:345
 msgctxt "shortcut window"
 msgid "Switch to terminal 4"
 msgstr "Commuta al terminal 4"
 
-#: data/resources/ui/shortcuts.ui:327
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:351
 msgctxt "shortcut window"
 msgid "Switch to terminal 5"
 msgstr "Commuta al terminal 5"
 
-#: data/resources/ui/shortcuts.ui:333
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:357
 msgctxt "shortcut window"
 msgid "Switch to terminal 6"
 msgstr "Commuta al terminal 6"
 
-#: data/resources/ui/shortcuts.ui:339
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:363
 msgctxt "shortcut window"
 msgid "Switch to terminal 7"
 msgstr "Commuta al terminal 7"
 
-#: data/resources/ui/shortcuts.ui:345
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:369
 msgctxt "shortcut window"
 msgid "Switch to terminal 8"
 msgstr "Commuta al terminal 8"
 
-#: data/resources/ui/shortcuts.ui:351
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:375
 msgctxt "shortcut window"
 msgid "Switch to terminal 9"
 msgstr "Commuta al terminal 9"
 
-#: data/resources/ui/shortcuts.ui:357
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:381
 msgctxt "shortcut window"
 msgid "Switch to terminal 10"
 msgstr "Commuta al terminal 9"
 
-#: data/resources/ui/shortcuts.ui:368
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:392
 msgctxt "shortcut window"
 msgid "Terminal"
 msgstr "Terminal"
 
-#: data/resources/ui/shortcuts.ui:373 data/resources/ui/shortcuts.ui:377
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:397
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:401
 msgctxt "shortcut window"
 msgid "Find"
 msgstr "Cerca"
 
-#: data/resources/ui/shortcuts.ui:383
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:407
 msgctxt "shortcut window"
 msgid "Find next"
 msgstr "Troba la següent"
 
-#: data/resources/ui/shortcuts.ui:389
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:413
 msgctxt "shortcut window"
 msgid "Find previous"
 msgstr "Troba l'anterior"
 
-#: data/resources/ui/shortcuts.ui:397
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:421
 msgctxt "shortcut window"
 msgid "Clipboard"
 msgstr "Porta-retalls"
 
-#: data/resources/ui/shortcuts.ui:401
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:425
 msgctxt "shortcut window"
 msgid "Copy"
 msgstr "Copia"
 
-#: data/resources/ui/shortcuts.ui:407
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:431
 msgctxt "shortcut window"
 msgid "Copy As HTML"
 msgstr "Copia com a HTML"
 
-#: data/resources/ui/shortcuts.ui:413
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:437
 msgctxt "shortcut window"
 msgid "Paste"
 msgstr "Enganxa"
 
-#: data/resources/ui/shortcuts.ui:419
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:443
 msgctxt "shortcut window"
 msgid "Paste selection"
 msgstr "Enganxa la selecció"
 
-#: data/resources/ui/shortcuts.ui:425
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:449
 msgctxt "shortcut window"
 msgid "Advanced paste"
 msgstr "Enganxament avançat"
 
-#: data/resources/ui/shortcuts.ui:431
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:455
 msgctxt "shortcut window"
 msgid "Select all"
 msgstr "Selecciona-ho tot"
 
-#: data/resources/ui/shortcuts.ui:437
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:461
 msgctxt "shortcut window"
 msgid "Unselect all"
 msgstr "Desmarcar-ho tot"
 
-#: data/resources/ui/shortcuts.ui:443
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:467
 #, fuzzy
 msgctxt "shortcut window"
 msgid "Clear output"
 msgstr "Sortida nova"
 
-#: data/resources/ui/shortcuts.ui:451
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:475
 msgctxt "shortcut window"
 msgid "Zoom"
 msgstr "Ampliació"
 
-#: data/resources/ui/shortcuts.ui:455
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:479
 msgctxt "shortcut window"
 msgid "Zoom in"
 msgstr "Apropa"
 
-#: data/resources/ui/shortcuts.ui:461
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:485
 msgctxt "shortcut window"
 msgid "Zoom out"
 msgstr "Allunya"
 
-#: data/resources/ui/shortcuts.ui:467
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:491
 msgctxt "shortcut window"
 msgid "Zoom normal size"
 msgstr "Mida normal"
 
-#: data/resources/ui/shortcuts.ui:475
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:499
 msgctxt "shortcut window"
 msgid "Navigation"
 msgstr "Navegació"
 
-#: data/resources/ui/shortcuts.ui:479
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:503
 msgctxt "shortcut window"
 msgid "Scroll up"
 msgstr "Desplaça amunt"
 
-#: data/resources/ui/shortcuts.ui:485
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:509
 msgctxt "shortcut window"
 msgid "Scroll down"
 msgstr "Desplaça avall"
 
-#: data/resources/ui/shortcuts.ui:491
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:515
+msgctxt "shortcut window"
+msgid "Scroll to the beginning"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:521
+#, fuzzy
+msgctxt "shortcut window"
+msgid "Scroll to the end"
+msgstr "Desplaça avall"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:527
 msgctxt "shortcut window"
 msgid "Page up"
 msgstr "Pàgina amunt"
 
-#: data/resources/ui/shortcuts.ui:497
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:533
 msgctxt "shortcut window"
 msgid "Page down"
 msgstr "Pàgina avall"
 
-#: data/resources/ui/shortcuts.ui:503
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:539
 msgctxt "shortcut window"
 msgid "Previous prompt"
 msgstr "Indicador previ"
 
-#: data/resources/ui/shortcuts.ui:509
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:545
 msgctxt "shortcut window"
 msgid "Next prompt"
 msgstr "Indicador següent"
 
-#: data/resources/ui/shortcuts.ui:521
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:557
 msgctxt "shortcut window"
 msgid "Save terminal contents"
 msgstr "Desa el contingut del terminal"
 
-#: data/resources/ui/shortcuts.ui:527
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:563
 msgctxt "shortcut window"
 msgid "Close terminal"
 msgstr "Tanca el terminal"
 
-#: data/resources/ui/shortcuts.ui:533
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:569
 msgctxt "shortcut window"
 msgid "Maximize terminal"
 msgstr "Maximitza el terminal"
 
-#: data/resources/ui/shortcuts.ui:539
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:575
 msgctxt "shortcut window"
 msgid "Current profile preferences"
 msgstr "Preferències del perfil actual"
 
-#: data/resources/ui/shortcuts.ui:545
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:581
 msgctxt "shortcut window"
 msgid "Reset the terminal"
 msgstr "Reinicia el terminal"
 
-#: data/resources/ui/shortcuts.ui:551
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:587
 msgctxt "shortcut window"
 msgid "Reset and clear the terminal"
 msgstr "Reinicia i esborra el terminal"
 
-#: data/resources/ui/shortcuts.ui:557
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:593
 msgctxt "shortcut window"
 msgid "Toggle read only"
 msgstr "Commuta a només lectura"
 
-#: data/resources/ui/shortcuts.ui:563
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:599
 msgctxt "shortcut window"
 msgid "Layout options"
 msgstr "Opcions de la disposició"
 
-#: data/resources/ui/shortcuts.ui:569
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:605
 msgctxt "shortcut window"
 msgid "Insert terminal number"
 msgstr "Introduïu el número de terminal"
 
-#: data/resources/ui/shortcuts.ui:575
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:611
 msgctxt "shortcut window"
 msgid "Insert password"
 msgstr "Introduïu la contrasenya"
 
-#: data/resources/ui/shortcuts.ui:581
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:617
 msgctxt "shortcut window"
 msgid "Select bookmark"
 msgstr "Selecciona una adreça d'interès"
 
-#: data/resources/ui/shortcuts.ui:587
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:623
 msgctxt "shortcut window"
 msgid "Add bookmark"
 msgstr "Afegeix una adreça d'interès"
 
-#: data/resources/ui/shortcuts.ui:593
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:629
 msgctxt "shortcut window"
 msgid "Cycle title style"
 msgstr "Estil del títol del cicle"
 
-#: data/resources/ui/shortcuts.ui:599
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:635
 msgctxt "shortcut window"
 msgid "Monitor silence"
 msgstr "Silenci del monitor"
 
-#: data/resources/ui/shortcuts.ui:605
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:641
 msgctxt "shortcut window"
 msgid "Override input synchronization"
 msgstr "Sobreescriu la sincronització d'entrada"
 
-#: data/resources/ui/shortcuts.ui:611
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:647
 msgctxt "shortcut window"
 msgid "Open file browser"
 msgstr "Obre un navegador de fitxers"
 
-#: data/resources/ui/shortcuts.ui:617
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:653
 msgctxt "shortcut window"
 msgid "Toggle margin"
 msgstr "Commuta el marge"
 
-#: data/resources/ui/shortcuts.ui:628
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:664
 msgctxt "shortcut window"
 msgid "Nautilus"
 msgstr "Nautilus"
 
-#: data/resources/ui/shortcuts.ui:633
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:669
 msgctxt "shortcut window"
 msgid "Open"
 msgstr "Obre"
 
-#: data/resources/ui/shortcuts.ui:637
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:673
 msgctxt "shortcut window"
 msgid "Open in Tilix"
 msgstr "Obre en Tilix"
 
-#: data/resources/ui/shortcuts.ui:648 data/resources/ui/shortcuts.ui:653
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:684
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/data/resources/ui/shortcuts.ui:689
 msgctxt "shortcut window"
 msgid "Profile"
 msgstr "Perfil"
 
-#: source/app.d:142
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/app.d:126
 #, c-format
 msgid "Your GTK version is too old, you need at least GTK %d.%d.%d!"
 msgstr "La versió del GTK és massa antiga, necessiteu almenys el GTK %d.%d.%d!"
 
-#: source/app.d:152
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/app.d:136
 #, c-format
 msgid "Your VTE version is too old, you need at least VTE %d.%d!"
 msgstr "La vostra versió VTE és massa antiga, necessiteu almenys VTE %d. %d!"
 
-#: source/app.d:168
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/app.d:152
 msgid "Unexpected exception occurred"
 msgstr "S'ha produït una excepció inesperada"
 
-#: source/app.d:169
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/app.d:153
 msgid "Error: "
 msgstr "Error: "
 
-#: source/app.d:179
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/app.d:163
 msgid "Versions"
 msgstr "Versions"
 
-#: source/app.d:180
-#, c-format
-msgid "Tilix version: %s"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/app.d:164
+#, fuzzy, c-format
+msgid "Tilix-NG version: %s"
 msgstr "Versió del Tilix: %s"
 
-#: source/app.d:181
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/app.d:165
 #, c-format
 msgid "VTE version: %s"
 msgstr "Versió del VTE: %s"
 
-#: source/app.d:182
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/app.d:166
 #, c-format
 msgid "GTK Version: %d.%d.%d"
 msgstr "Versió del GTK: %d.%d.%d"
 
-#: source/app.d:183
-msgid "Tilix Special Features"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/app.d:167
+#, fuzzy
+msgid "Tilix-NG Special Features"
 msgstr "Característiques especials del Tilix"
 
-#: source/app.d:184
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/app.d:168
+#, c-format
 msgid "Notifications enabled=%b"
 msgstr "Notificacions habilitades=%b"
 
-#: source/app.d:185
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/app.d:169
+#, c-format
 msgid "Triggers enabled=%b"
 msgstr "Disparadors habilitats=%b"
 
-#: source/app.d:186
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/app.d:170
+#, c-format
 msgid "Badges enabled=%b"
 msgstr "Insígnies habilitades=%b"
 
-#: source/gx/gtk/actions.d:25
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/gtk/actions.d:25
 msgid "disabled"
 msgstr "Inhabilitat"
 
-#: source/gx/gtk/dialog.d:89 source/gx/tilix/closedialog.d:143
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/gtk/dialog.d:89
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/closedialog.d:150
 msgid "Do not show this again"
 msgstr "No ho mostris més"
 
 #. TRANSLATORS: Please add your name to the list of translators if you want to be credited for the translations you have done.
-#: source/gx/tilix/application.d:273
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:273
 msgid "translator-credits"
 msgstr ""
 "Carles Ferrando Garcia <carles.ferrando@gmail.com> 2019\n"
 "Artur Vicedo <arturovc89@hotmail.com> 2019-2023\n"
 "Maite Guix <maite.guix@me.com> 2022"
 
-#: source/gx/tilix/application.d:282
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:282
 msgid "Credits"
 msgstr "Crèdits"
 
-#: source/gx/tilix/application.d:679
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:692
 msgid "DIRECTORY"
 msgstr "DIRECTORI"
 
-#: source/gx/tilix/application.d:679
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:692
 msgid "Set the working directory of the terminal"
 msgstr "Configura el directori de treball del terminal"
 
-#: source/gx/tilix/application.d:680
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:693
 msgid "PROFILE_NAME"
 msgstr "NOM_DEL_PERFIL"
 
-#: source/gx/tilix/application.d:680
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:693
 msgid "Set the starting profile"
 msgstr "Estableix el perfil inicial"
 
-#: source/gx/tilix/application.d:681
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:694
 msgid "Set the title of the new terminal"
 msgstr "Estableix el títol del terminal nou"
 
-#: source/gx/tilix/application.d:681
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:694
 msgid "TITLE"
 msgstr "TÍTOL"
 
-#: source/gx/tilix/application.d:682
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:695
 msgid "Open the specified session"
 msgstr "Obre la sessió especificada"
 
-#: source/gx/tilix/application.d:682
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:695
 msgid "SESSION_NAME"
 msgstr "NOM_DE_SESSIÓ"
 
-#: source/gx/tilix/application.d:684
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:697
 msgid "ACTION_NAME"
 msgstr "NOM_DE_ACCIÓ"
 
-#: source/gx/tilix/application.d:684
-msgid "Send an action to current Tilix instance"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:697
+#, fuzzy
+msgid "Send an action to current Tilix-NG instance"
 msgstr "Envia una acció a la instància Tilix actual"
 
-#: source/gx/tilix/application.d:686
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:699
 msgid "COMMAND"
 msgstr "Ordre"
 
-#: source/gx/tilix/application.d:686
-msgid "Execute the parameter as a command"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:699
+#, fuzzy
+msgid "Execute the parameter as a command (also accepted as -x)"
 msgstr "Executa el paràmetre com una ordre"
 
-#: source/gx/tilix/application.d:687
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:700
 msgid "Maximize the terminal window"
 msgstr "Maximitza la finestra del terminal"
 
-#: source/gx/tilix/application.d:688
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:701
 msgid "Minimize the terminal window"
 msgstr "Minimitza la finestra del terminal"
 
-#: source/gx/tilix/application.d:689
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:702
 msgid ""
-"Override the preferred window style to use, one of: normal,disable-csd,"
-"disable-csd-hide-toolbar,borderless"
+"Override the preferred window style to use, one of: normal,disable-"
+"csd,disable-csd-hide-toolbar,borderless"
 msgstr ""
 "Substitueix l'estil de finestra preferit, un dels següents: normal,disable-"
 "csd,disable-csd-hide-toolbar,borderless"
 
-#: source/gx/tilix/application.d:689
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:702
 msgid "WINDOW_STYLE"
 msgstr "ESTIL_FINESTRA"
 
-#: source/gx/tilix/application.d:690
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:703
 msgid "Full-screen the terminal window"
 msgstr "Finestra del terminal a pantalla completa"
 
-#: source/gx/tilix/application.d:691
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:704
 msgid "Focus the existing window"
 msgstr "Focus en la finestra existent"
 
-#: source/gx/tilix/application.d:692
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:705
 msgid "Start additional instance as new process (Not Recommended)"
 msgstr "Comença instancies addicionals com un procès nou (No recomanat)"
 
-#: source/gx/tilix/application.d:693
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:706
 msgid "GEOMETRY"
 msgstr "GEOMETRIA"
 
-#: source/gx/tilix/application.d:693
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:706
 msgid ""
 "Set the window size; for example: 80x24, or 80x24+200+200 (COLSxROWS+X+Y)"
 msgstr ""
 "Establiu la mida de la finestra; per exemple 80x24 o 80x24+200+200 "
 "(COLUMNESxFILES+X+Y)"
 
-#: source/gx/tilix/application.d:694
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:707
 msgid ""
 "Opens a window in quake mode or toggles existing quake mode window visibility"
 msgstr ""
 "Obre una finestra en mode Quake o commuta la visibilitat de la finestra en "
 "el mode Quake existent"
 
-#: source/gx/tilix/application.d:695
-msgid "Show the Tilix and dependent component versions"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:708
+#, fuzzy
+msgid "Show the Tilix-NG and dependent component versions"
 msgstr "Mostra les versions de Tilix i dels components dependents"
 
-#: source/gx/tilix/application.d:696
-msgid "Show the Tilix preferences dialog directly"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:709
+#, fuzzy
+msgid "Show the Tilix-NG preferences dialog directly"
 msgstr "Mostra el diàleg de preferències del Tilix directament"
 
-#: source/gx/tilix/application.d:697
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:710
 msgid "GROUP_NAME"
 msgstr "NOM_GRUP"
 
-#: source/gx/tilix/application.d:697
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:710
+#, fuzzy
 msgid ""
-"Group tilix instances into different processes (Experimental, not "
+"Group tilix-ng instances into different processes (Experimental, not "
 "recommended)"
 msgstr ""
 "Agrupa les instancies del Tilix en processos diferents (experimental, no "
 "recomanat)"
 
-#: source/gx/tilix/application.d:700
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:712
+msgid "ROLE"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:712
+#, fuzzy
+msgid "Set the window role"
+msgstr "Estableix el perfil inicial"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:715
 msgid "Hidden argument to pass terminal UUID"
 msgstr "Argument ocult per a passar al terminal UUID"
 
-#: source/gx/tilix/application.d:700
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:715
 msgid "TERMINAL_UUID"
 msgstr "TERMINAL_UUID"
 
-#: source/gx/tilix/application.d:717
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:732
 #, c-format
 msgid "The application ID %s is not valid"
 msgstr "La ID de l'aplicació %s no és vàlida"
 
-#: source/gx/tilix/application.d:883
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:902
 msgid ""
 "There appears to be an issue with the configuration of the terminal.\n"
 "This issue is not serious, but correcting it will improve your experience.\n"
@@ -1175,304 +1367,365 @@ msgstr ""
 "experiència.\n"
 "Feu clic a l’enllaç següent per obtenir més informació:"
 
-#: source/gx/tilix/application.d:884
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:903
 msgid "Configuration Issue Detected"
 msgstr "S'ha detectat un problema amb la configuració"
 
-#: source/gx/tilix/application.d:896
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/application.d:915
 msgid "Do not show this message again"
 msgstr "No mostris més aquest missatge"
 
-#: source/gx/tilix/appwindow.d:324
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:327
+msgid "Drag to resize"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:369
 msgid "Create a new session"
 msgstr "Crea una sessió nova"
 
-#: source/gx/tilix/appwindow.d:338
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:383
 msgid "View session sidebar"
 msgstr "Mostra la barra lateral de la sessió"
 
-#: source/gx/tilix/appwindow.d:373
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:418
 msgid "Add terminal right"
 msgstr "Afegeix el terminal a la dreta"
 
-#: source/gx/tilix/appwindow.d:377
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:422
 msgid "Add terminal down"
 msgstr "Afegeix el terminal a sota"
 
-#: source/gx/tilix/appwindow.d:383
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:428
 msgid "Find text in terminal"
 msgstr "Cerca text al terminal"
 
-#: source/gx/tilix/appwindow.d:606
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:667
 msgid "Enter a new name for the session"
 msgstr "Introduïu un nom nou per a la sessió"
 
-#: source/gx/tilix/appwindow.d:608
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:669
 msgid "Change Session Name"
 msgstr "Canvia el nom de la sessió"
 
-#: source/gx/tilix/appwindow.d:689
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:750
 msgid "Open…"
 msgstr "Obre…"
 
-#: source/gx/tilix/appwindow.d:690 source/gx/tilix/appwindow.d:1558
-#: source/gx/tilix/prefeditor/profileeditor.d:948
-#: source/gx/tilix/terminal/terminal.d:3784
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:751
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:1661
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1012
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:4205
 msgid "Save"
 msgstr "Desa"
 
-#: source/gx/tilix/appwindow.d:691
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:752
 msgid "Save As…"
 msgstr "Anomena i desa…"
 
-#: source/gx/tilix/appwindow.d:697
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:758
 msgid "Name…"
 msgstr "Nom…"
 
-#: source/gx/tilix/appwindow.d:698
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:759
 msgid "Synchronize Input"
 msgstr "Sincronitza l'entrada"
 
-#: source/gx/tilix/appwindow.d:703
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:760
+msgid "Rotate Layout"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:764
+#, fuzzy
+msgid "Move Terminal to Next Session"
+msgstr "Reordena a la sessió següent"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:765
+#, fuzzy
+msgid "Move Terminal to Previous Session"
+msgstr "Reordena a la sessió anterior"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:766
+msgid "Move Terminal to New Session"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:771
 msgid "Keyboard Shortcuts"
 msgstr "Dreceres del teclat"
 
-#: source/gx/tilix/appwindow.d:704
-msgid "About Tilix"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:772
+#, fuzzy
+msgid "About Tilix-NG"
 msgstr "Quant al Tilix"
 
-#: source/gx/tilix/appwindow.d:711
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:779
 msgid "GC"
 msgstr "Recollida de memòria brossa (GC)"
 
-#: source/gx/tilix/appwindow.d:1088
-#: source/gx/tilix/prefeditor/prefdialog.d:1201
-#: source/gx/tilix/prefeditor/profileeditor.d:1090
-#: source/gx/tilix/session.d:1222
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:930
+#, fuzzy, c-format
+msgid "This session has %d terminals, close it anyway?"
+msgstr "Hi ha múltiples sessions obertes, voleu tancar-ho de totes maneres?"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:1191
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1244
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1159
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/session.d:1239
 msgid "Default"
 msgstr "Per defecte"
 
-#: source/gx/tilix/appwindow.d:1197
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:1300
 msgid "There are multiple sessions open, close anyway?"
 msgstr "Hi ha múltiples sessions obertes, voleu tancar-ho de totes maneres?"
 
-#: source/gx/tilix/appwindow.d:1461
-#: source/gx/tilix/prefeditor/profileeditor.d:961
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:1564
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1025
 msgid "All JSON Files"
 msgstr "Totes el fitxers JSON"
 
-#: source/gx/tilix/appwindow.d:1465
-#: source/gx/tilix/prefeditor/prefdialog.d:1219
-#: source/gx/tilix/prefeditor/profileeditor.d:965
-#: source/gx/tilix/terminal/terminal.d:3794
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:1568
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1262
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1029
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:4215
 msgid "All Files"
 msgstr "Totes els fitxers"
 
-#: source/gx/tilix/appwindow.d:1474
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:1577
 #, c-format
 msgid "Filename '%s' does not exist"
 msgstr "El fitxer «%s» no existeix"
 
-#: source/gx/tilix/appwindow.d:1506
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:1609
 msgid "Load Session"
 msgstr "Carrega la sessió"
 
-#: source/gx/tilix/appwindow.d:1509 source/gx/tilix/appwindow.d:1558
-#: source/gx/tilix/bookmark/bmchooser.d:127
-#: source/gx/tilix/bookmark/bmeditor.d:151 source/gx/tilix/closedialog.d:202
-#: source/gx/tilix/prefeditor/advdialog.d:192
-#: source/gx/tilix/prefeditor/advdialog.d:362
-#: source/gx/tilix/prefeditor/profileeditor.d:948
-#: source/gx/tilix/terminal/advpaste.d:137 source/gx/tilix/terminal/layout.d:33
-#: source/gx/tilix/terminal/password.d:371
-#: source/gx/tilix/terminal/password.d:493
-#: source/gx/tilix/terminal/terminal.d:3784
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:1612
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:1661
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmchooser.d:127
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmeditor.d:151
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/closedialog.d:209
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:210
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:385
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1012
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/advpaste.d:137
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/layout.d:33
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/password.d:371
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/password.d:493
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:4205
 msgid "Cancel"
 msgstr "Cancel·la"
 
-#: source/gx/tilix/appwindow.d:1509
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:1612
 msgid "Open"
 msgstr "Obre"
 
-#: source/gx/tilix/appwindow.d:1532
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:1635
 msgid "Could not load session due to unexpected error."
 msgstr "No s'ha pogut carregar degut a un error inesperat."
 
-#: source/gx/tilix/appwindow.d:1532
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:1635
 msgid "Error Loading Session"
 msgstr "S'ha produït un error en carregar la sessió"
 
-#: source/gx/tilix/appwindow.d:1555
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:1658
 msgid "Save Session"
 msgstr "Desa la sessió"
 
-#: source/gx/tilix/appwindow.d:1590 source/gx/tilix/appwindow.d:1609
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:1693
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:1712
 msgid "Could not save session due to unexpected error."
 msgstr "No s'ha pogut desar la sessió a causa d'un error inesperat."
 
-#: source/gx/tilix/appwindow.d:1590 source/gx/tilix/appwindow.d:1609
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:1693
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:1712
 msgid "Error Saving Session"
 msgstr "Error en desar la sessió"
 
-#: source/gx/tilix/appwindow.d:1723
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:1826
 msgid "Quake mode is not supported under Wayland, running as normal window"
 msgstr ""
 "El mode Quake no és compatible amb el Wayland, s'executarà com una finestra "
 "normal"
 
-#: source/gx/tilix/appwindow.d:1725
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:1828
 msgid "Quake Mode Not Supported"
 msgstr "El mode Quake no és compatible"
 
-#: source/gx/tilix/appwindow.d:2203
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:2327
 msgid "New output displayed"
 msgstr "Es mostra la sortida nova"
 
-#: source/gx/tilix/appwindow.d:2211
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/appwindow.d:2335
 msgid "Close session"
 msgstr "Tanca la sessió"
 
-#: source/gx/tilix/bookmark/bmchooser.d:79
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmchooser.d:79
 msgid "Include return character with bookmark"
 msgstr "Inclou el caràcter de retorn amb l'adreça d'interès"
 
-#: source/gx/tilix/bookmark/bmchooser.d:126
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmchooser.d:126
 msgid "Select Bookmark"
 msgstr "Seleccioneu una adreça d'interès"
 
-#: source/gx/tilix/bookmark/bmchooser.d:126
-#: source/gx/tilix/bookmark/bmeditor.d:68
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmchooser.d:126
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmeditor.d:68
 msgid "Select Folder"
 msgstr "Seleccioneu la carpeta"
 
-#: source/gx/tilix/bookmark/bmchooser.d:127
-#: source/gx/tilix/bookmark/bmeditor.d:151 source/gx/tilix/closedialog.d:202
-#: source/gx/tilix/terminal/layout.d:33 source/gx/tilix/terminal/password.d:493
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmchooser.d:127
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmeditor.d:151
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/closedialog.d:209
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/layout.d:33
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/password.d:493
 msgid "OK"
 msgstr "D'acord"
 
-#: source/gx/tilix/bookmark/bmeditor.d:74
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmeditor.d:74
 msgid "Select folder"
 msgstr "Seleccioneu la carpeta"
 
-#: source/gx/tilix/bookmark/bmeditor.d:86
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmeditor.d:86
 msgid "Clear folder"
 msgstr "Esborra la carpeta"
 
-#: source/gx/tilix/bookmark/bmeditor.d:150
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmeditor.d:150
 msgid "Add Bookmark"
 msgstr "Afegeix una adreça d'interès"
 
-#: source/gx/tilix/bookmark/bmeditor.d:150
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmeditor.d:150
 msgid "Edit Bookmark"
 msgstr "Edita l'adreça d'interès"
 
-#: source/gx/tilix/bookmark/bmeditor.d:231
-#: source/gx/tilix/bookmark/bmtreeview.d:73 source/gx/tilix/session.d:1572
-#: source/gx/tilix/terminal/password.d:137
-#: source/gx/tilix/terminal/password.d:431
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmeditor.d:231
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmtreeview.d:73
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/session.d:1684
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/password.d:137
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/password.d:431
 msgid "Name"
 msgstr "Nom"
 
-#: source/gx/tilix/bookmark/bmeditor.d:292
-#: source/gx/tilix/bookmark/manager.d:687
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmeditor.d:292
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/manager.d:731
 msgid "Path"
 msgstr "Camí"
 
-#: source/gx/tilix/bookmark/bmeditor.d:294
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmeditor.d:294
 msgid "Select Path"
 msgstr "Seleccioneu un camí"
 
-#: source/gx/tilix/bookmark/bmeditor.d:333
-#: source/gx/tilix/bookmark/bmeditor.d:428
-#: source/gx/tilix/bookmark/manager.d:687
-#: source/gx/tilix/prefeditor/advdialog.d:106
-#: source/gx/tilix/prefeditor/profileeditor.d:98
-#: source/gx/tilix/prefeditor/profileeditor.d:1154
-#: source/gx/tilix/terminal/layout.d:89
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmeditor.d:333
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmeditor.d:428
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/manager.d:731
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:124
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:99
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1223
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/layout.d:89
 msgid "Command"
 msgstr "Ordre"
 
-#: source/gx/tilix/bookmark/bmeditor.d:382
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmeditor.d:382
 msgid "Protocol"
 msgstr "Protocol"
 
-#: source/gx/tilix/bookmark/bmeditor.d:398
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmeditor.d:398
 msgid "Host"
 msgstr "Amfitrió"
 
-#: source/gx/tilix/bookmark/bmeditor.d:414
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmeditor.d:414
 msgid "User"
 msgstr "Usuari"
 
-#: source/gx/tilix/bookmark/bmeditor.d:421
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmeditor.d:421
 msgid "Parameters"
 msgstr "Paràmetres"
 
-#: source/gx/tilix/bookmark/bmtreeview.d:70 source/gx/tilix/closedialog.d:129
-#: source/gx/tilix/prefeditor/profileeditor.d:447
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/bmtreeview.d:70
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/closedialog.d:136
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:448
 msgid "Icon"
 msgstr "Icona"
 
-#: source/gx/tilix/bookmark/manager.d:233
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/manager.d:236
 msgid "Error deserializing bookmark"
 msgstr "S'ha produït un error en desserialitzar l'adreça d'interès"
 
-#: source/gx/tilix/bookmark/manager.d:537
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/manager.d:542
 msgid "Root"
 msgstr "Arrel"
 
-#: source/gx/tilix/bookmark/manager.d:615
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/manager.d:626
+#, fuzzy
+msgid "Could not save bookmarks due to unexpected error"
+msgstr ""
+"No s'han pogut carregar les adreces d'interès a causa d'un error inesperat"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/manager.d:632
+#, c-format
+msgid ""
+"Bookmarks could not be saved to %s, so changes will be lost when Tilix-NG "
+"exits.\n"
+"\n"
+"%s"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/manager.d:632
+#, fuzzy
+msgid "Error Saving Bookmarks"
+msgstr "S'ha produït un error en desserialitzar l'adreça d'interès"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/manager.d:646
 msgid "Could not load bookmarks due to unexpected error"
 msgstr ""
 "No s'han pogut carregar les adreces d'interès a causa d'un error inesperat"
 
-#: source/gx/tilix/bookmark/manager.d:687
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/manager.d:731
 msgid "Folder"
 msgstr "Carpeta"
 
-#: source/gx/tilix/bookmark/manager.d:687
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/bookmark/manager.d:731
 msgid "Remote"
 msgstr "Remot"
 
-#: source/gx/tilix/closedialog.d:123 source/gx/tilix/constants.d:152
-#: source/gx/tilix/terminal/layout.d:54
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/closedialog.d:130
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:146
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/layout.d:54
 msgid "Title"
 msgstr "Títol"
 
-#: source/gx/tilix/closedialog.d:170
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/closedialog.d:177
 #, c-format
 msgid "Window (%s)"
 msgstr "Finestra (%s)"
 
-#: source/gx/tilix/closedialog.d:173
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/closedialog.d:180
 #, c-format
 msgid "Session (%s)"
 msgstr "Sessió (%s)"
 
-#: source/gx/tilix/closedialog.d:189
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/closedialog.d:196
 msgid "Close Application"
 msgstr "Tanca l'aplicació"
 
-#: source/gx/tilix/closedialog.d:191
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/closedialog.d:198
 msgid "Close Window"
 msgstr "Tanca la finestra"
 
-#: source/gx/tilix/closedialog.d:193 source/gx/tilix/closedialog.d:195
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/closedialog.d:200
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/closedialog.d:202
 msgid "Close Session"
 msgstr "Tanca la sessió"
 
-#: source/gx/tilix/cmdparams.d:119 source/gx/tilix/cmdparams.d:123
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/cmdparams.d:122
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/cmdparams.d:126
 #, c-format
 msgid "Ignoring as '%s' is not a directory"
 msgstr "S'està ignorant que «%s» no és un directori"
 
-#: source/gx/tilix/cmdparams.d:152
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/cmdparams.d:155
 #, c-format
 msgid "Geometry string '%s' is invalid and could not be parsed"
 msgstr "La cadena geomètrica «%s» no és vàlida i no es pot analitzar"
 
-#: source/gx/tilix/cmdparams.d:186
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/cmdparams.d:192
 msgid ""
 "You cannot load a session and set a profile/working directory/execute "
 "command option, please choose one or the other"
@@ -1480,31 +1733,32 @@ msgstr ""
 "No podeu carregar una sessió i definir un perfil/directori de treball/opció "
 "d'ordres d'execució, trieu-ne una o una altra"
 
-#: source/gx/tilix/cmdparams.d:193
-msgid "You can only use the action parameter within Tilix"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/cmdparams.d:199
+#, fuzzy
+msgid "You can only use the action parameter within Tilix-NG"
 msgstr "Només podeu usar el paràmetre d'acció dins del Tilix"
 
-#: source/gx/tilix/cmdparams.d:215
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/cmdparams.d:221
 msgid ""
 "You cannot use the quake mode with maximize, minimize or geometry parameters"
 msgstr ""
 "No podeu utilitzar el mode Quake amb paràmetres de maximització, "
 "minimització o geomètrics"
 
-#: source/gx/tilix/colorschemes.d:188
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/colorschemes.d:188
 #, c-format
 msgid "File %s is not a color scheme compliant JSON file"
 msgstr "El fitxer %s no és un fitxer JSON compatible amb l'esquema de colors"
 
-#: source/gx/tilix/colorschemes.d:251
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/colorschemes.d:251
 msgid "Color scheme palette requires 16 colors"
 msgstr "La paleta de l'esquema de colors requereix 16 colors"
 
-#: source/gx/tilix/constants.d:72
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:66
 msgid "A VTE based terminal emulator for Linux"
 msgstr "Un emulador de terminal basat en VTE per a Linux"
 
-#: source/gx/tilix/constants.d:73
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:67
 msgid ""
 "This Source Code Form is subject to the terms of the Mozilla Public License, "
 "v. 2.0. If a copy of the MPL was not distributed with this file, You can "
@@ -1514,309 +1768,333 @@ msgstr ""
 "pública de Mozilla, v. 2.0. Si no es distribueix una còpia del fitxer MPL "
 "amb aquest fitxer, en podeu obtenir una a http://mozilla.org/MPL/2.0/."
 
-#: source/gx/tilix/constants.d:78
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:72
 msgid "GTK VTE widget team, Tilix would not be possible without their work"
 msgstr "Equip de ginys GTK VTE, Tilix no seria possible sense el seu treball"
 
-#: source/gx/tilix/constants.d:79
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:73
 msgid "GtkD for providing such an excellent GTK wrapper"
 msgstr "GtkD per a proporcionar un excel·lent embolcall GTK"
 
-#: source/gx/tilix/constants.d:80
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:74
 msgid "Dlang.org for such an excellent language, D"
 msgstr "Dlang.org per a un llenguatge tan excel·lent, D"
 
-#: source/gx/tilix/constants.d:153
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:147
 msgid "Icon title"
 msgstr "Títol de la icona"
 
-#: source/gx/tilix/constants.d:154 source/gx/tilix/terminal/password.d:140
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:148
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/password.d:140
 msgid "ID"
 msgstr "ID"
 
-#: source/gx/tilix/constants.d:155
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:149
 msgid "Directory"
 msgstr "Directori"
 
-#: source/gx/tilix/constants.d:156
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:150
 msgid "Hostname"
 msgstr "Nom de l'amfitrió"
 
-#: source/gx/tilix/constants.d:157
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:151
 msgid "Username"
 msgstr "Nom d'usuari"
 
-#: source/gx/tilix/constants.d:158
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:152
 msgid "Columns"
 msgstr "Columnes"
 
-#: source/gx/tilix/constants.d:159
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:153
 msgid "Rows"
 msgstr "Files"
 
-#: source/gx/tilix/constants.d:160
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:154
 msgid "Process"
 msgstr "Procés"
 
-#: source/gx/tilix/constants.d:161
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:155
 msgid "Status.Read-Only"
 msgstr "Status.Read-Only"
 
-#: source/gx/tilix/constants.d:162
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:156
 msgid "Status.Silence"
 msgstr "Status.Silence"
 
-#: source/gx/tilix/constants.d:163
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:157
 msgid "Status.Input-Sync"
 msgstr "Status.Input-Sync"
 
-#: source/gx/tilix/constants.d:178
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:173
 msgid "Terminal count"
 msgstr "Compte del terminal"
 
-#: source/gx/tilix/constants.d:179
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:174
 msgid "Terminal number"
 msgstr "Nombre del terminal"
 
-#: source/gx/tilix/constants.d:180
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:175
 msgid "Active terminal title"
 msgstr "Títol del terminal actiu"
 
-#: source/gx/tilix/constants.d:197
-msgid "Application name"
-msgstr "Nom de l'aplicació"
-
-#: source/gx/tilix/constants.d:198
-msgid "Session name"
-msgstr "Nom de la sessió"
-
-#: source/gx/tilix/constants.d:199
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:176
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:195
 msgid "Session number"
 msgstr "Número de la sessió"
 
-#: source/gx/tilix/constants.d:200
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:193
+msgid "Application name"
+msgstr "Nom de l'aplicació"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:194
+msgid "Session name"
+msgstr "Nom de la sessió"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/constants.d:196
 msgid "Session count"
 msgstr "Compte de la sessió"
 
-#: source/gx/tilix/encoding.d:18 source/gx/tilix/encoding.d:31
-#: source/gx/tilix/encoding.d:45 source/gx/tilix/encoding.d:67
-#: source/gx/tilix/encoding.d:78
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:18
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:31
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:45
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:67
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:78
 msgid "Western"
 msgstr "Occidental"
 
-#: source/gx/tilix/encoding.d:19 source/gx/tilix/encoding.d:46
-#: source/gx/tilix/encoding.d:57 source/gx/tilix/encoding.d:76
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:19
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:46
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:57
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:76
 msgid "Central European"
 msgstr "Centreeuropeu"
 
-#: source/gx/tilix/encoding.d:20
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:20
 msgid "South European"
 msgstr "Sud-europeu"
 
-#: source/gx/tilix/encoding.d:21 source/gx/tilix/encoding.d:29
-#: source/gx/tilix/encoding.d:83
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:21
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:29
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:83
 msgid "Baltic"
 msgstr "Bàltic"
 
-#: source/gx/tilix/encoding.d:22 source/gx/tilix/encoding.d:47
-#: source/gx/tilix/encoding.d:53 source/gx/tilix/encoding.d:54
-#: source/gx/tilix/encoding.d:59 source/gx/tilix/encoding.d:77
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:22
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:47
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:53
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:54
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:59
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:77
 msgid "Cyrillic"
 msgstr "Ciríl·lic"
 
-#: source/gx/tilix/encoding.d:23 source/gx/tilix/encoding.d:50
-#: source/gx/tilix/encoding.d:56 source/gx/tilix/encoding.d:82
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:23
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:50
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:56
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:82
 msgid "Arabic"
 msgstr "Àrab"
 
-#: source/gx/tilix/encoding.d:24 source/gx/tilix/encoding.d:62
-#: source/gx/tilix/encoding.d:79
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:24
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:62
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:79
 msgid "Greek"
 msgstr "Grec"
 
-#: source/gx/tilix/encoding.d:25
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:25
 msgid "Hebrew Visual"
 msgstr "Hebreu visual"
 
-#: source/gx/tilix/encoding.d:26 source/gx/tilix/encoding.d:49
-#: source/gx/tilix/encoding.d:65 source/gx/tilix/encoding.d:81
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:26
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:49
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:65
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:81
 msgid "Hebrew"
 msgstr "Hebreu"
 
-#: source/gx/tilix/encoding.d:27 source/gx/tilix/encoding.d:48
-#: source/gx/tilix/encoding.d:69 source/gx/tilix/encoding.d:80
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:27
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:48
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:69
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:80
 msgid "Turkish"
 msgstr "Turc"
 
-#: source/gx/tilix/encoding.d:28
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:28
 msgid "Nordic"
 msgstr "Nòrdic"
 
-#: source/gx/tilix/encoding.d:30
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:30
 msgid "Celtic"
 msgstr "Celta"
 
-#: source/gx/tilix/encoding.d:32 source/gx/tilix/encoding.d:68
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:32
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:68
 msgid "Romanian"
 msgstr "Romanès"
 
-#: source/gx/tilix/encoding.d:33
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:33
 msgid "Unicode"
 msgstr "Unicode"
 
-#: source/gx/tilix/encoding.d:34
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:34
 msgid "Armenian"
 msgstr "Armeni"
 
-#: source/gx/tilix/encoding.d:35 source/gx/tilix/encoding.d:36
-#: source/gx/tilix/encoding.d:40
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:35
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:36
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:40
 msgid "Chinese Traditional"
 msgstr "Xinès tradicional"
 
-#: source/gx/tilix/encoding.d:37
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:37
 msgid "Cyrillic/Russian"
 msgstr "Ciríl·lic/Rus"
 
-#: source/gx/tilix/encoding.d:38 source/gx/tilix/encoding.d:51
-#: source/gx/tilix/encoding.d:71
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:38
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:51
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:71
 msgid "Japanese"
 msgstr "Japonès"
 
-#: source/gx/tilix/encoding.d:39 source/gx/tilix/encoding.d:52
-#: source/gx/tilix/encoding.d:74
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:39
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:52
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:74
 msgid "Korean"
 msgstr "Coreà"
 
-#: source/gx/tilix/encoding.d:41 source/gx/tilix/encoding.d:42
-#: source/gx/tilix/encoding.d:43
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:41
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:42
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:43
 msgid "Chinese Simplified"
 msgstr "Xinès simplificat"
 
-#: source/gx/tilix/encoding.d:44
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:44
 msgid "Georgian"
 msgstr "Georgià"
 
-#: source/gx/tilix/encoding.d:55 source/gx/tilix/encoding.d:70
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:55
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:70
 msgid "Cyrillic/Ukrainian"
 msgstr "Ciríl·lic/Ucraïnès"
 
-#: source/gx/tilix/encoding.d:58
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:58
 msgid "Croatian"
 msgstr "Croat"
 
-#: source/gx/tilix/encoding.d:60
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:60
 msgid "Hindi"
 msgstr "Hindi"
 
-#: source/gx/tilix/encoding.d:61
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:61
 msgid "Persian"
 msgstr "Persa"
 
-#: source/gx/tilix/encoding.d:63
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:63
 msgid "Gujarati"
 msgstr "Gujarati"
 
-#: source/gx/tilix/encoding.d:64
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:64
 msgid "Gurmukhi"
 msgstr "Gurmukhi"
 
-#: source/gx/tilix/encoding.d:66
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:66
 msgid "Icelandic"
 msgstr "Islandès"
 
-#: source/gx/tilix/encoding.d:72 source/gx/tilix/encoding.d:75
-#: source/gx/tilix/encoding.d:84
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:72
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:75
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:84
 msgid "Vietnamese"
 msgstr "Vietnamita"
 
-#: source/gx/tilix/encoding.d:73
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/encoding.d:73
 msgid "Thai"
 msgstr "Tailandès"
 
-#: source/gx/tilix/prefeditor/advdialog.d:94
-#: source/gx/tilix/prefeditor/advdialog.d:261
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:112
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:284
 msgid "Regex"
 msgstr "Expressió regular"
 
-#: source/gx/tilix/prefeditor/advdialog.d:118
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:136
 msgid "Case Insensitive"
 msgstr "No distingeixis entre majúscules i minúscules"
 
-#: source/gx/tilix/prefeditor/advdialog.d:134
-#: source/gx/tilix/prefeditor/advdialog.d:313
-#: source/gx/tilix/prefeditor/profileeditor.d:1321
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:152
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:336
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1390
 msgid "Add"
 msgstr "Afegeix"
 
-#: source/gx/tilix/prefeditor/advdialog.d:141
-#: source/gx/tilix/prefeditor/advdialog.d:319
-#: source/gx/tilix/prefeditor/prefdialog.d:556
-#: source/gx/tilix/prefeditor/profileeditor.d:1358
-#: source/gx/tilix/terminal/password.d:213
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:159
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:342
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:557
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1427
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/password.d:213
 msgid "Delete"
 msgstr "Suprimeix"
 
-#: source/gx/tilix/prefeditor/advdialog.d:151
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:169
 msgid "Move up"
 msgstr "Puja"
 
-#: source/gx/tilix/prefeditor/advdialog.d:162
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:180
 msgid "Move down"
 msgstr "Baixa"
 
-#: source/gx/tilix/prefeditor/advdialog.d:192
-#: source/gx/tilix/prefeditor/advdialog.d:362
-#: source/gx/tilix/terminal/password.d:371
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:210
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:385
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/password.d:371
 msgid "Apply"
 msgstr "Aplica"
 
-#: source/gx/tilix/prefeditor/advdialog.d:192
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:210
 msgid "Edit Custom Links"
 msgstr "Editeu els enllaços personalitzats"
 
-#: source/gx/tilix/prefeditor/advdialog.d:287
-#: source/gx/tilix/prefeditor/prefdialog.d:765
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:310
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:766
 msgid "Action"
 msgstr "Acció"
 
-#: source/gx/tilix/prefeditor/advdialog.d:299
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:322
 msgid "Parameter"
 msgstr "Paràmetre"
 
-#: source/gx/tilix/prefeditor/advdialog.d:337
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:360
 msgid "Limit number of lines for trigger processing to:"
 msgstr "Limita el nombre de línies per processar disparadors a:"
 
-#: source/gx/tilix/prefeditor/advdialog.d:362
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:385
 msgid "Edit Triggers"
 msgstr "Edita els disparadors"
 
-#: source/gx/tilix/prefeditor/advdialog.d:405
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/advdialog.d:433
 #, c-format
 msgid "Row %d: "
 msgstr "Fila %d: "
 
-#: source/gx/tilix/prefeditor/bookmarkeditor.d:62
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/bookmarkeditor.d:62
 msgid "Add bookmark"
 msgstr "Afegeix una adreça d'interès"
 
-#: source/gx/tilix/prefeditor/bookmarkeditor.d:67
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/bookmarkeditor.d:67
 msgid "Edit bookmark"
 msgstr "Edita les adreces d'interès"
 
-#: source/gx/tilix/prefeditor/bookmarkeditor.d:72
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/bookmarkeditor.d:72
 msgid "Delete bookmark"
 msgstr "Suprimeix l'adreça d'interés"
 
-#: source/gx/tilix/prefeditor/bookmarkeditor.d:77
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/bookmarkeditor.d:77
 msgid "Unselect bookmark"
 msgstr "No seleccionis l'adreça d'interès"
 
-#: source/gx/tilix/prefeditor/common.d:37
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/common.d:37
 msgid "Custom Links"
 msgstr "Enllaços personalitzats"
 
-#: source/gx/tilix/prefeditor/common.d:43
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/common.d:43
 msgid ""
 "A list of user defined links that can be clicked on in the terminal based on "
 "regular expression definitions."
@@ -1824,18 +2102,18 @@ msgstr ""
 "Una llista d’enllaços definits per l’usuari sobre els que es pot fer clic al "
 "terminal, basats en definicions d’expressions regulars."
 
-#: source/gx/tilix/prefeditor/common.d:46
-#: source/gx/tilix/prefeditor/common.d:77
-#: source/gx/tilix/prefeditor/profileeditor.d:1339
-#: source/gx/tilix/terminal/password.d:184
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/common.d:46
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/common.d:77
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1408
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/password.d:184
 msgid "Edit"
 msgstr "Edita"
 
-#: source/gx/tilix/prefeditor/common.d:67
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/common.d:67
 msgid "Triggers"
 msgstr "Disparadors"
 
-#: source/gx/tilix/prefeditor/common.d:74
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/common.d:74
 msgid ""
 "Triggers are regular expressions that are used to check against output text "
 "in the terminal. When a match is detected the configured action is executed."
@@ -1844,114 +2122,120 @@ msgstr ""
 "text de sortida al terminal. Quan es detecta una coincidència, s'executa "
 "l'acció configurada."
 
-#: source/gx/tilix/prefeditor/prefdialog.d:123
-msgid "Tilix Preferences"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:124
+#, fuzzy
+msgid "Tilix-NG Preferences"
 msgstr "Preferències del Tilix"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:140
-#: source/gx/tilix/prefeditor/prefdialog.d:141
-#: source/gx/tilix/prefeditor/prefdialog.d:219
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:141
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:142
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:220
 msgid "Global"
 msgstr "Global"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:144
-#: source/gx/tilix/prefeditor/prefdialog.d:145
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:145
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:146
 msgid "Appearance"
 msgstr "Aparença"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:150
-#: source/gx/tilix/prefeditor/prefdialog.d:151
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:151
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:152
 msgid "Quake"
 msgstr "Quake"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:155
-#: source/gx/tilix/prefeditor/prefdialog.d:156
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:156
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:157
 msgid "Bookmarks"
 msgstr "Adreces d'interès"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:162
-#: source/gx/tilix/prefeditor/prefdialog.d:163
-#: source/gx/tilix/prefeditor/prefdialog.d:299
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:163
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:164
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:300
 msgid "Shortcuts"
 msgstr "Dreceres"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:166
-#: source/gx/tilix/prefeditor/prefdialog.d:167
-#: source/gx/tilix/prefeditor/prefdialog.d:463
-#: source/gx/tilix/prefeditor/prefdialog.d:681
-#: source/gx/tilix/prefeditor/profileeditor.d:1096
-#: source/gx/tilix/terminal/terminal.d:874
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:167
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:168
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:464
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:682
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1165
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1105
 msgid "Encoding"
 msgstr "Codificació"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:170
-#: source/gx/tilix/prefeditor/prefdialog.d:171
-#: source/gx/tilix/prefeditor/profileeditor.d:105
-#: source/gx/tilix/prefeditor/profileeditor.d:575
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:171
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:172
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:106
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:579
 msgid "Advanced"
 msgstr "Avançat"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:176 source/gx/tilix/session.d:1583
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:177
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/session.d:1695
 msgid "Profile"
 msgstr "Perfil"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:189
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:190
 msgid "Add profile"
 msgstr "Afegeix un perfil"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:194
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:195
 msgid "Delete profile"
 msgstr "Suprimeix el perfil"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:283
-#: source/gx/tilix/terminal/terminal.d:858
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:284
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1089
 msgid "Profiles"
 msgstr "Perfils"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:312
-#: source/gx/tilix/prefeditor/prefdialog.d:320
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:313
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:321
 #, c-format
 msgid "Profile: %s"
 msgstr "Perfil: %s"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:366
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:367
 #, c-format
 msgid "Are you sure you want to delete '%s'?"
 msgstr "Esteu segur de voler suprimir «%s»?"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:557
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:558
 msgid "Clone"
 msgstr "Clona"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:561
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:562
 msgid "Use for new terminals"
 msgstr "Usa en terminals nous"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:637
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:638
 msgid "Encodings showing in menu:"
 msgstr "Codificacions mostrades al menú:"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:679
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:680
 msgid "Enabled"
 msgstr "Habilitat"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:789
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:770
 msgid "Shortcut Key"
 msgstr "Tecla de drecera"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:801
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:771
+msgid "Alternate"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:781
 msgid "Enable shortcuts"
 msgstr "Habilita les dreceres de teclat"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:805
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:785
 msgid "Restore default shortcut for this action"
 msgstr "Estableix per defecte"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:916
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:949
 msgid "Overwrite Existing Shortcut"
 msgstr "Sobreescriu la drecera actual"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:917
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:950
 #, c-format
 msgid ""
 "The shortcut %s is already assigned to %s.\n"
@@ -1960,731 +2244,788 @@ msgstr ""
 "La drecera %s ja està assignada a %s.\n"
 "Voleu desactivar la drecera de l’altra acció i assignar-la aquí?"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1172
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1215
 msgid "Window style"
 msgstr "Estil de la finestra"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1174
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1217
 msgid "Borderless"
 msgstr "Sense vores"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1174
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1217
 msgid "Disable CSD"
 msgstr "Inhabilita el CSD"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1174
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1217
 msgid "Disable CSD, hide toolbar"
 msgstr "Inhabilita el CSD, amaga la barra d'eines"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1174
-#: source/gx/tilix/prefeditor/prefdialog.d:1188
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1217
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1231
 msgid "Normal"
 msgstr "Normal"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1178
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1221
 msgid "Window restart required"
 msgstr "Cal reiniciar la finestra"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1187
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1230
 msgid "Terminal title style"
 msgstr "Estil del títol del terminal"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1188
-#: source/gx/tilix/prefeditor/profileeditor.d:447
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1231
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:448
 msgid "None"
 msgstr "Cap"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1188
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1231
 msgid "Small"
 msgstr "Menut"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1193
-#: source/gx/tilix/prefeditor/prefdialog.d:1387
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1236
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1437
 msgid "Tab position"
 msgstr "Posició del tabulador"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1194
-#: source/gx/tilix/prefeditor/prefdialog.d:1388
-#: source/gx/tilix/prefeditor/prefdialog.d:1395
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1237
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1438
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1445
 msgid "Bottom"
 msgstr "Baix"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1194
-#: source/gx/tilix/prefeditor/prefdialog.d:1381
-#: source/gx/tilix/prefeditor/prefdialog.d:1388
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1237
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1431
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1438
 msgid "Left"
 msgstr "Esquerra"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1194
-#: source/gx/tilix/prefeditor/prefdialog.d:1381
-#: source/gx/tilix/prefeditor/prefdialog.d:1388
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1237
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1431
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1438
 msgid "Right"
 msgstr "Dreta"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1194
-#: source/gx/tilix/prefeditor/prefdialog.d:1388
-#: source/gx/tilix/prefeditor/prefdialog.d:1395
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1237
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1438
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1445
 msgid "Top"
 msgstr "Dalt"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1200
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1243
 msgid "Theme variant"
 msgstr "Variant del tema"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1201
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1244
 msgid "Dark"
 msgstr "Fosc"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1201
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1244
 msgid "Light"
 msgstr "Clar"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1207
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1250
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:650
 msgid "Background image"
 msgstr "Imatge de fons"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1209
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1252
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:652
 msgid "Select Image"
 msgstr "Seleccioneu una imatge"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1212
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1255
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:655
 msgid "All Image Files"
 msgstr "Tots els fitxers d'imatge"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1233
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1276
 msgid "Reset background image"
 msgstr "Reinicieu la imatge de fons"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1239
-#: source/gx/tilix/prefeditor/prefdialog.d:1381
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1282
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1431
 msgid "Center"
 msgstr "Centre"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1239
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1282
 msgid "Scale"
 msgstr "Escala"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1239
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1282
 #, fuzzy
 msgid "Scale (fit)"
 msgstr "Escala"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1239
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1282
 msgid "Stretch"
 msgstr "Amplia"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1239
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1282
 msgid "Tile"
 msgstr "Tessel·la"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1258
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1301
 msgid "Default session name"
 msgstr "Nom de la sessió per defecte"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1273
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1316
 msgid "Application title"
 msgstr "Títol de l'aplicació"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1291
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1334
 msgid "Enable transparency, requires re-start"
 msgstr "Habilita la transparència (requereix reiniciar)"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1297
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1340
 msgid "Use a wide handle for splitters"
 msgstr "Usa un separador ample per als divisors"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1302
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1346
+#, fuzzy
+msgid "Padding around the terminal"
+msgstr "Reinicia i esborra el terminal"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1352
 msgid "Place the sidebar on the right"
 msgstr "Col·loca la barra lateral a la dreta"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1306
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1356
 msgid "Show the terminal title even if it's the only terminal"
 msgstr "Mostra el títol del terminal encara que sigui l’únic terminal"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1311
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1361
 msgid "Use overlay scrollbars (Application restart required)"
 msgstr "Usa barres de desplaçament superposades (cal reiniciar l'aplicació)"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1316
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1366
 msgid "Use tabs instead of sidebar (Application restart required)"
 msgstr ""
 "Usa pestanyes en compte de la barra lateral (cal reiniciar l'aplicació)"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1348
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1398
 msgid "Size"
 msgstr "Mida"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1359
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1409
 msgid "Height percent"
 msgstr "Alçada percentual"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1370
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1420
 msgid "Width percent"
 msgstr "Amplada percentual"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1380
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1430
 msgid "Alignment"
 msgstr "Alineament"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1394
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1444
 msgid "Window position"
 msgstr "Posició de la finestra"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1403
-#: source/gx/tilix/prefeditor/profileeditor.d:556
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1453
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:560
 msgid "Options"
 msgstr "Opcions"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1411
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1461
 msgid "Show terminal on all workspaces"
 msgstr "Mostra el terminal en tots els espais de treball"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1423
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1473
 msgid "Hide window when focus is lost"
 msgstr "Amaga la finestra quan es perdi el focus"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1427
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1477
 msgid "Delay hiding window by (ms)"
 msgstr "Retard abans d'ocultar la finestra de (ms)"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1440
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1490
 msgid "Hide the toolbar of the window"
 msgstr "Amaga la barra d'eines de la finestra"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1455
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1505
 msgid "Keep window always on top"
 msgstr "Manté la finestra sempre a sobre"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1460
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1510
 msgid "Display terminal on active monitor"
 msgstr "Mostra el terminal en el monitor actiu"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1467
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1517
 msgid "Display on specific monitor"
 msgstr "Mostra en un monitor específic"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1470
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1520
 msgid "Primary Monitor"
 msgstr "Monitor primari"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1473
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1523
 msgid "Monitor "
 msgstr "Monitor "
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1533
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1583
 msgid "Behavior"
 msgstr "Comportament"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1539
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1589
 msgid "Prompt when creating a new session"
 msgstr "Pregunta quan es crei una sessió nova"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1544
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1594
+#, fuzzy
+msgid "Prompt when closing a window with multiple sessions"
+msgstr "Pregunta quan es crei una sessió nova"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1598
+#, fuzzy
+msgid "Prompt when closing a session with several terminals"
+msgstr "Pregunta quan es crei una sessió nova"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1603
 msgid "Focus a terminal when the mouse moves over it"
 msgstr "El terminal pren el focus quan el ratolí passa per sobre"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1549
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1608
 msgid "Autohide the mouse pointer when typing"
 msgstr "Amaga el punter del ratolí quan s'escriu"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1554
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1613
 msgid "Close terminal by clicking middle mouse button on title"
 msgstr ""
 "Tanca el terminal fent clic amb el botó del mig del ratolí sobre el títol"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1559
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1618
 msgid "Zoom the terminal using <Control> and scroll wheel"
 msgstr "Amplia el terminal usant <Control> i la roda de desplaçament"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1564
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1623
 msgid "Require the <Control> modifier to edit title on click"
 msgstr "Requereix el modificador <Control> per a editar el títol en fer clic"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1569
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1628
 msgid "Close window when last session is closed"
 msgstr "Tanca la finestra quan l'última sessió es tanqui"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1574
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1632
+msgid "Open new sessions next to the current one"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1636
+#, fuzzy
+msgid "Send desktop notification on terminal bell"
+msgstr "Envia una notificació d'escriptori al completar el procés"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1641
 msgid "Save and restore window state"
 msgstr "Desa i restaura l'estat de la finestra"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1579
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1646
 msgid "Always search using regular expressions"
 msgstr "Cercar sempre amb expressions regulars"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1585
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1652
 msgid "Send desktop notification on process complete"
 msgstr "Envia una notificació d'escriptori al completar el procés"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1593
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1660
 msgid "On new instance"
 msgstr "En una instància nova"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1596
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1663
 msgid "Focus Window"
 msgstr "Enfoca la finestra"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1596
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1663
 msgid "Split Down"
 msgstr "Divideix a sota"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1596
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1663
 msgid "Split Right"
 msgstr "Divideix a la dreta"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1602
-#: source/gx/tilix/terminal/terminal.d:1941
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1669
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2249
 msgid "Clipboard"
 msgstr "Porta-retalls"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1608
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1675
 msgid "Always use advanced paste dialog"
 msgstr "Utilitza sempre el diàleg d'enganxat avançat"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1613
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1680
 msgid "Warn when attempting unsafe paste"
 msgstr "Avisa quan s'intenti enganxar de forma no segura"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1618
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1685
 msgid "Strip first character of paste if comment or variable declaration"
 msgstr ""
 "Elimina el primer caràcter de l'enganxat si és un comentari o una declaració "
 "de variable"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1623
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1690
 msgid "Strip trailing whitespaces and linebreak characters on paste"
 msgstr ""
 "Elimina els espais en blanc al final i els caràcters de salt de línia a "
 "l'enganxar"
 
-#: source/gx/tilix/prefeditor/prefdialog.d:1628
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1694
+msgid "Paste with right click (Shift+right click opens the menu)"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1698
+#, fuzzy
+msgid "Strip trailing whitespaces on copy"
+msgstr ""
+"Elimina els espais en blanc al final i els caràcters de salt de línia a "
+"l'enganxar"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/prefdialog.d:1703
 msgid "Automatically copy text to clipboard when selecting"
 msgstr "En seleccionar, copia automàticament el text al porta-retalls"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:97
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:98
 msgid "General"
 msgstr "General"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:99
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:100
 msgid "Color"
 msgstr "Color"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:100
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:101
 msgid "Scrolling"
 msgstr "Desplaçament"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:101
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:102
 msgid "Compatibility"
 msgstr "Compatibilitat"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:103
-#: source/gx/tilix/prefeditor/profileeditor.d:693
-#: source/gx/tilix/prefeditor/profileeditor.d:1193
-#: source/gx/tilix/terminal/layout.d:68
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:104
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:749
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1262
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/layout.d:68
 msgid "Badge"
 msgstr "Insígnia"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:217
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:218
 msgid "Profile name"
 msgstr "Nom del perfil"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:241
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:242
 msgid "Terminal title"
 msgstr "Títol del terminal"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:254
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:255
 msgid "Text Appearance"
 msgstr "Aparença del text"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:262
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:263
 msgid "Terminal size"
 msgstr "Mida del terminal"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:272
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:273
 msgid "columns"
 msgstr "columnes"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:281
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:282
 msgid "rows"
 msgstr "files"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:289
-#: source/gx/tilix/prefeditor/profileeditor.d:328
-#: source/gx/tilix/terminal/terminal.d:869
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:290
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:329
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1100
 msgid "Reset"
 msgstr "Reinicia"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:301
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:302
 msgid "Cell spacing"
 msgstr "Espaiat de les cel·les"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:311
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:312
 msgid "width"
 msgstr "amplada"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:320
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:321
 msgid "height"
 msgstr "alçada"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:347
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:348
 msgid "Margin"
 msgstr "Marge"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:358
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:359
 msgid "Text blink mode"
 msgstr "Mode de parpelleig del text"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:361
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:362
 msgid "Always"
 msgstr "Sempre"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:361
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:362
 msgid "Focused"
 msgstr "Amb focus"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:361
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:362
 msgid "Never"
 msgstr "Mai"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:361
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:362
 msgid "Unfocused"
 msgstr "Sense focus"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:380
-#: source/gx/tilix/prefeditor/profileeditor.d:1217
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:381
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1286
 msgid "Custom font"
 msgstr "Tipus de lletra personalitzat"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:392
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:393
 msgid "Choose A Terminal Font"
 msgstr "Trieu el tipus de lletra del terminal"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:401
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:402
 msgid "Word-wise select chars"
 msgstr "Separadors de paraula"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:409
-#: source/gx/tilix/prefeditor/profileeditor.d:417
-#: source/gx/tilix/prefeditor/profileeditor.d:659
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:410
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:418
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:715
 msgid "Cursor"
 msgstr "Cursor"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:420
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:421
 msgid "Block"
 msgstr "Bloc"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:420
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:421
 msgid "IBeam"
 msgstr "Barra vertical"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:420
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:421
 msgid "Underline"
 msgstr "Subratllat"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:428
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:429
 msgid "Cursor blink mode"
 msgstr "Mode de parpelleig del cursor"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:431
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:432
 msgid "Off"
 msgstr "Desactivat"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:431
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:432
 msgid "On"
 msgstr "Activat"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:431
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:432
 msgid "System"
 msgstr "Sistema"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:436
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:437
 msgid "Notification"
 msgstr "Notificació"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:444
-#: source/gx/tilix/terminal/terminal.d:423
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:445
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:579
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1750
 msgid "Terminal bell"
 msgstr "Avís sonor del terminal"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:447
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:448
 msgid "Icon and sound"
 msgstr "Icona i so"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:447
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:448
 msgid "Sound"
 msgstr "So"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:465
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:466
 #, c-format
 msgid "ID: %s"
 msgstr "ID: %s"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:513
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:517
 msgid "Color scheme"
 msgstr "Esquema de colors"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:523
-#: source/gx/tilix/prefeditor/profileeditor.d:988
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:527
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1052
 msgid "Custom"
 msgstr "Personalitzat"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:536
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:540
 msgid "Export"
 msgstr "Exporta"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:548
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:552
 msgid "Color palette"
 msgstr "Paleta de colors"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:570
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:574
 msgid "Use theme colors for foreground/background"
 msgstr "Usa els colors del tema per a primer pla/fons"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:580
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:584
 msgid "Show bold text in bright colors"
 msgstr "Mostra el text en negreta en colors brillants"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:592
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:596
 msgid "Transparency"
 msgstr "Transparència"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:606
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:610
 msgid "Unfocused dim"
 msgstr "Atenuació sense focus"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:654
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:630
+msgid "Log output to files in"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:635
+#, fuzzy
+msgid "Default log directory"
+msgstr "Directori"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:664
+#, fuzzy
+msgid "Remove the background image"
+msgstr "Reinicieu la imatge de fons"
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:672
+msgid "Image opacity in percent"
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:710
 msgid "Text"
 msgstr "Text"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:655
-#: source/gx/tilix/prefeditor/profileeditor.d:757
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:711
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:813
 msgid "Background"
 msgstr "Fons"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:664
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:720
 msgid "Select Cursor Foreground Color"
 msgstr "Seleccioneu el color de primer pla del cursor"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:666
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:722
 msgid "Select Cursor Background Color"
 msgstr "Seleccioneu el color de fons del cursor"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:671
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:727
 msgid "Highlight"
 msgstr "Realçat"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:676
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:732
 msgid "Select Highlight Foreground Color"
 msgstr "Seleccioneu el color del realçat al primer pla"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:678
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:734
 msgid "Select Highlight Background Color"
 msgstr "Seleccioneu el color del realçat al fons"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:683
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:739
 msgid "Bold"
 msgstr "Negreta"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:688
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:744
 msgid "Select Bold Color"
 msgstr "Seleccioneu el color de la negreta"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:697
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:753
 msgid "Select Badge Color"
 msgstr "Seleccioneu el color de la insígnia"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:746
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:802
 msgid "Select Background Color"
 msgstr "Seleccioneu el color del fons"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:762
-#: source/gx/tilix/prefeditor/profileeditor.d:778
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:818
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:834
 msgid "Select Foreground Color"
 msgstr "Seleccioneu el color del primer pla"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:777
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:833
 msgid "Foreground"
 msgstr "Primer pla"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:781
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:837
 msgid "Black"
 msgstr "Negre"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:781
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:837
 msgid "Blue"
 msgstr "Blau"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:781
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:837
 msgid "Green"
 msgstr "Verd"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:781
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:837
 msgid "Grey"
 msgstr "Gris"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:781
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:837
 msgid "Orange"
 msgstr "Taronja"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:781
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:837
 msgid "Purple"
 msgstr "Porpra"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:781
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:837
 msgid "Red"
 msgstr "Vermell"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:781
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:837
 msgid "Turquoise"
 msgstr "Turquesa"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:787
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:843
 #, c-format
 msgid "Select %s Color"
 msgstr "Selecciona el color %s"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:794
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:850
 #, c-format
 msgid "Select %s Light Color"
 msgstr "Selecciona el color %s clar"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:945
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1009
 msgid "Export Color Scheme"
 msgstr "Exporta l'esquema de colors"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1022
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1091
 msgid "Show scrollbar"
 msgstr "Mostra la barra de desplaçament"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1026
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1095
 msgid "Scroll on output"
 msgstr "Desplaçament a la sortida"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1030
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1099
 msgid "Scroll on keystroke"
 msgstr "Desplaçament en prémer una tecla"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1034
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1103
 msgid "Limit scrollback to:"
 msgstr "Limita el desplaçament a:"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1069
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1138
 msgid "Backspace key generates"
 msgstr "La tecla de retrocés genera"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1072
-#: source/gx/tilix/prefeditor/profileeditor.d:1081
-#: source/gx/tilix/prefeditor/profileeditor.d:1090
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1141
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1150
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1159
 msgid "ASCII DEL"
 msgstr "Supr ASCII"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1072
-#: source/gx/tilix/prefeditor/profileeditor.d:1081
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1141
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1150
 msgid "Automatic"
 msgstr "Automàtic"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1072
-#: source/gx/tilix/prefeditor/profileeditor.d:1081
-#: source/gx/tilix/prefeditor/profileeditor.d:1090
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1141
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1150
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1159
 msgid "Control-H"
 msgstr "Control-H"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1072
-#: source/gx/tilix/prefeditor/profileeditor.d:1081
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1141
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1150
 msgid "Escape sequence"
 msgstr "Seqüència d'escapada"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1072
-#: source/gx/tilix/prefeditor/profileeditor.d:1081
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1141
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1150
 msgid "TTY"
 msgstr "TTY"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1078
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1147
 msgid "Delete key generates"
 msgstr "La tecla de suprimir genera"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1087
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1156
 #, fuzzy
 msgid "Ctrl+Backspace generates"
 msgstr "La tecla de retrocés genera"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1090
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1159
 msgid "Control-W (delete word)"
 msgstr ""
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1111
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1180
 msgid "Ambiguous-width characters"
 msgstr "Caràcters d'amplada ambigua"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1114
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1183
 msgid "Narrow"
 msgstr "Estret"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1114
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1183
 msgid "Wide"
 msgstr "Ample"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1119
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1188
 msgid "Enable Sixel image support (e.g. fastfetch/neofetch banners)"
 msgstr ""
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1123
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1192
 msgid "Not supported by the installed version of VTE"
 msgstr ""
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1144
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1213
 msgid "Run command as a login shell"
 msgstr "Executa l'ordre com a entrada a l'intèrpret d'ordres"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1148
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1217
 msgid "Run a custom command instead of my shell"
 msgstr "Executa una ordre personalitzada en compte del meu intèrpret d'ordres"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1165
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1234
 msgid "When command exits"
 msgstr "Quan l'ordre acaba"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1167
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1236
 msgid "Exit the terminal"
 msgstr "Surt del terminal"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1167
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1236
 msgid "Hold the terminal open"
 msgstr "Mantén obert el terminal"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1167
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1236
 msgid "Restart the command"
 msgstr "Reinicia l'ordre"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1207
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1276
 msgid "Badge position"
 msgstr "Posició de la insígnia"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1211
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1280
 msgid "Northeast"
 msgstr "Nord-est"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1211
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1280
 msgid "Northwest"
 msgstr "Nord-oest"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1211
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1280
 msgid "Southeast"
 msgstr "Sud-est"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1211
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1280
 msgid "Southwest"
 msgstr "Sud-oest"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1229
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1298
 msgid "Choose A Badge Font"
 msgstr "Trieu un tipus de lletra per a la insígnia"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1267
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1336
 msgid "Notify New Activity"
 msgstr "Notifica una activitat nova"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1274
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1343
 msgid ""
 "A notification can be raised when new activity occurs after a specified "
 "period of silence."
@@ -2692,11 +3033,11 @@ msgstr ""
 "Es pot mostrar una notificació quan es produeixi una activitat nova després "
 "d'un període de silenci especificat."
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1287
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1356
 msgid "Automatic Profile Switching"
 msgstr "Commutació automàtica del perfil"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1296
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1365
 msgid ""
 "Profiles are automatically selected based on the values entered here.\n"
 "Values are entered using a <i>username@hostname:directory</i> format. Either "
@@ -2705,12 +3046,12 @@ msgid ""
 msgstr ""
 "Els perfils se seleccionen automàticament en funció dels valors aquí "
 "introduïts.\n"
-"Els valors s'introdueixen mitjançant un format <i>username@hostname:"
-"directory</i>. Es poden ometre el nom de l'amfitrió o el directori, però els "
-"dos punts han d’estar presents. Les entrades sense nom d’amfitrió ni "
-"directori no estan permeses."
+"Els valors s'introdueixen mitjançant un format "
+"<i>username@hostname:directory</i>. Es poden ometre el nom de l'amfitrió o "
+"el directori, però els dos punts han d’estar presents. Les entrades sense "
+"nom d’amfitrió ni directori no estan permeses."
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1298
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1367
 msgid ""
 "Profiles are automatically selected based on the values entered here.\n"
 "Values are entered using a <i>hostname:directory</i> format. Either the "
@@ -2724,172 +3065,173 @@ msgstr ""
 "d’estar presents. Les entrades sense nom d’amfitrió ni directori no estan "
 "permeses."
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1310
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1379
 msgid "Match"
 msgstr "Coincidència"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1325
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1394
 msgid "Enter username@hostname:directory to match"
 msgstr "Introduïu el username@hostname:directory a coincidir"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1327
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1396
 msgid "Enter hostname:directory to match"
 msgstr "Introduïu el hostname:directory a coincidir"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1329
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1398
 msgid "Add New Match"
 msgstr "Afegiu una coincidència nova"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1346
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1415
 msgid "Edit username@hostname:directory to match"
 msgstr "Editeu l'username@hostname:directory a coincidir"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1348
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1417
 msgid "Edit hostname:directory to match"
 msgstr "Editeu el hostname:directory a coincidir"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1350
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1419
 msgid "Edit Match"
 msgstr "Editeu la cerca"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1381
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1450
 msgid "Enable by default"
 msgstr "Habilita per defecte"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1390
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1459
 msgid "Threshold for continuous silence"
 msgstr "Llindar per al silenci continu"
 
-#: source/gx/tilix/prefeditor/profileeditor.d:1399
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/profileeditor.d:1468
 msgid "(seconds)"
 msgstr "(segons)"
 
-#: source/gx/tilix/prefeditor/titleeditor.d:105
-#: source/gx/tilix/terminal/terminal.d:349
-#: source/gx/tilix/terminal/terminal.d:1349
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/titleeditor.d:105
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:505
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1612
 msgid "Terminal"
 msgstr "Terminal"
 
-#: source/gx/tilix/prefeditor/titleeditor.d:110
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/titleeditor.d:110
 msgid "Session"
 msgstr "Sessió"
 
-#: source/gx/tilix/prefeditor/titleeditor.d:116
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/titleeditor.d:116
 msgid "Window"
 msgstr "Finestra"
 
-#: source/gx/tilix/prefeditor/titleeditor.d:126
-#: source/gx/tilix/prefeditor/titleeditor.d:127
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/titleeditor.d:126
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/prefeditor/titleeditor.d:127
 msgid "Help"
 msgstr "Ajuda"
 
-#: source/gx/tilix/preferences.d:261
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/preferences.d:267
 msgid "UpdateState"
 msgstr "ActualitzaEstat"
 
-#: source/gx/tilix/preferences.d:262
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/preferences.d:268
 msgid "ExecuteCommand"
 msgstr "ExecutaOrdre"
 
-#: source/gx/tilix/preferences.d:263
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/preferences.d:269
 msgid "SendNotification"
 msgstr "EnviaNotificació"
 
-#: source/gx/tilix/preferences.d:264
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/preferences.d:270
 msgid "UpdateTitle"
 msgstr "ActualitzaTítol"
 
-#: source/gx/tilix/preferences.d:265
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/preferences.d:271
 msgid "PlayBell"
 msgstr "FesSonarAvís"
 
-#: source/gx/tilix/preferences.d:266
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/preferences.d:272
 msgid "SendText"
 msgstr "EnviaText"
 
-#: source/gx/tilix/preferences.d:267
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/preferences.d:273
 msgid "InsertPassword"
 msgstr "InsereixContrasenya"
 
-#: source/gx/tilix/preferences.d:268
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/preferences.d:274
 msgid "UpdateBadge"
 msgstr "ActualitzaInsígnia"
 
-#: source/gx/tilix/preferences.d:269
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/preferences.d:275
 msgid "RunProcess"
 msgstr "ExecutaProcès"
 
-#: source/gx/tilix/preferences.d:270
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/preferences.d:276
 #, fuzzy
 msgid "ClipboardPrompt"
 msgstr "Porta-retalls"
 
-#: source/gx/tilix/preferences.d:381
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/preferences.d:391
 #, c-format
 msgid "%s (Copy)"
 msgstr "%s (Copia)"
 
-#: source/gx/tilix/session.d:568
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/session.d:580
 msgid "Could not locate dropped terminal"
 msgstr "No s'ha pogut localitzar el terminal caigut"
 
-#: source/gx/tilix/session.d:573
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/session.d:585
 msgid "Could not locate session for dropped terminal"
 msgstr "No s'ha pogut localitzar la sessió per al terminal caigut"
 
-#: source/gx/tilix/sidebar.d:546 source/gx/tilix/terminal/terminal.d:384
-#: source/gx/tilix/terminal/terminal.d:1956
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/sidebar.d:597
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:540
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2264
 msgid "Close"
 msgstr "Tanca"
 
-#: source/gx/tilix/terminal/advpaste.d:33
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/advpaste.d:33
 msgid "This command is asking for Administrative access to your computer"
 msgstr ""
 "Aquest ordre està sol·licitant l'accés d'administrador al vostre ordinador"
 
-#: source/gx/tilix/terminal/advpaste.d:34
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/advpaste.d:34
 msgid "Copying commands from the internet can be dangerous. "
 msgstr "Copiar ordres d'Internet pot ser perillós. "
 
-#: source/gx/tilix/terminal/advpaste.d:35
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/advpaste.d:35
 msgid "Be sure you understand what each part of this command does."
 msgstr "Cal que estigueu segurs del que fa cada part de l'ordre."
 
-#: source/gx/tilix/terminal/advpaste.d:96
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/advpaste.d:96
 msgid "Transform"
 msgstr "Transforma"
 
-#: source/gx/tilix/terminal/advpaste.d:104
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/advpaste.d:104
 msgid "Convert spaces to tabs"
 msgstr "Converteix espais a tabulacions"
 
-#: source/gx/tilix/terminal/advpaste.d:115
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/advpaste.d:115
 msgid "Convert CRLF and CR to LF"
 msgstr "Converteix CRLF i CR a LF"
 
-#: source/gx/tilix/terminal/advpaste.d:137
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/advpaste.d:137
 msgid "Advanced Paste"
 msgstr "Enganxament avançat"
 
-#: source/gx/tilix/terminal/advpaste.d:137
-#: source/gx/tilix/terminal/terminal.d:1915
-#: source/gx/tilix/terminal/terminal.d:1933
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/advpaste.d:137
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2223
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2241
 msgid "Paste"
 msgstr "Enganxa"
 
-#: source/gx/tilix/terminal/layout.d:33
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/layout.d:33
 msgid "Layout Options"
 msgstr "Opcions de la disposició"
 
-#: source/gx/tilix/terminal/layout.d:48
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/layout.d:48
 msgid "Active"
 msgstr "Activa"
 
-#: source/gx/tilix/terminal/layout.d:82
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/layout.d:82
 msgid "Session Load"
 msgstr "Càrrega de la sessió"
 
-#: source/gx/tilix/terminal/layout.d:98
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/layout.d:98
 msgid ""
 "Active options are always in effect and apply immediately.\n"
 "Session Load options only apply when loading a session file."
@@ -2898,72 +3240,72 @@ msgstr ""
 "Les opcions de càrrega de sessió només s'apliquen quan es carrega un fitxer "
 "de sessió."
 
-#: source/gx/tilix/terminal/monitor.d:112
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/monitor.d:112
 msgid "Process monitoring is not enabled, this should never be called"
 msgstr ""
 "La supervisió del procés no està habilitada; això mai no s’hauria d'invocar"
 
-#: source/gx/tilix/terminal/password.d:161
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/password.d:161
 msgid "New"
 msgstr "Nou"
 
-#: source/gx/tilix/terminal/password.d:235
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/password.d:235
 msgid "Include return character with password"
 msgstr "Inclou el caràcter de retorn amb la contrasenya"
 
-#: source/gx/tilix/terminal/password.d:371
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/password.d:371
 msgid "Insert Password"
 msgstr "Inseriu la contrasenya"
 
-#: source/gx/tilix/terminal/password.d:441
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/password.d:441
 msgid "Password"
 msgstr "Contrasenya"
 
-#: source/gx/tilix/terminal/password.d:451
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/password.d:451
 msgid "Confirm Password"
 msgstr "Confirmeu la contrasenya"
 
-#: source/gx/tilix/terminal/password.d:499
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/password.d:499
 msgid "Add Password"
 msgstr "Afegeix una contrasenya"
 
-#: source/gx/tilix/terminal/password.d:504
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/password.d:504
 msgid "Edit Password"
 msgstr "Edita la contrasenya"
 
-#: source/gx/tilix/terminal/search.d:128
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/search.d:128
 msgid "Search Options"
 msgstr "Opcions de cerca"
 
-#: source/gx/tilix/terminal/search.d:141
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/search.d:141
 msgid "Find next"
 msgstr "Cerca el següent"
 
-#: source/gx/tilix/terminal/search.d:147
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/search.d:147
 msgid "Find previous"
 msgstr "Cerca l'anterior"
 
-#: source/gx/tilix/terminal/search.d:155
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/search.d:155
 msgid "Close search box"
 msgstr "Tanca la caixa de cerca"
 
-#: source/gx/tilix/terminal/search.d:205
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/search.d:205
 msgid "Match case"
 msgstr "Fes coincidir les majúscules"
 
-#: source/gx/tilix/terminal/search.d:206
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/search.d:206
 msgid "Match entire word only"
 msgstr "Fes coincidir la paraula sencera"
 
-#: source/gx/tilix/terminal/search.d:207
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/search.d:207
 msgid "Wrap around"
 msgstr "Torna a l'inici"
 
-#: source/gx/tilix/terminal/search.d:208
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/search.d:208
 msgid "Match as regular expression"
 msgstr "Fes coincidir amb l'expressió regular"
 
-#: source/gx/tilix/terminal/search.d:243
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/search.d:243
 #, c-format
 msgid ""
 "Search '%s' is not a valid regex\n"
@@ -2972,43 +3314,43 @@ msgstr ""
 "La cerca «%s» no és una expressió regular vàlida\n"
 "«%s»"
 
-#: source/gx/tilix/terminal/terminal.d:392
-#: source/gx/tilix/terminal/terminal.d:1389
-#: source/gx/tilix/terminal/terminal.d:1955
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:548
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1652
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2263
 msgid "Maximize"
 msgstr "Maximitza"
 
-#: source/gx/tilix/terminal/terminal.d:402
-#: source/gx/tilix/terminal/terminal.d:708
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:558
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:873
 msgid "Disable input synchronization for this terminal"
 msgstr "Desactiva la sincronització d’entrada d’aquest terminal"
 
-#: source/gx/tilix/terminal/terminal.d:411
-#: source/gx/tilix/terminal/terminal.d:845
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:567
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1076
 msgid "Read-Only"
 msgstr "Només de lectura"
 
-#: source/gx/tilix/terminal/terminal.d:417
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:573
 msgid "New output"
 msgstr "Sortida nova"
 
-#: source/gx/tilix/terminal/terminal.d:468
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:624
 msgid "Edit Profile"
 msgstr "Edita el perfil"
 
-#: source/gx/tilix/terminal/terminal.d:486
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:642
 msgid "Edit Encodings"
 msgstr "Edita la codificació"
 
-#: source/gx/tilix/terminal/terminal.d:710
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:875
 msgid "Enable input synchronization for this terminal"
 msgstr "Habilita la sincronització d'entrada per a aquest terminal"
 
-#: source/gx/tilix/terminal/terminal.d:745
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:913
 msgid "Library Not Loaded"
 msgstr "No s'ha carregat la biblioteca"
 
-#: source/gx/tilix/terminal/terminal.d:745
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:913
 #, c-format
 msgid ""
 "The library %s could not be loaded, password functionality is unavailable."
@@ -3016,118 +3358,125 @@ msgstr ""
 "No s'ha pogut carregar la biblioteca %s, la funcionalitat de contrasenya no "
 "està disponible."
 
-#: source/gx/tilix/terminal/terminal.d:844
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1049
+msgid ""
+"Terminal title, press Enter to apply.\n"
+"Clear it to use the profile title again."
+msgstr ""
+
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1075
 msgid "Find…"
 msgstr "Cerca…"
 
-#: source/gx/tilix/terminal/terminal.d:851
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1082
 msgid "Password..."
 msgstr "Contrasenya..."
 
-#: source/gx/tilix/terminal/terminal.d:852
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1083
 msgid "Bookmark..."
 msgstr "Adreça d'interès..."
 
-#: source/gx/tilix/terminal/terminal.d:853
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1084
 msgid "Add Bookmark..."
 msgstr "Afegeix una adreça d'interès..."
 
-#: source/gx/tilix/terminal/terminal.d:857
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1088
 msgid "Assistants"
 msgstr "Assistents"
 
-#: source/gx/tilix/terminal/terminal.d:864
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1095
 msgid "Show File Browser..."
 msgstr "Mostra el navegador de fitxers..."
 
-#: source/gx/tilix/terminal/terminal.d:868
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1099
 msgid "Save Output…"
 msgstr "Desa la sortida…"
 
-#: source/gx/tilix/terminal/terminal.d:870
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1101
 msgid "Reset and Clear"
 msgstr "Reinicia i esborra"
 
-#: source/gx/tilix/terminal/terminal.d:875
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1106
 msgid "Layout Options…"
 msgstr "Opcions de disposició…"
 
-#: source/gx/tilix/terminal/terminal.d:879
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1110
 msgid "Monitor Silence"
 msgstr "Supervisa el silenci"
 
-#: source/gx/tilix/terminal/terminal.d:882
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1113
 msgid "Other"
 msgstr "Altre"
 
-#: source/gx/tilix/terminal/terminal.d:891
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1122
 msgid "Add Right"
 msgstr "Afegeix a la dreta"
 
-#: source/gx/tilix/terminal/terminal.d:895
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1126
 msgid "Add Down"
 msgstr "Afegeix a sota"
 
-#: source/gx/tilix/terminal/terminal.d:1004
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1270
 msgid "Terminal Activity"
 msgstr "Activitat del terminal"
 
-#: source/gx/tilix/terminal/terminal.d:1365
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1628
 msgid "Not Enabled"
 msgstr "No habilitat"
 
-#: source/gx/tilix/terminal/terminal.d:1386
-#: source/gx/tilix/terminal/terminal.d:1955
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:1649
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2263
 msgid "Restore"
 msgstr "Restaura"
 
-#: source/gx/tilix/terminal/terminal.d:1762
-msgid "Tilix Custom Notification"
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2069
+#, fuzzy
+msgid "Tilix-NG Custom Notification"
 msgstr "Notificació personalitzada del Tilix"
 
-#: source/gx/tilix/terminal/terminal.d:1806
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2113
 #, fuzzy, c-format
 msgid "Could not decode clipboard trigger payload due to error '%s'"
 msgstr "No es pot comprovar el fitxer «%s» degut a un error «%s»"
 
-#: source/gx/tilix/terminal/terminal.d:1900
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2208
 msgid "Open Link"
 msgstr "Obre l'enllaç"
 
-#: source/gx/tilix/terminal/terminal.d:1901
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2209
 msgid "Copy Link Address"
 msgstr "Copia l'enllaç"
 
-#: source/gx/tilix/terminal/terminal.d:1911
-#: source/gx/tilix/terminal/terminal.d:1921
-#: source/gx/tilix/terminal/terminal.d:4429
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2219
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2229
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:4864
 msgid "Copy"
 msgstr "Copia"
 
-#: source/gx/tilix/terminal/terminal.d:1913
-#: source/gx/tilix/terminal/terminal.d:1927
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2221
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2235
 msgid "Copy as HTML"
 msgstr "Copia com a HTML"
 
-#: source/gx/tilix/terminal/terminal.d:1916
-#: source/gx/tilix/terminal/terminal.d:1938
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2224
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2246
 msgid "Select All"
 msgstr "Selecciona-ho tot"
 
-#: source/gx/tilix/terminal/terminal.d:1949
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2257
 msgid "Clear"
 msgstr ""
 
-#: source/gx/tilix/terminal/terminal.d:1960
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2268
 msgid "Synchronize input"
 msgstr "Sincronitza l'entrada"
 
-#: source/gx/tilix/terminal/terminal.d:2113
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2444
 #, c-format
 msgid "Could not check file '%s' due to error '%s'"
 msgstr "No es pot comprovar el fitxer «%s» degut a un error «%s»"
 
-#: source/gx/tilix/terminal/terminal.d:2120
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2451
 #, c-format
 msgid ""
 "Remote file URIs are not supported with hyperlinks.\n"
@@ -3136,101 +3485,101 @@ msgstr ""
 "Els URI dels fitxers remots no s'admeten als hiperenllaços.\n"
 "L'URI era «%s»"
 
-#: source/gx/tilix/terminal/terminal.d:2121
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2452
 msgid "Remote File URI Unsupported"
 msgstr "URI de fitxer remot no compatible"
 
-#: source/gx/tilix/terminal/terminal.d:2154
-#: source/gx/tilix/terminal/terminal.d:2713
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2485
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:3085
 #, c-format
 msgid "Custom link regex '%s' has an error, ignoring"
 msgstr ""
 "L'expressió regular «%s» de l'enllaç personalitzat té un error, s'ignorarà"
 
-#: source/gx/tilix/terminal/terminal.d:2155
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2486
 msgid "Regular Expression Error"
 msgstr "Error d'expressió regular"
 
-#: source/gx/tilix/terminal/terminal.d:2168
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2499
 #, c-format
 msgid "Could not open match '%s'"
 msgstr "No s'ha pogut obrir la coincidència «%s»"
 
-#: source/gx/tilix/terminal/terminal.d:2169
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:2500
 msgid "Error Opening Match"
 msgstr "Error en obrir la coincidència"
 
-#: source/gx/tilix/terminal/terminal.d:2673
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:3045
 #, c-format
 msgid "Unexpected error occurred when adding link regex: %s"
 msgstr ""
 "S'ha produït un error inesperat quan s'afegia l'expressió regular de "
 "l'enllaç: %s"
 
-#: source/gx/tilix/terminal/terminal.d:2760
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:3132
 #, fuzzy, c-format
 msgid "Could not parse current directory URI '%s' due to error '%s'"
 msgstr "No es pot comprovar el fitxer «%s» degut a un error «%s»"
 
-#: source/gx/tilix/terminal/terminal.d:2877
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:3268
 msgid "Unexpected error occurred, no additional information available"
 msgstr ""
 "S'ha produït un error inesperat, no hi ha informació addicional disponible"
 
-#: source/gx/tilix/terminal/terminal.d:2887
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:3278
 #, c-format
 msgid "Unexpected error occurred: %s"
 msgstr "S'ha produït un error inesperat: %s"
 
-#: source/gx/tilix/terminal/terminal.d:3530
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:3927
 #, fuzzy, c-format
 msgid "Could not parse dropped URI '%s' due to error '%s'"
 msgstr "No es pot comprovar el fitxer «%s» degut a un error «%s»"
 
-#: source/gx/tilix/terminal/terminal.d:3781
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:4202
 msgid "Save Terminal Output"
 msgstr "Desa la sortida del terminal"
 
-#: source/gx/tilix/terminal/terminal.d:3790
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:4211
 msgid "All Text Files"
 msgstr "Tots els fitxers de text"
 
-#: source/gx/tilix/terminal/terminal.d:4120
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:4555
 msgid "Unknown"
 msgstr "Desconegut"
 
-#: source/gx/tilix/terminal/terminal.d:4384
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:4819
 #, c-format
 msgid "The child process exited normally with status %d"
 msgstr "El procés fill ha sortit normalment amb l'estat %d"
 
-#: source/gx/tilix/terminal/terminal.d:4385
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:4820
 #, c-format
 msgid "The child process was aborted by signal %d."
 msgstr "La senyal %d ha avortat el procés fill."
 
-#: source/gx/tilix/terminal/terminal.d:4386
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:4821
 msgid "The child process was aborted."
 msgstr "El procés fill s'ha avortat."
 
-#: source/gx/tilix/terminal/terminal.d:4392
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:4827
 msgid "Relaunch"
 msgstr "Torna a llançar"
 
-#: source/gx/tilix/terminal/terminal.d:4429
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:4864
 msgid "Ignore"
 msgstr ""
 
-#: source/gx/tilix/terminal/terminal.d:4430
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:4865
 #, c-format
 msgid "Terminal wants to copy to clipboard: %s"
 msgstr ""
 
-#: source/gx/tilix/terminal/terminal.d:4482
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:4917
 msgid "Don't Paste"
 msgstr "No enganxis"
 
-#: source/gx/tilix/terminal/terminal.d:4483
+#: /mnt/3911e117-1277-4944-8245-32d1648cd396/Git/tilix-next/source/gx/tilix/terminal/terminal.d:4918
 msgid "Paste Anyway"
 msgstr "Enganxa de totes maneres"
 

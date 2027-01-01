@@ -65,6 +65,7 @@ tilix_sources = [
     'source/gx/tilix/terminal/password.d',
     'source/gx/tilix/terminal/regex.d',
     'source/gx/tilix/terminal/search.d',
+    'source/gx/tilix/terminal/sessionlog.d',
     'source/gx/tilix/terminal/terminal.d',
     'source/gx/tilix/terminal/util.d',
     'source/gx/tilix/application.d',

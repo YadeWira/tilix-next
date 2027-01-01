@@ -136,12 +136,13 @@ If you are having issues with tilix-next, open an issue in [this repository](htt
 
 ### Localization
 
-The existing translations in this repository were inherited from upstream Tilix, which is localized using the Weblate hosted
-[Tilix translations site](https://hosted.weblate.org/projects/tilix/translations). tilix-next does not have its own Weblate project, so new strings
-introduced here are not yet covered by that translation effort; PRs adding or updating translations for this fork's own changes are welcome directly
-against this repository.
+The translations were inherited from upstream Tilix. tilix-next handles them in this repository and has no Weblate project:
+send changes to the `.po` files as pull requests here. `scripts/extract-strings.sh` regenerates `po/tilix-ng.pot` and merges new
+strings into every `.po` file; the release script runs it.
 
 ### Building
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup.
 
 Tilix-NG is written in [D](https://dlang.org/) and GTK 3 using the gtkd framework. This project uses dub to manage the build process including fetching the dependencies,
 thus there is no need to install dependencies manually. The only thing you need to install to build the application is the D tools (compiler and Phobos) along with dub itself.

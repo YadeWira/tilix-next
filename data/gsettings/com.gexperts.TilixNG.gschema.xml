@@ -235,6 +235,37 @@
       <summary>Whether splitters use a narrow (default) or wide handle</summary>
       <description>If true, splitters between terminals use a wide handle. Only supported in GTK 2.16 and later.</description>
     </key>
+    <key name="new-session-after-current" type="b">
+      <default>false</default>
+      <summary>Whether new sessions open next to the current one</summary>
+      <description>If true, a new session is inserted after the current session instead of at the end.</description>
+    </key>
+    <key name="prompt-on-close-session" type="b">
+      <default>false</default>
+      <summary>Whether to prompt when closing a session with several terminals</summary>
+      <description>If true, a prompt is shown before closing a session that contains more than one terminal.</description>
+    </key>
+    <key name="paste-on-right-click" type="b">
+      <default>false</default>
+      <summary>Paste the clipboard with the right mouse button</summary>
+      <description>If true, a right click pastes the clipboard. Ctrl, Shift or Alt with right click, or the Menu key, open the context menu.</description>
+    </key>
+    <key name="copy-strip-trailing-whitespace" type="b">
+      <default>false</default>
+      <summary>Strip trailing whitespace on copy.</summary>
+      <description>If true, trailing whitespace is removed from each copied line.</description>
+    </key>
+    <key name="terminal-padding" type="i">
+      <range min="0" max="64"/>
+      <default>0</default>
+      <summary>Padding around the terminal text</summary>
+      <description>Space in pixels between the terminal text and the edge of the terminal.</description>
+    </key>
+    <key name="notify-on-bell" type="b">
+      <default>false</default>
+      <summary>Send a desktop notification on terminal bell</summary>
+      <description>If true, a notification is sent when a terminal that is not visible or whose window is not active rings the bell.</description>
+    </key>
     <key name="close-with-last-session" type="b">
       <default>true</default>
       <summary>Whether the window should close when the last session is closed</summary>
@@ -886,6 +917,29 @@
       <summary>A list of definitions that trigger actions based on content matches</summary>
       <description>A list of trigger definitions with each definition consisting of a regex, action to trigger and parameter.</description>
     </key>
+    <!-- Background image -->
+    <key name="profile-background-image" type="s">
+      <default>''</default>
+      <summary>Background image for this profile</summary>
+      <description>Image drawn over the background color of terminals using this profile, empty for none.</description>
+    </key>
+    <key name="profile-background-image-opacity" type="i">
+      <range min="0" max="100"/>
+      <default>20</default>
+      <summary>Opacity of the profile background image</summary>
+      <description>Percentage, low values keep the text readable.</description>
+    </key>
+    <!-- Logging -->
+    <key name="log-output" type="b">
+      <default>false</default>
+      <summary>Log terminal output to a file</summary>
+      <description>If true, the text shown in the terminal is appended to a log file. Logs may contain sensitive data.</description>
+    </key>
+    <key name="log-directory" type="s">
+      <default>''</default>
+      <summary>Directory for terminal logs</summary>
+      <description>Empty uses the tilix-ng/logs directory under the user data directory.</description>
+    </key>
     <!-- Badges -->
     <key name="badge-text" type="s">
       <default>''</default>
@@ -983,6 +1037,22 @@
     <key name="session-open" type="s">
       <default>'&lt;Shift&gt;&lt;Ctrl&gt;o'</default>
       <summary>Keyboard shortcut to open a previously saved session</summary>
+    </key>
+    <key name="session-rotate" type="s">
+      <default>'disabled'</default>
+      <summary>Keyboard shortcut: Rotate the layout</summary>
+    </key>
+    <key name="session-move-to-next-session" type="s">
+      <default>'disabled'</default>
+      <summary>Keyboard shortcut: Move terminal to the next session</summary>
+    </key>
+    <key name="session-move-to-previous-session" type="s">
+      <default>'disabled'</default>
+      <summary>Keyboard shortcut: Move terminal to the previous session</summary>
+    </key>
+    <key name="session-move-to-new-session" type="s">
+      <default>'disabled'</default>
+      <summary>Keyboard shortcut: Move terminal to a new session</summary>
     </key>
     <key name="session-save" type="s">
       <default>'&lt;Shift&gt;&lt;Ctrl&gt;s'</default>
@@ -1260,6 +1330,14 @@
     <key name="terminal-scroll-up" type="s">
       <default>'&lt;Ctrl&gt;&lt;Shift&gt;Up'</default>
       <summary>Keyboard shortcut to scroll up</summary>
+    </key>
+    <key name="terminal-scroll-top" type="s">
+      <default>'disabled'</default>
+      <summary>Keyboard shortcut to scroll to the beginning</summary>
+    </key>
+    <key name="terminal-scroll-bottom" type="s">
+      <default>'disabled'</default>
+      <summary>Keyboard shortcut to scroll to the end</summary>
     </key>
     <key name="terminal-scroll-down" type="s">
       <default>'&lt;Ctrl&gt;&lt;Shift&gt;Down'</default>

@@ -25,6 +25,31 @@ private Application app = null;
 enum SHORTCUT_DISABLED = N_("disabled");
 
 /**
+ * Separates the alternative accelerators stored in one shortcut setting. A comma
+ * cannot be part of an accelerator name, the key is spelled "comma".
+ */
+enum SHORTCUT_SEPARATOR = ",";
+
+/**
+ * Returns the accelerators held by a shortcut setting, without the disabled ones.
+ */
+string[] splitShortcut(string value) {
+    string[] result;
+    foreach (accel; value.split(SHORTCUT_SEPARATOR)) {
+        if (accel.length > 0 && accel != SHORTCUT_DISABLED) result ~= accel;
+    }
+    return result;
+}
+
+unittest {
+    assert(splitShortcut("disabled") == []);
+    assert(splitShortcut("") == []);
+    assert(splitShortcut("<Alt>h") == ["<Alt>h"]);
+    assert(splitShortcut("<Alt>h,<Alt>Left") == ["<Alt>h", "<Alt>Left"]);
+    assert(splitShortcut("disabled,<Alt>Left") == ["<Alt>Left"]);
+}
+
+/**
  * Convert an accelerator name to a label
  */
 string acceleratorNameToLabel(string acceleratorName) {
@@ -95,9 +120,7 @@ SimpleAction registerActionWithSettings(ActionMapIF actionMap, string prefix, st
 
     string[] shortcuts;
     try {
-        string shortcut = settings.getString(getActionKey(prefix, id));
-        if (shortcut.length > 0 && shortcut != SHORTCUT_DISABLED)
-            shortcuts = [shortcut];
+        shortcuts = splitShortcut(settings.getString(getActionKey(prefix, id)));
     }
     catch (Exception e) {
         //TODO - This does not work, figure out to catch GLib-GIO-ERROR

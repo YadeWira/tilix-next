@@ -67,6 +67,12 @@ enum SETTINGS_AUTO_HIDE_MOUSE_KEY = "auto-hide-mouse";
 enum SETTINGS_PROMPT_ON_NEW_SESSION_KEY = "prompt-on-new-session";
 enum SETTINGS_ENABLE_TRANSPARENCY_KEY = "enable-transparency";
 enum SETTINGS_CLOSE_WITH_LAST_SESSION_KEY = "close-with-last-session";
+enum SETTINGS_NOTIFY_ON_BELL_KEY = "notify-on-bell";
+enum SETTINGS_TERMINAL_PADDING_KEY = "terminal-padding";
+enum SETTINGS_COPY_STRIP_TRAILING_WHITESPACE_KEY = "copy-strip-trailing-whitespace";
+enum SETTINGS_PASTE_ON_RIGHT_CLICK_KEY = "paste-on-right-click";
+enum SETTINGS_PROMPT_ON_CLOSE_SESSION_KEY = "prompt-on-close-session";
+enum SETTINGS_NEW_SESSION_AFTER_CURRENT_KEY = "new-session-after-current";
 enum SETTINGS_APP_TITLE_KEY = "app-title";
 enum SETTINGS_CONTROL_CLICK_TITLE_KEY = "control-click-titlebar";
 enum SETTINGS_USE_OVERLAY_SCROLLBAR_KEY = "use-overlay-scrollbar";
@@ -282,6 +288,10 @@ immutable string[] SETTINGS_PROFILE_TRIGGER_ACTION_VALUES = [SETTINGS_PROFILE_TR
 
 //Badges
 enum SETTINGS_PROFILE_BADGE_TEXT_KEY = "badge-text";
+enum SETTINGS_PROFILE_LOG_OUTPUT_KEY = "log-output";
+enum SETTINGS_PROFILE_LOG_DIRECTORY_KEY = "log-directory";
+enum SETTINGS_PROFILE_BG_IMAGE_KEY = "profile-background-image";
+enum SETTINGS_PROFILE_BG_IMAGE_OPACITY_KEY = "profile-background-image-opacity";
 enum SETTINGS_PROFILE_BADGE_COLOR_KEY = "badge-color";
 enum SETTINGS_PROFILE_USE_BADGE_COLOR_KEY = "badge-color-set";
 enum SETTINGS_PROFILE_BADGE_POSITION_KEY = "badge-position";

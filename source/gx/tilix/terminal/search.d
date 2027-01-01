@@ -284,10 +284,6 @@ public:
         return seSearch.hasFocus();
     }
 
-    bool isSearchEntryFocus() {
-        return seSearch.isFocus();
-    }
-
     GenericEvent!(Widget) onSearchEntryFocusIn;
 
     GenericEvent!(Widget) onSearchEntryFocusOut;

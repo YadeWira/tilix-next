@@ -28,6 +28,7 @@ import gobject.ObjectG;
 import gobject.Signals;
 import gobject.Value;
 
+import gdk.Keysyms;
 import gtk.AccelGroup;
 import gtk.Application;
 import gtk.ApplicationWindow;
@@ -715,7 +716,6 @@ private:
     Revealer rFind;
     BindingHelper bh;
 
-    CellRendererAccel craShortcut;
     TreeStore tsShortcuts;
     TreeView tvShortcuts;
     TreeModelFilter filter;
@@ -728,6 +728,7 @@ private:
     enum COLUMN_SHORTCUT = 1;
     enum COLUMN_ACTION_NAME = 2;
     enum COLUMN_SHORTCUT_TYPE = 3;
+    enum COLUMN_ALTERNATE = 4;
 
     enum SC_TYPE_ACTION = "action";
     enum SC_TYPE_PROFILE = "profile";
@@ -748,7 +749,7 @@ private:
         add(rFind);
 
         //Shortcuts TreeView, note while detailed action name is in the model it's not actually displayed
-        tsShortcuts = new TreeStore([GType.STRING, GType.STRING, GType.STRING, GType.STRING]);
+        tsShortcuts = new TreeStore([GType.STRING, GType.STRING, GType.STRING, GType.STRING, GType.STRING]);
         loadShortcuts(tsShortcuts);
 
         filter = new TreeModelFilter(tsShortcuts, null);
@@ -766,29 +767,8 @@ private:
         column.setExpand(true);
         tvShortcuts.appendColumn(column);
 
-        craShortcut = new CellRendererAccel();
-        craShortcut.setProperty("editable", 1);
-        craShortcut.setProperty("accel-mode", GtkCellRendererAccelMode.GTK);
-        craShortcut.addOnAccelCleared(delegate(string path, CellRendererAccel) {
-            trace("Clearing shortcut");
-            TreeIter iter = new TreeIter();
-            filter.getIter(iter, new TreePath(path));
-            filter.convertIterToChildIter(iter, iter);
-            tsShortcuts.setValue(iter, COLUMN_SHORTCUT, _(SHORTCUT_DISABLED));
-            //Note accelerator changed by app which is monitoring gsetting changes
-            updateShortcutSetting(iter, SHORTCUT_DISABLED);
-        });
-        craShortcut.addOnAccelEdited(delegate(string path, uint accelKey, GdkModifierType accelMods, uint, CellRendererAccel) {
-            string label = AccelGroup.acceleratorGetLabel(accelKey, accelMods);
-            string name = AccelGroup.acceleratorName(accelKey, accelMods);
-            trace("Updating shortcut as " ~ label);
-            TreeIter iter = new TreeIter();
-            filter.getIter(iter, new TreePath(path));
-            accelChanged(label, name, iter);
-        });
-        column = new TreeViewColumn(_("Shortcut Key"), craShortcut, "text", COLUMN_SHORTCUT);
-
-        tvShortcuts.appendColumn(column);
+        appendAccelColumn(_("Shortcut Key"), COLUMN_SHORTCUT);
+        appendAccelColumn(_("Alternate"), COLUMN_ALTERNATE);
 
         ScrolledWindow scShortcuts = new ScrolledWindow(tvShortcuts);
         scShortcuts.setShadowType(ShadowType.ETCHED_IN);
@@ -816,17 +796,15 @@ private:
                 defaultValue = SHORTCUT_DISABLED;
             }
             filter.convertIterToChildIter(iter, iter);
-            if (defaultValue == SHORTCUT_DISABLED) {
-                tsShortcuts.setValue(iter, COLUMN_SHORTCUT, _(SHORTCUT_DISABLED));
-                updateShortcutSetting(iter, SHORTCUT_DISABLED);
-            } else if (checkAndPromptChangeShortcut(action, defaultValue)) {
-                //gsShortcuts.setString(action, defaultValue);
-                updateShortcutSetting(iter, defaultValue);
-                uint key;
-                ModifierType mods;
-                AccelGroup.acceleratorParse(defaultValue, key, mods);
-                string label = AccelGroup.acceleratorGetLabel(key, mods);
+            string label = acceleratorNameToLabel(defaultValue);
+            if (defaultValue == SHORTCUT_DISABLED || checkAndPromptChangeShortcut(action, label)) {
                 tsShortcuts.setValue(iter, COLUMN_SHORTCUT, label);
+                updateShortcutSetting(iter, defaultValue, COLUMN_SHORTCUT);
+                // The defaults have no alternate
+                if (hasColumn(iter, COLUMN_ALTERNATE)) {
+                    tsShortcuts.setValue(iter, COLUMN_ALTERNATE, _(SHORTCUT_DISABLED));
+                    updateShortcutSetting(iter, SHORTCUT_DISABLED, COLUMN_ALTERNATE);
+                }
             }
         });
 
@@ -839,6 +817,54 @@ private:
         tvShortcuts.expandAll();
     }
 
+    /**
+     * Add an editable accelerator column, column is either the primary or the
+     * alternate shortcut.
+     */
+    void appendAccelColumn(string title, int column) {
+        CellRendererAccel renderer = new CellRendererAccel();
+        renderer.setProperty("editable", 1);
+        // The GTK mode refuses Tab, so <Ctrl>Tab could not be captured. The
+        // other mode accepts any key, isUsableAccel() filters instead.
+        renderer.setProperty("accel-mode", GtkCellRendererAccelMode.OTHER);
+        renderer.addOnAccelCleared(delegate(string path, CellRendererAccel) {
+            trace("Clearing shortcut");
+            TreeIter iter = new TreeIter();
+            filter.getIter(iter, new TreePath(path));
+            filter.convertIterToChildIter(iter, iter);
+            if (!hasColumn(iter, column)) return;
+            tsShortcuts.setValue(iter, column, _(SHORTCUT_DISABLED));
+            //Note accelerator changed by app which is monitoring gsetting changes
+            updateShortcutSetting(iter, SHORTCUT_DISABLED, column);
+        });
+        renderer.addOnAccelEdited(delegate(string path, uint accelKey, GdkModifierType accelMods, uint, CellRendererAccel) {
+            string label = AccelGroup.acceleratorGetLabel(accelKey, accelMods);
+            string name = AccelGroup.acceleratorName(accelKey, accelMods);
+            trace("Updating shortcut as " ~ label);
+            TreeIter iter = new TreeIter();
+            filter.getIter(iter, new TreePath(path));
+            if (!isUsableAccel(accelKey, accelMods)) return;
+            accelChanged(label, name, iter, column);
+        });
+        tvShortcuts.appendColumn(new TreeViewColumn(title, renderer, "text", column));
+    }
+
+    // Accelerators GTK accepts, plus Tab with a modifier. Refusing the rest
+    // keeps a plain letter from being taken away from the terminal.
+    static bool isUsableAccel(uint key, GdkModifierType mods) {
+        if (AccelGroup.acceleratorValid(key, mods)) return true;
+        bool isTab = key == GdkKeysyms.GDK_Tab || key == GdkKeysyms.GDK_ISO_Left_Tab;
+        return isTab && (mods & (GdkModifierType.CONTROL_MASK | GdkModifierType.MOD1_MASK | GdkModifierType.SUPER_MASK));
+    }
+
+    // Profile shortcuts are bound as a single accelerator, they have no alternate
+    bool hasColumn(TreeIter childIter, int column) {
+        if (column == COLUMN_SHORTCUT) return true;
+        // The Nautilus extension reads its setting as one accelerator
+        return tsShortcuts.getValueString(childIter, COLUMN_SHORTCUT_TYPE) == SC_TYPE_ACTION &&
+                !tsShortcuts.getValueString(childIter, COLUMN_ACTION_NAME).startsWith("nautilus");
+    }
+
     void updateUI() {
         TreeIter selected = tvShortcuts.getSelectedIter();
         btnDefault.setSensitive(selected !is null && selected.getParent() !is null);
@@ -848,9 +874,13 @@ private:
      * Update the shortcut setting, depending on type updates it profile or keyboard
      * section of settings.
      */
-    void updateShortcutSetting(TreeIter iter, string shortcut) {
+    void updateShortcutSetting(TreeIter iter, string shortcut, int column) {
         if (tsShortcuts.getValueString(iter, COLUMN_SHORTCUT_TYPE) == SC_TYPE_ACTION) {
-            gsShortcuts.setString(tsShortcuts.getValueString(iter, COLUMN_ACTION_NAME), shortcut);
+            string key = tsShortcuts.getValueString(iter, COLUMN_ACTION_NAME);
+            string[2] slots = shortcutSlots(gsShortcuts.getString(key));
+            slots[column == COLUMN_ALTERNATE ? 1 : 0] = shortcut;
+            string value = slots[1] == SHORTCUT_DISABLED ? slots[0] : slots[0] ~ SHORTCUT_SEPARATOR ~ slots[1];
+            gsShortcuts.setString(key, value);
         } else {
             string uuid = tsShortcuts.getValueString(iter, COLUMN_ACTION_NAME);
             GSettings gsProfile = prfMgr.getProfileSettings(uuid);
@@ -868,14 +898,17 @@ private:
     /**
      * Called when user changes accelerator, will prompt if accelerator duplicates
      */
-    void accelChanged(string label, string name, TreeIter iter) {
+    void accelChanged(string label, string name, TreeIter iter, int column) {
         string action = filter.getValueString(iter, COLUMN_ACTION_NAME);
+        TreeIter childIter = new TreeIter();
+        filter.convertIterToChildIter(childIter, iter);
+        if (!hasColumn(childIter, column)) return;
         if (checkAndPromptChangeShortcut(action, label)) {
-            filter.convertIterToChildIter(iter, iter);
-            tsShortcuts.setValue(iter, COLUMN_SHORTCUT, label);
+            iter = childIter;
+            tsShortcuts.setValue(iter, column, label);
             tracef("Setting action %s to shortcut %s", action, label);
             //Note accelerator changed by app which is monitoring gsetting changes
-            updateShortcutSetting(iter, name);
+            updateShortcutSetting(iter, name, column);
             //gsShortcuts.setString(action, name);
         }
     }
@@ -906,7 +939,10 @@ private:
                 string currentActionName = tsShortcuts.getValueString(iter, COLUMN_ACTION_NAME);
                 if (currentActionName.startsWith("nautilus")) continue;
                 if (currentActionName.length > 0 && currentActionName != actionName) {
-                    if (tsShortcuts.getValueString(iter, COLUMN_SHORTCUT) == accelLabel) {
+                    int column = -1;
+                    if (tsShortcuts.getValueString(iter, COLUMN_SHORTCUT) == accelLabel) column = COLUMN_SHORTCUT;
+                    else if (tsShortcuts.getValueString(iter, COLUMN_ALTERNATE) == accelLabel) column = COLUMN_ALTERNATE;
+                    if (column >= 0) {
                         trace("Checking toplevel");
                         Window window = cast(Window) this.getToplevel();
                         MessageDialog dlg = new MessageDialog(window, DialogFlags.MODAL, MessageType.QUESTION, ButtonsType.OK_CANCEL, null, null);
@@ -926,8 +962,8 @@ private:
                             showAll();
                         }
                         if (dlg.run() != ResponseType.CANCEL) {
-                            tsShortcuts.setValue(iter, COLUMN_SHORTCUT, _(SHORTCUT_DISABLED));
-                            updateShortcutSetting(iter, SHORTCUT_DISABLED);
+                            tsShortcuts.setValue(iter, column, _(SHORTCUT_DISABLED));
+                            updateShortcutSetting(iter, SHORTCUT_DISABLED, column);
                             //gsShortcuts.setString(currentActionName, SHORTCUT_DISABLED);
                             return true;
                         } else {
@@ -1070,7 +1106,7 @@ private:
             try {
                 string name = gsProfile.getString(SETTINGS_PROFILE_VISIBLE_NAME_KEY);
                 string key = gsProfile.getString(SETTINGS_PROFILE_SHORTCUT_KEY);
-                appendValues(ts, currentIter, [name, acceleratorNameToLabel(key), uuid, SC_TYPE_PROFILE]);
+                appendValues(ts, currentIter, [name, acceleratorNameToLabel(key), uuid, SC_TYPE_PROFILE, ""]);
             } finally {
                 gsProfile.destroy();
             }
@@ -1118,8 +1154,18 @@ private:
                 label = labels[key];
             }
 
-            appendValues(ts, currentIter, [label, acceleratorNameToLabel(gsShortcuts.getString(key)), key, SC_TYPE_ACTION]);
+            string[2] slots = shortcutSlots(gsShortcuts.getString(key));
+            appendValues(ts, currentIter, [label, acceleratorNameToLabel(slots[0]), key, SC_TYPE_ACTION, acceleratorNameToLabel(slots[1])]);
         }
+    }
+
+    // The primary and alternate accelerator names of a setting value
+    static string[2] shortcutSlots(string value) {
+        string[2] slots = [SHORTCUT_DISABLED, SHORTCUT_DISABLED];
+        foreach (i, accel; value.split(SHORTCUT_SEPARATOR)) {
+            if (i < slots.length && accel.length > 0) slots[i] = accel;
+        }
+        return slots;
     }
 
     static extern(C) int filterBookmark(GtkTreeModel* gtkModel, GtkTreeIter* gtkIter, ShortcutPreferences page) {
@@ -1298,6 +1344,13 @@ class AppearancePreferences: Box {
                 bh.bind(SETTINGS_ENABLE_WIDE_HANDLE_KEY, cbWideHandle, "active", GSettingsBindFlags.DEFAULT);
                 add(cbWideHandle);
             }
+
+            Box bPadding = new Box(Orientation.HORIZONTAL, 6);
+            bPadding.add(new Label(_("Padding around the terminal")));
+            SpinButton sbPadding = new SpinButton(0, 64, 1);
+            bh.bind(SETTINGS_TERMINAL_PADDING_KEY, sbPadding, "value", GSettingsBindFlags.DEFAULT);
+            bPadding.add(sbPadding);
+            add(bPadding);
 
             CheckButton cbRightSidebar = new CheckButton(_("Place the sidebar on the right"));
             bh.bind(SETTINGS_SIDEBAR_RIGHT, cbRightSidebar, "active", GSettingsBindFlags.DEFAULT);
@@ -1545,6 +1598,10 @@ private:
         bh.bind(SETTINGS_PROMPT_ON_CLOSE_KEY, cbPromptClose, "active", GSettingsBindFlags.DEFAULT);
         add(cbPromptClose);
 
+        CheckButton cbPromptSession = new CheckButton(_("Prompt when closing a session with several terminals"));
+        bh.bind(SETTINGS_PROMPT_ON_CLOSE_SESSION_KEY, cbPromptSession, "active", GSettingsBindFlags.DEFAULT);
+        add(cbPromptSession);
+
         //Focus follows the mouse
         CheckButton cbFocusMouse = new CheckButton(_("Focus a terminal when the mouse moves over it"));
         bh.bind(SETTINGS_TERMINAL_FOCUS_FOLLOWS_MOUSE_KEY, cbFocusMouse, "active", GSettingsBindFlags.DEFAULT);
@@ -1574,6 +1631,14 @@ private:
         CheckButton cbCloseWithLastSession = new CheckButton(_("Close window when last session is closed"));
         bh.bind(SETTINGS_CLOSE_WITH_LAST_SESSION_KEY, cbCloseWithLastSession, "active", GSettingsBindFlags.DEFAULT);
         add(cbCloseWithLastSession);
+
+        CheckButton cbAfterCurrent = new CheckButton(_("Open new sessions next to the current one"));
+        bh.bind(SETTINGS_NEW_SESSION_AFTER_CURRENT_KEY, cbAfterCurrent, "active", GSettingsBindFlags.DEFAULT);
+        add(cbAfterCurrent);
+
+        CheckButton cbNotifyBell = new CheckButton(_("Send desktop notification on terminal bell"));
+        bh.bind(SETTINGS_NOTIFY_ON_BELL_KEY, cbNotifyBell, "active", GSettingsBindFlags.DEFAULT);
+        add(cbNotifyBell);
 
         // Save window state (maximized, minimized, fullscreen) between invocations
         CheckButton cbWindowSaveState = new CheckButton(_("Save and restore window state"));
@@ -1628,6 +1693,14 @@ private:
         CheckButton cbStripTrailing = new CheckButton(_("Strip trailing whitespaces and linebreak characters on paste"));
         bh.bind(SETTINGS_STRIP_TRAILING_WHITESPACE, cbStripTrailing, "active", GSettingsBindFlags.DEFAULT);
         add(cbStripTrailing);
+
+        CheckButton cbRightPaste = new CheckButton(_("Paste with right click (Shift+right click opens the menu)"));
+        bh.bind(SETTINGS_PASTE_ON_RIGHT_CLICK_KEY, cbRightPaste, "active", GSettingsBindFlags.DEFAULT);
+        add(cbRightPaste);
+
+        CheckButton cbStripCopy = new CheckButton(_("Strip trailing whitespaces on copy"));
+        bh.bind(SETTINGS_COPY_STRIP_TRAILING_WHITESPACE_KEY, cbStripCopy, "active", GSettingsBindFlags.DEFAULT);
+        add(cbStripCopy);
 
         //Copy on Select
         CheckButton cbCopyOnSelect = new CheckButton(_("Automatically copy text to clipboard when selecting"));

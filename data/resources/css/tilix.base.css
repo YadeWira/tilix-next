@@ -170,3 +170,7 @@ revealer.right > scrolledwindow {
 .tilix-error {
     color: @error_color;
 }
+/* The strip behind the session tabs, some themes give it a color of its own */
+notebook.tilix-background > header {
+    background-color: @theme_bg_color;
+}
