@@ -28,6 +28,7 @@ import gobject.ObjectG;
 import gobject.Signals;
 import gobject.Value;
 
+import gdk.Keysyms;
 import gtk.AccelGroup;
 import gtk.Application;
 import gtk.ApplicationWindow;
@@ -823,7 +824,9 @@ private:
     void appendAccelColumn(string title, int column) {
         CellRendererAccel renderer = new CellRendererAccel();
         renderer.setProperty("editable", 1);
-        renderer.setProperty("accel-mode", GtkCellRendererAccelMode.GTK);
+        // The GTK mode refuses Tab, so <Ctrl>Tab could not be captured. The
+        // other mode accepts any key, isUsableAccel() filters instead.
+        renderer.setProperty("accel-mode", GtkCellRendererAccelMode.OTHER);
         renderer.addOnAccelCleared(delegate(string path, CellRendererAccel) {
             trace("Clearing shortcut");
             TreeIter iter = new TreeIter();
@@ -840,9 +843,18 @@ private:
             trace("Updating shortcut as " ~ label);
             TreeIter iter = new TreeIter();
             filter.getIter(iter, new TreePath(path));
+            if (!isUsableAccel(accelKey, accelMods)) return;
             accelChanged(label, name, iter, column);
         });
         tvShortcuts.appendColumn(new TreeViewColumn(title, renderer, "text", column));
+    }
+
+    // Accelerators GTK accepts, plus Tab with a modifier. Refusing the rest
+    // keeps a plain letter from being taken away from the terminal.
+    static bool isUsableAccel(uint key, GdkModifierType mods) {
+        if (AccelGroup.acceleratorValid(key, mods)) return true;
+        bool isTab = key == GdkKeysyms.GDK_Tab || key == GdkKeysyms.GDK_ISO_Left_Tab;
+        return isTab && (mods & (GdkModifierType.CONTROL_MASK | GdkModifierType.MOD1_MASK | GdkModifierType.SUPER_MASK));
     }
 
     // Profile shortcuts are bound as a single accelerator, they have no alternate
