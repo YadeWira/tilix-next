@@ -1538,6 +1538,14 @@ public:
             paned.updatePosition(true);
         }
         showAll();
+        // GTK clamps a position against size requests that still reflect the
+        // old layout, so apply the ratios again once the new one is allocated
+        threadsAddIdleDelegate(delegate() {
+            foreach (paned; panes) {
+                paned.updatePosition(true);
+            }
+            return false;
+        });
         if (currentTerminal !is null) {
             currentTerminal.focusTerminal();
         }
