@@ -466,7 +466,7 @@ private:
     static int _useOverlayScrollbar = 2;
 
     // store active process name.
-    string activeProcessName = "Unknown";
+    string activeProcessName;
 
     @property bool useOverlayScrollbar() {
         return _useOverlayScrollbar < 0;
@@ -1625,7 +1625,7 @@ private:
 
         if (text.indexOf(VARIABLE_TERMINAL_PROCESS) >= 0) {
             if (tilix.processMonitor)
-                text = text.replace(VARIABLE_TERMINAL_PROCESS, activeProcessName);
+                text = text.replace(VARIABLE_TERMINAL_PROCESS, activeProcessName.length > 0 ? activeProcessName : _("Unknown"));
             else
                 text = text.replace(VARIABLE_TERMINAL_PROCESS, _("Not Enabled"));
         }
@@ -2068,7 +2068,7 @@ private:
             case TriggerAction.SEND_NOTIFICATION:
                 string[string] parameters = getParameters(trigger.parameters);
                 tracef("Parameters count: %d", parameters.length);
-                string title = _("Tilix-NG Custom Notification");
+                string title = _("Tilix-Next Custom Notification");
                 string _body;
                 if ("title" in parameters) title = parameters["title"];
                 if ("body" in parameters) _body = parameters["body"];
@@ -3050,9 +3050,13 @@ private:
         string[] trgDefs = gsSettings.getStrv(SETTINGS_ALL_TRIGGERS_KEY);
         trgDefs ~= gsProfile.getStrv(SETTINGS_ALL_TRIGGERS_KEY);
         foreach (trgDef; trgDefs) {
-            foreach(value; csvReader!(Tuple!(string, string, string))(trgDef)) {
-                TerminalTrigger trigger = new TerminalTrigger(value[0], value[1], value[2]);
-                tmpTriggers ~= trigger;
+            // A stored value can be malformed, skip it instead of exiting
+            try {
+                foreach(value; csvReader!(Tuple!(string, string, string))(trgDef)) {
+                    tmpTriggers ~= new TerminalTrigger(value[0], value[1], value[2]);
+                }
+            } catch (Exception e) {
+                warningf("Ignoring invalid trigger '%s': %s", trgDef, e.msg);
             }
         }
         triggers = tmpTriggers;
@@ -4039,6 +4043,9 @@ private:
         //Draw the profile background image
         if (bgImage !is null) {
             cr.save();
+            // SCALE covers the terminal, so the image exceeds it in one direction
+            cr.rectangle(0.0, 0.0, width, height);
+            cr.clip();
             cr.pushGroup();
             renderImage(cr, bgImage, to!int(width), to!int(height), ImageLayoutMode.SCALE);
             cr.popGroupToSource();

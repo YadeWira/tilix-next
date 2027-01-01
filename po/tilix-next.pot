@@ -1,0 +1,3468 @@
+# SOME DESCRIPTIVE TITLE.
+# This file is put in the public domain.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: tilix-next\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 20:25-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: source/app.d:126
+#, c-format
+msgid "Your GTK version is too old, you need at least GTK %d.%d.%d!"
+msgstr ""
+
+#: source/app.d:136
+#, c-format
+msgid "Your VTE version is too old, you need at least VTE %d.%d!"
+msgstr ""
+
+#: source/app.d:152
+msgid "Unexpected exception occurred"
+msgstr ""
+
+#: source/app.d:153
+msgid "Error: "
+msgstr ""
+
+#: source/app.d:163
+msgid "Versions"
+msgstr ""
+
+#: source/app.d:164
+#, c-format
+msgid "Tilix-Next version: %s"
+msgstr ""
+
+#: source/app.d:165
+#, c-format
+msgid "VTE version: %s"
+msgstr ""
+
+#: source/app.d:166
+#, c-format
+msgid "GTK Version: %d.%d.%d"
+msgstr ""
+
+#: source/app.d:167
+msgid "Tilix-Next Special Features"
+msgstr ""
+
+#: source/app.d:168
+#, c-format
+msgid "Notifications enabled=%b"
+msgstr ""
+
+#: source/app.d:169
+#, c-format
+msgid "Badges enabled=%b"
+msgstr ""
+
+#: source/gx/tilix/terminal/search.d:128
+msgid "Search Options"
+msgstr ""
+
+#: source/gx/tilix/terminal/search.d:141
+msgid "Find next"
+msgstr ""
+
+#: source/gx/tilix/terminal/search.d:147
+msgid "Find previous"
+msgstr ""
+
+#: source/gx/tilix/terminal/search.d:155
+msgid "Close search box"
+msgstr ""
+
+#: source/gx/tilix/terminal/search.d:205
+msgid "Match case"
+msgstr ""
+
+#: source/gx/tilix/terminal/search.d:206
+msgid "Match entire word only"
+msgstr ""
+
+#: source/gx/tilix/terminal/search.d:207
+msgid "Wrap around"
+msgstr ""
+
+#: source/gx/tilix/terminal/search.d:208
+msgid "Match as regular expression"
+msgstr ""
+
+#: source/gx/tilix/terminal/search.d:243
+#, c-format
+msgid ""
+"Search '%s' is not a valid regex\n"
+"%s"
+msgstr ""
+
+#: source/gx/tilix/terminal/layout.d:33
+msgid "Layout Options"
+msgstr ""
+
+#: source/gx/tilix/terminal/layout.d:33 source/gx/tilix/terminal/password.d:493
+#: source/gx/tilix/closedialog.d:209 source/gx/tilix/bookmark/bmchooser.d:127
+#: source/gx/tilix/bookmark/bmeditor.d:151
+msgid "OK"
+msgstr ""
+
+#: source/gx/tilix/terminal/layout.d:33 source/gx/tilix/terminal/password.d:371
+#: source/gx/tilix/terminal/password.d:493
+#: source/gx/tilix/terminal/terminal.d:4241
+#: source/gx/tilix/terminal/advpaste.d:137 source/gx/tilix/appwindow.d:1625
+#: source/gx/tilix/appwindow.d:1674 source/gx/tilix/closedialog.d:209
+#: source/gx/tilix/prefeditor/advdialog.d:211
+#: source/gx/tilix/prefeditor/advdialog.d:389
+#: source/gx/tilix/prefeditor/profileeditor.d:1012
+#: source/gx/tilix/bookmark/bmchooser.d:127
+#: source/gx/tilix/bookmark/bmeditor.d:151
+msgid "Cancel"
+msgstr ""
+
+#: source/gx/tilix/terminal/layout.d:48
+msgid "Active"
+msgstr ""
+
+#: source/gx/tilix/terminal/layout.d:54 source/gx/tilix/constants.d:146
+#: source/gx/tilix/closedialog.d:130
+msgid "Title"
+msgstr ""
+
+#: source/gx/tilix/terminal/layout.d:68
+#: source/gx/tilix/prefeditor/profileeditor.d:104
+#: source/gx/tilix/prefeditor/profileeditor.d:749
+#: source/gx/tilix/prefeditor/profileeditor.d:1262
+msgid "Badge"
+msgstr ""
+
+#: source/gx/tilix/terminal/layout.d:82
+msgid "Session Load"
+msgstr ""
+
+#: source/gx/tilix/terminal/layout.d:89
+#: source/gx/tilix/prefeditor/advdialog.d:125
+#: source/gx/tilix/prefeditor/profileeditor.d:99
+#: source/gx/tilix/prefeditor/profileeditor.d:1223
+#: source/gx/tilix/bookmark/manager.d:731
+#: source/gx/tilix/bookmark/bmeditor.d:333
+#: source/gx/tilix/bookmark/bmeditor.d:428
+msgid "Command"
+msgstr ""
+
+#: source/gx/tilix/terminal/layout.d:98
+msgid ""
+"Active options are always in effect and apply immediately.\n"
+"Session Load options only apply when loading a session file."
+msgstr ""
+
+#: source/gx/tilix/terminal/password.d:137
+#: source/gx/tilix/terminal/password.d:431 source/gx/tilix/session.d:1684
+#: source/gx/tilix/bookmark/bmeditor.d:231
+#: source/gx/tilix/bookmark/bmtreeview.d:73
+msgid "Name"
+msgstr ""
+
+#: source/gx/tilix/terminal/password.d:140 source/gx/tilix/constants.d:148
+msgid "ID"
+msgstr ""
+
+#: source/gx/tilix/terminal/password.d:161
+msgid "New"
+msgstr ""
+
+#: source/gx/tilix/terminal/password.d:184
+#: source/gx/tilix/prefeditor/profileeditor.d:1408
+#: source/gx/tilix/prefeditor/common.d:45
+#: source/gx/tilix/prefeditor/common.d:75
+msgid "Edit"
+msgstr ""
+
+#: source/gx/tilix/terminal/password.d:213
+#: source/gx/tilix/prefeditor/advdialog.d:160
+#: source/gx/tilix/prefeditor/advdialog.d:346
+#: source/gx/tilix/prefeditor/profileeditor.d:1427
+#: source/gx/tilix/prefeditor/prefdialog.d:557
+msgid "Delete"
+msgstr ""
+
+#: source/gx/tilix/terminal/password.d:235
+msgid "Include return character with password"
+msgstr ""
+
+#: source/gx/tilix/terminal/password.d:371
+msgid "Insert Password"
+msgstr ""
+
+#: source/gx/tilix/terminal/password.d:371
+#: source/gx/tilix/prefeditor/advdialog.d:211
+#: source/gx/tilix/prefeditor/advdialog.d:389
+msgid "Apply"
+msgstr ""
+
+#: source/gx/tilix/terminal/password.d:441
+msgid "Password"
+msgstr ""
+
+#: source/gx/tilix/terminal/password.d:451
+msgid "Confirm Password"
+msgstr ""
+
+#: source/gx/tilix/terminal/password.d:460
+msgid "Password does not match confirmation"
+msgstr ""
+
+#: source/gx/tilix/terminal/password.d:499
+msgid "Add Password"
+msgstr ""
+
+#: source/gx/tilix/terminal/password.d:504
+msgid "Edit Password"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:505
+#: source/gx/tilix/terminal/terminal.d:1614
+#: source/gx/tilix/prefeditor/titleeditor.d:105
+msgid "Terminal"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:540
+#: source/gx/tilix/terminal/terminal.d:2266 source/gx/tilix/sidebar.d:598
+msgid "Close"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:548
+#: source/gx/tilix/terminal/terminal.d:1654
+#: source/gx/tilix/terminal/terminal.d:2265
+msgid "Maximize"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:558
+#: source/gx/tilix/terminal/terminal.d:873
+msgid "Disable input synchronization for this terminal"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:567
+#: source/gx/tilix/terminal/terminal.d:1076
+msgid "Read-Only"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:573
+msgid "New output"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:579
+#: source/gx/tilix/terminal/terminal.d:1752
+#: source/gx/tilix/prefeditor/profileeditor.d:445
+msgid "Terminal bell"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:624
+msgid "Edit Profile"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:642
+msgid "Edit Encodings"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:875
+msgid "Enable input synchronization for this terminal"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:913
+#, c-format
+msgid ""
+"The library %s could not be loaded, password functionality is unavailable."
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:913
+msgid "Library Not Loaded"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1049
+msgid ""
+"Terminal title, press Enter to apply.\n"
+"Clear it to use the profile title again."
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1075
+msgid "Find…"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1082
+msgid "Password..."
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1083
+msgid "Bookmark..."
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1084
+msgid "Add Bookmark..."
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1088
+msgid "Assistants"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1089
+#: source/gx/tilix/prefeditor/prefdialog.d:284
+msgid "Profiles"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1095
+msgid "Show File Browser..."
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1099
+msgid "Save Output…"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1100
+#: source/gx/tilix/prefeditor/profileeditor.d:290
+#: source/gx/tilix/prefeditor/profileeditor.d:329
+msgid "Reset"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1101
+msgid "Reset and Clear"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1105
+#: source/gx/tilix/prefeditor/profileeditor.d:1165
+#: source/gx/tilix/prefeditor/prefdialog.d:167
+#: source/gx/tilix/prefeditor/prefdialog.d:168
+#: source/gx/tilix/prefeditor/prefdialog.d:464
+#: source/gx/tilix/prefeditor/prefdialog.d:682
+msgid "Encoding"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1106
+msgid "Layout Options…"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1110
+msgid "Monitor Silence"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1113
+msgid "Other"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1122
+msgid "Add Right"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1126
+msgid "Add Down"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1272
+msgid "Terminal Activity"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1628
+#: source/gx/tilix/terminal/terminal.d:4595
+msgid "Unknown"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1630
+msgid "Not Enabled"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:1651
+#: source/gx/tilix/terminal/terminal.d:2265
+msgid "Restore"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:2071
+msgid "Tilix-Next Custom Notification"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:2115
+#, c-format
+msgid "Could not decode clipboard trigger payload due to error '%s'"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:2210
+msgid "Open Link"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:2211
+msgid "Copy Link Address"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:2221
+#: source/gx/tilix/terminal/terminal.d:2231
+#: source/gx/tilix/terminal/terminal.d:4904
+msgid "Copy"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:2223
+#: source/gx/tilix/terminal/terminal.d:2237
+msgid "Copy as HTML"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:2225
+#: source/gx/tilix/terminal/terminal.d:2243
+#: source/gx/tilix/terminal/advpaste.d:137
+msgid "Paste"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:2226
+#: source/gx/tilix/terminal/terminal.d:2248
+msgid "Select All"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:2251
+#: source/gx/tilix/prefeditor/prefdialog.d:1672
+msgid "Clipboard"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:2259
+msgid "Clear"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:2270
+msgid "Synchronize input"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:2461
+#, c-format
+msgid "Could not check file '%s' due to error '%s'"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:2468
+#, c-format
+msgid ""
+"Remote file URIs are not supported with hyperlinks.\n"
+"URI was '%s'"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:2469
+msgid "Remote File URI Unsupported"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:2502
+#: source/gx/tilix/terminal/terminal.d:3117
+#, c-format
+msgid "Custom link regex '%s' has an error, ignoring"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:2503
+msgid "Regular Expression Error"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:2516
+#, c-format
+msgid "Could not open match '%s'"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:2517
+msgid "Error Opening Match"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:3077
+#, c-format
+msgid "Unexpected error occurred when adding link regex: %s"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:3164
+#, c-format
+msgid "Could not parse current directory URI '%s' due to error '%s'"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:3300
+msgid "Unexpected error occurred, no additional information available"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:3310
+#, c-format
+msgid "Unexpected error occurred: %s"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:3959
+#, c-format
+msgid "Could not parse dropped URI '%s' due to error '%s'"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:4238
+msgid "Save Terminal Output"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:4241 source/gx/tilix/appwindow.d:764
+#: source/gx/tilix/appwindow.d:1674
+#: source/gx/tilix/prefeditor/profileeditor.d:1012
+msgid "Save"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:4247
+msgid "All Text Files"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:4251 source/gx/tilix/appwindow.d:1581
+#: source/gx/tilix/prefeditor/profileeditor.d:1029
+#: source/gx/tilix/prefeditor/prefdialog.d:1265
+msgid "All Files"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:4859
+#, c-format
+msgid "The child process exited normally with status %d"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:4860
+#, c-format
+msgid "The child process was aborted by signal %d."
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:4861
+msgid "The child process was aborted."
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:4867
+msgid "Relaunch"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:4904
+msgid "Ignore"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:4905
+#, c-format
+msgid "Terminal wants to copy to clipboard: %s"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:4957
+msgid "Don't Paste"
+msgstr ""
+
+#: source/gx/tilix/terminal/terminal.d:4958
+msgid "Paste Anyway"
+msgstr ""
+
+#: source/gx/tilix/terminal/advpaste.d:33
+msgid "This command is asking for Administrative access to your computer"
+msgstr ""
+
+#: source/gx/tilix/terminal/advpaste.d:34
+msgid "Copying commands from the internet can be dangerous. "
+msgstr ""
+
+#: source/gx/tilix/terminal/advpaste.d:35
+msgid "Be sure you understand what each part of this command does."
+msgstr ""
+
+#: source/gx/tilix/terminal/advpaste.d:96
+msgid "Transform"
+msgstr ""
+
+#: source/gx/tilix/terminal/advpaste.d:104
+msgid "Convert spaces to tabs"
+msgstr ""
+
+#: source/gx/tilix/terminal/advpaste.d:115
+msgid "Convert CRLF and CR to LF"
+msgstr ""
+
+#: source/gx/tilix/terminal/advpaste.d:137
+msgid "Advanced Paste"
+msgstr ""
+
+#: source/gx/tilix/terminal/monitor.d:112
+msgid "Process monitoring is not enabled, this should never be called"
+msgstr ""
+
+#: source/gx/tilix/session.d:580
+msgid "Could not locate dropped terminal"
+msgstr ""
+
+#: source/gx/tilix/session.d:585
+msgid "Could not locate session for dropped terminal"
+msgstr ""
+
+#: source/gx/tilix/session.d:1137 source/gx/tilix/session.d:1206
+#: source/gx/tilix/appwindow.d:1605
+msgid "Session could not be created due to error: "
+msgstr ""
+
+#: source/gx/tilix/session.d:1239 source/gx/tilix/appwindow.d:1204
+#: source/gx/tilix/prefeditor/profileeditor.d:1159
+#: source/gx/tilix/prefeditor/prefdialog.d:1247
+msgid "Default"
+msgstr ""
+
+#: source/gx/tilix/session.d:1695 source/gx/tilix/prefeditor/prefdialog.d:177
+#: source/gx/tilix/prefeditor/prefdialog.d:1102
+msgid "Profile"
+msgstr ""
+
+#: source/gx/tilix/session.d:1718 source/gx/tilix/prefeditor/prefdialog.d:1666
+#: data/desktop/com.gexperts.TilixNext.desktop.in:20
+msgid "New Session"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:337
+msgid "Drag to resize"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:382
+msgid "Create a new session"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:396
+msgid "View session sidebar"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:431
+msgid "Add terminal right"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:435
+msgid "Add terminal down"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:441
+msgid "Find text in terminal"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:680
+msgid "Enter a new name for the session"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:682
+msgid "Change Session Name"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:759 source/gx/tilix/prefeditor/prefdialog.d:1666
+#: data/desktop/com.gexperts.TilixNext.desktop.in:16
+msgid "New Window"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:763
+msgid "Open…"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:765
+msgid "Save As…"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:771
+msgid "Name…"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:772
+msgid "Synchronize Input"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:773
+msgid "Rotate Layout"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:777
+msgid "Move Terminal to Next Session"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:778
+msgid "Move Terminal to Previous Session"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:779
+msgid "Move Terminal to New Session"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:783 source/gx/tilix/prefeditor/prefdialog.d:264
+#: source/gx/tilix/prefeditor/prefdialog.d:415
+#: data/desktop/com.gexperts.TilixNext.desktop.in:24
+msgid "Preferences"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:784
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:785
+msgid "About Tilix-Next"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:792
+msgid "GC"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:943
+#, c-format
+msgid "This session has %d terminals, close it anyway?"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:1313
+msgid "There are multiple sessions open, close anyway?"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:1577
+#: source/gx/tilix/prefeditor/profileeditor.d:1025
+msgid "All JSON Files"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:1590
+#, c-format
+msgid "Filename '%s' does not exist"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:1622
+msgid "Load Session"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:1625
+msgid "Open"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:1648
+msgid "Could not load session due to unexpected error."
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:1648
+msgid "Error Loading Session"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:1671
+msgid "Save Session"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:1706 source/gx/tilix/appwindow.d:1725
+msgid "Could not save session due to unexpected error."
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:1706 source/gx/tilix/appwindow.d:1725
+msgid "Error Saving Session"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:1839
+msgid "Quake mode is not supported under Wayland, running as normal window"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:1841
+msgid "Quake Mode Not Supported"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:2340
+msgid "New output displayed"
+msgstr ""
+
+#: source/gx/tilix/appwindow.d:2348
+msgid "Close session"
+msgstr ""
+
+#: source/gx/tilix/colorschemes.d:188
+#, c-format
+msgid "File %s is not a color scheme compliant JSON file"
+msgstr ""
+
+#: source/gx/tilix/colorschemes.d:251
+msgid "Color scheme palette requires 16 colors"
+msgstr ""
+
+#. TRANSLATORS: Please add your name to the list of translators if you want to be credited for the translations you have done.
+#: source/gx/tilix/application.d:273
+msgid "translator-credits"
+msgstr ""
+
+#: source/gx/tilix/application.d:282
+msgid "Credits"
+msgstr ""
+
+#: source/gx/tilix/application.d:692
+msgid "Set the working directory of the terminal"
+msgstr ""
+
+#: source/gx/tilix/application.d:692
+msgid "DIRECTORY"
+msgstr ""
+
+#: source/gx/tilix/application.d:693
+msgid "Set the starting profile"
+msgstr ""
+
+#: source/gx/tilix/application.d:693
+msgid "PROFILE_NAME"
+msgstr ""
+
+#: source/gx/tilix/application.d:694
+msgid "Set the title of the new terminal"
+msgstr ""
+
+#: source/gx/tilix/application.d:694
+msgid "TITLE"
+msgstr ""
+
+#: source/gx/tilix/application.d:695
+msgid "Open the specified session"
+msgstr ""
+
+#: source/gx/tilix/application.d:695
+msgid "SESSION_NAME"
+msgstr ""
+
+#: source/gx/tilix/application.d:697
+msgid "Send an action to current Tilix-Next instance"
+msgstr ""
+
+#: source/gx/tilix/application.d:697
+msgid "ACTION_NAME"
+msgstr ""
+
+#: source/gx/tilix/application.d:699
+msgid "Execute the parameter as a command (also accepted as -x)"
+msgstr ""
+
+#: source/gx/tilix/application.d:699
+msgid "COMMAND"
+msgstr ""
+
+#: source/gx/tilix/application.d:700
+msgid "Maximize the terminal window"
+msgstr ""
+
+#: source/gx/tilix/application.d:701
+msgid "Minimize the terminal window"
+msgstr ""
+
+#: source/gx/tilix/application.d:702
+msgid ""
+"Override the preferred window style to use, one of: normal,disable-"
+"csd,disable-csd-hide-toolbar,borderless"
+msgstr ""
+
+#: source/gx/tilix/application.d:702
+msgid "WINDOW_STYLE"
+msgstr ""
+
+#: source/gx/tilix/application.d:703
+msgid "Full-screen the terminal window"
+msgstr ""
+
+#: source/gx/tilix/application.d:704
+msgid "Focus the existing window"
+msgstr ""
+
+#: source/gx/tilix/application.d:705
+msgid "Start additional instance as new process (Not Recommended)"
+msgstr ""
+
+#: source/gx/tilix/application.d:706
+msgid ""
+"Set the window size; for example: 80x24, or 80x24+200+200 (COLSxROWS+X+Y)"
+msgstr ""
+
+#: source/gx/tilix/application.d:706
+msgid "GEOMETRY"
+msgstr ""
+
+#: source/gx/tilix/application.d:707
+msgid ""
+"Opens a window in quake mode or toggles existing quake mode window visibility"
+msgstr ""
+
+#: source/gx/tilix/application.d:708
+msgid "Show the Tilix-Next and dependent component versions"
+msgstr ""
+
+#: source/gx/tilix/application.d:709
+msgid "Show the Tilix-Next preferences dialog directly"
+msgstr ""
+
+#: source/gx/tilix/application.d:710
+msgid ""
+"Group tilix-next instances into different processes (Experimental, not "
+"recommended)"
+msgstr ""
+
+#: source/gx/tilix/application.d:710
+msgid "GROUP_NAME"
+msgstr ""
+
+#: source/gx/tilix/application.d:712
+msgid "Set the window role"
+msgstr ""
+
+#: source/gx/tilix/application.d:712
+msgid "ROLE"
+msgstr ""
+
+#: source/gx/tilix/application.d:715
+msgid "Hidden argument to pass terminal UUID"
+msgstr ""
+
+#: source/gx/tilix/application.d:715
+msgid "TERMINAL_UUID"
+msgstr ""
+
+#: source/gx/tilix/application.d:732
+#, c-format
+msgid "The application ID %s is not valid"
+msgstr ""
+
+#: source/gx/tilix/application.d:902
+msgid ""
+"There appears to be an issue with the configuration of the terminal.\n"
+"This issue is not serious, but correcting it will improve your experience.\n"
+"Click the link below for more information:"
+msgstr ""
+
+#: source/gx/tilix/application.d:903
+msgid "Configuration Issue Detected"
+msgstr ""
+
+#: source/gx/tilix/application.d:915
+msgid "Do not show this message again"
+msgstr ""
+
+#: source/gx/tilix/preferences.d:265
+msgid "Unnamed"
+msgstr ""
+
+#: source/gx/tilix/preferences.d:267
+msgid "UpdateState"
+msgstr ""
+
+#: source/gx/tilix/preferences.d:268
+msgid "ExecuteCommand"
+msgstr ""
+
+#: source/gx/tilix/preferences.d:269
+msgid "SendNotification"
+msgstr ""
+
+#: source/gx/tilix/preferences.d:270
+msgid "UpdateTitle"
+msgstr ""
+
+#: source/gx/tilix/preferences.d:271
+msgid "PlayBell"
+msgstr ""
+
+#: source/gx/tilix/preferences.d:272
+msgid "SendText"
+msgstr ""
+
+#: source/gx/tilix/preferences.d:273
+msgid "InsertPassword"
+msgstr ""
+
+#: source/gx/tilix/preferences.d:274
+msgid "UpdateBadge"
+msgstr ""
+
+#: source/gx/tilix/preferences.d:275
+msgid "RunProcess"
+msgstr ""
+
+#: source/gx/tilix/preferences.d:276
+msgid "ClipboardPrompt"
+msgstr ""
+
+#: source/gx/tilix/preferences.d:391
+#, c-format
+msgid "%s (Copy)"
+msgstr ""
+
+#: source/gx/tilix/constants.d:66
+msgid "A VTE based terminal emulator for Linux"
+msgstr ""
+
+#: source/gx/tilix/constants.d:67
+msgid ""
+"This Source Code Form is subject to the terms of the Mozilla Public License, "
+"v. 2.0. If a copy of the MPL was not distributed with this file, You can "
+"obtain one at http://mozilla.org/MPL/2.0/."
+msgstr ""
+
+#: source/gx/tilix/constants.d:72
+msgid "GTK VTE widget team, Tilix would not be possible without their work"
+msgstr ""
+
+#: source/gx/tilix/constants.d:73
+msgid "GtkD for providing such an excellent GTK wrapper"
+msgstr ""
+
+#: source/gx/tilix/constants.d:74
+msgid "Dlang.org for such an excellent language, D"
+msgstr ""
+
+#: source/gx/tilix/constants.d:147
+msgid "Icon title"
+msgstr ""
+
+#: source/gx/tilix/constants.d:149
+msgid "Directory"
+msgstr ""
+
+#: source/gx/tilix/constants.d:150
+msgid "Hostname"
+msgstr ""
+
+#: source/gx/tilix/constants.d:151
+msgid "Username"
+msgstr ""
+
+#: source/gx/tilix/constants.d:152
+msgid "Columns"
+msgstr ""
+
+#: source/gx/tilix/constants.d:153
+msgid "Rows"
+msgstr ""
+
+#: source/gx/tilix/constants.d:154
+msgid "Process"
+msgstr ""
+
+#: source/gx/tilix/constants.d:155
+msgid "Status.Read-Only"
+msgstr ""
+
+#: source/gx/tilix/constants.d:156
+msgid "Status.Silence"
+msgstr ""
+
+#: source/gx/tilix/constants.d:157
+msgid "Status.Input-Sync"
+msgstr ""
+
+#: source/gx/tilix/constants.d:173
+msgid "Terminal count"
+msgstr ""
+
+#: source/gx/tilix/constants.d:174
+msgid "Terminal number"
+msgstr ""
+
+#: source/gx/tilix/constants.d:175
+msgid "Active terminal title"
+msgstr ""
+
+#: source/gx/tilix/constants.d:176 source/gx/tilix/constants.d:195
+msgid "Session number"
+msgstr ""
+
+#: source/gx/tilix/constants.d:193
+msgid "Application name"
+msgstr ""
+
+#: source/gx/tilix/constants.d:194
+msgid "Session name"
+msgstr ""
+
+#: source/gx/tilix/constants.d:196
+msgid "Session count"
+msgstr ""
+
+#: source/gx/tilix/closedialog.d:100
+msgid "There are processes still running as shown below, close anyway?"
+msgstr ""
+
+#: source/gx/tilix/closedialog.d:136
+#: source/gx/tilix/prefeditor/profileeditor.d:448
+#: source/gx/tilix/bookmark/bmtreeview.d:70
+msgid "Icon"
+msgstr ""
+
+#: source/gx/tilix/closedialog.d:150 source/gx/gtk/dialog.d:89
+msgid "Do not show this again"
+msgstr ""
+
+#: source/gx/tilix/closedialog.d:177
+#, c-format
+msgid "Window (%s)"
+msgstr ""
+
+#: source/gx/tilix/closedialog.d:180
+#, c-format
+msgid "Session (%s)"
+msgstr ""
+
+#: source/gx/tilix/closedialog.d:196
+msgid "Close Application"
+msgstr ""
+
+#: source/gx/tilix/closedialog.d:198
+msgid "Close Window"
+msgstr ""
+
+#: source/gx/tilix/closedialog.d:200 source/gx/tilix/closedialog.d:202
+msgid "Close Session"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/advdialog.d:113
+#: source/gx/tilix/prefeditor/advdialog.d:286
+msgid "Regex"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/advdialog.d:137
+msgid "Case Insensitive"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/advdialog.d:153
+#: source/gx/tilix/prefeditor/advdialog.d:338
+#: source/gx/tilix/prefeditor/profileeditor.d:1390
+msgid "Add"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/advdialog.d:170
+msgid "Move up"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/advdialog.d:181
+msgid "Move down"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/advdialog.d:211
+msgid "Edit Custom Links"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/advdialog.d:312
+#: source/gx/tilix/prefeditor/prefdialog.d:766
+msgid "Action"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/advdialog.d:324
+msgid "Parameter"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/advdialog.d:364
+msgid "Limit number of lines for trigger processing to:"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/advdialog.d:389
+msgid "Edit Triggers"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/advdialog.d:444
+#, c-format
+msgid "Row %d: "
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:98
+msgid "General"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:100
+msgid "Color"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:101
+msgid "Scrolling"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:102
+msgid "Compatibility"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:106
+#: source/gx/tilix/prefeditor/profileeditor.d:579
+#: source/gx/tilix/prefeditor/prefdialog.d:171
+#: source/gx/tilix/prefeditor/prefdialog.d:172
+msgid "Advanced"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:218
+msgid "Profile name"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:242
+msgid "Terminal title"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:255
+msgid "Text Appearance"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:263
+msgid "Terminal size"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:273
+msgid "columns"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:282
+msgid "rows"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:302
+msgid "Cell spacing"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:312
+msgid "width"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:321
+msgid "height"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:348
+msgid "Margin"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:359
+msgid "Text blink mode"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:362
+msgid "Never"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:362
+msgid "Focused"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:362
+msgid "Unfocused"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:362
+msgid "Always"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:381
+#: source/gx/tilix/prefeditor/profileeditor.d:1286
+msgid "Custom font"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:393
+msgid "Choose A Terminal Font"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:402
+msgid "Word-wise select chars"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:410
+#: source/gx/tilix/prefeditor/profileeditor.d:418
+#: source/gx/tilix/prefeditor/profileeditor.d:715
+msgid "Cursor"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:421
+msgid "Block"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:421
+msgid "IBeam"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:421
+msgid "Underline"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:429
+msgid "Cursor blink mode"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:432
+msgid "System"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:432
+msgid "On"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:432
+msgid "Off"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:437
+msgid "Notification"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:448
+#: source/gx/tilix/prefeditor/prefdialog.d:1234
+msgid "None"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:448
+msgid "Sound"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:448
+msgid "Icon and sound"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:466
+#, c-format
+msgid "ID: %s"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:517
+msgid "Color scheme"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:527
+#: source/gx/tilix/prefeditor/profileeditor.d:1052
+msgid "Custom"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:540
+msgid "Export"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:552
+msgid "Color palette"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:560
+#: source/gx/tilix/prefeditor/prefdialog.d:1456
+msgid "Options"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:574
+msgid "Use theme colors for foreground/background"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:584
+msgid "Show bold text in bright colors"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:596
+msgid "Transparency"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:610
+msgid "Unfocused dim"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:630
+msgid "Log output to files in"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:635
+msgid "Default log directory"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:650
+#: source/gx/tilix/prefeditor/prefdialog.d:1253
+msgid "Background image"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:652
+#: source/gx/tilix/prefeditor/prefdialog.d:1255
+msgid "Select Image"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:655
+#: source/gx/tilix/prefeditor/prefdialog.d:1258
+msgid "All Image Files"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:664
+msgid "Remove the background image"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:672
+msgid "Image opacity in percent"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:710
+msgid "Text"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:711
+#: source/gx/tilix/prefeditor/profileeditor.d:813
+msgid "Background"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:720
+msgid "Select Cursor Foreground Color"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:722
+msgid "Select Cursor Background Color"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:727
+msgid "Highlight"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:732
+msgid "Select Highlight Foreground Color"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:734
+msgid "Select Highlight Background Color"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:739
+msgid "Bold"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:744
+msgid "Select Bold Color"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:753
+msgid "Select Badge Color"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:802
+msgid "Select Background Color"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:818
+#: source/gx/tilix/prefeditor/profileeditor.d:834
+msgid "Select Foreground Color"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:833
+msgid "Foreground"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:837
+msgid "Black"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:837
+msgid "Red"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:837
+msgid "Green"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:837
+msgid "Orange"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:837
+msgid "Blue"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:837
+msgid "Purple"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:837
+msgid "Turquoise"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:837
+msgid "Grey"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:843
+#, c-format
+msgid "Select %s Color"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:850
+#, c-format
+msgid "Select %s Light Color"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1009
+msgid "Export Color Scheme"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1091
+msgid "Show scrollbar"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1095
+msgid "Scroll on output"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1099
+msgid "Scroll on keystroke"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1103
+msgid "Limit scrollback to:"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1138
+msgid "Backspace key generates"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1141
+#: source/gx/tilix/prefeditor/profileeditor.d:1150
+msgid "Automatic"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1141
+#: source/gx/tilix/prefeditor/profileeditor.d:1150
+#: source/gx/tilix/prefeditor/profileeditor.d:1159
+msgid "Control-H"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1141
+#: source/gx/tilix/prefeditor/profileeditor.d:1150
+#: source/gx/tilix/prefeditor/profileeditor.d:1159
+msgid "ASCII DEL"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1141
+#: source/gx/tilix/prefeditor/profileeditor.d:1150
+msgid "Escape sequence"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1141
+#: source/gx/tilix/prefeditor/profileeditor.d:1150
+msgid "TTY"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1147
+msgid "Delete key generates"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1156
+msgid "Ctrl+Backspace generates"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1159
+msgid "Control-W (delete word)"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1180
+msgid "Ambiguous-width characters"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1183
+msgid "Narrow"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1183
+msgid "Wide"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1188
+msgid "Enable Sixel image support (e.g. fastfetch/neofetch banners)"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1192
+msgid "Not supported by the installed version of VTE"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1213
+msgid "Run command as a login shell"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1217
+msgid "Run a custom command instead of my shell"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1234
+msgid "When command exits"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1236
+msgid "Exit the terminal"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1236
+msgid "Restart the command"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1236
+msgid "Hold the terminal open"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1276
+msgid "Badge position"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1280
+msgid "Northwest"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1280
+msgid "Northeast"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1280
+msgid "Southwest"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1280
+msgid "Southeast"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1298
+msgid "Choose A Badge Font"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1336
+msgid "Notify New Activity"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1343
+msgid ""
+"A notification can be raised when new activity occurs after a specified "
+"period of silence."
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1356
+msgid "Automatic Profile Switching"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1365
+msgid ""
+"Profiles are automatically selected based on the values entered here.\n"
+"Values are entered using a <i>username@hostname:directory</i> format. Either "
+"the hostname or directory can be omitted but the colon must be present. "
+"Entries with neither hostname or directory are not permitted."
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1367
+msgid ""
+"Profiles are automatically selected based on the values entered here.\n"
+"Values are entered using a <i>hostname:directory</i> format. Either the "
+"hostname or directory can be omitted but the colon must be present. Entries "
+"with neither hostname or directory are not permitted."
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1379
+msgid "Match"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1394
+msgid "Enter username@hostname:directory to match"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1396
+msgid "Enter hostname:directory to match"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1398
+msgid "Add New Match"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1415
+msgid "Edit username@hostname:directory to match"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1417
+msgid "Edit hostname:directory to match"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1419
+msgid "Edit Match"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1450
+msgid "Enable by default"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1459
+msgid "Threshold for continuous silence"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/profileeditor.d:1468
+msgid "(seconds)"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/common.d:36
+msgid "Custom Links"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/common.d:42
+msgid ""
+"A list of user defined links that can be clicked on in the terminal based on "
+"regular expression definitions."
+msgstr ""
+
+#: source/gx/tilix/prefeditor/common.d:65
+msgid "Triggers"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/common.d:72
+msgid ""
+"Triggers are regular expressions that are used to check against output text "
+"in the terminal. When a match is detected the configured action is executed."
+msgstr ""
+
+#: source/gx/tilix/prefeditor/bookmarkeditor.d:62
+msgid "Add bookmark"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/bookmarkeditor.d:67
+msgid "Edit bookmark"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/bookmarkeditor.d:72
+msgid "Delete bookmark"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/bookmarkeditor.d:77
+msgid "Unselect bookmark"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/titleeditor.d:110
+msgid "Session"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/titleeditor.d:116
+msgid "Window"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/titleeditor.d:126
+#: source/gx/tilix/prefeditor/titleeditor.d:127
+msgid "Help"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:124
+msgid "Tilix-Next Preferences"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:141
+#: source/gx/tilix/prefeditor/prefdialog.d:142
+#: source/gx/tilix/prefeditor/prefdialog.d:220
+msgid "Global"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:145
+#: source/gx/tilix/prefeditor/prefdialog.d:146
+msgid "Appearance"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:151
+#: source/gx/tilix/prefeditor/prefdialog.d:152
+msgid "Quake"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:156
+#: source/gx/tilix/prefeditor/prefdialog.d:157
+msgid "Bookmarks"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:163
+#: source/gx/tilix/prefeditor/prefdialog.d:164
+#: source/gx/tilix/prefeditor/prefdialog.d:300
+msgid "Shortcuts"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:190
+msgid "Add profile"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:195
+msgid "Delete profile"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:313
+#: source/gx/tilix/prefeditor/prefdialog.d:321
+#, c-format
+msgid "Profile: %s"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:367
+#, c-format
+msgid "Are you sure you want to delete '%s'?"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:558
+msgid "Clone"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:562
+msgid "Use for new terminals"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:638
+msgid "Encodings showing in menu:"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:680
+msgid "Enabled"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:770
+msgid "Shortcut Key"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:771
+msgid "Alternate"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:781
+msgid "Enable shortcuts"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:785
+msgid "Restore default shortcut for this action"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:952
+msgid "Overwrite Existing Shortcut"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:953
+#, c-format
+msgid ""
+"The shortcut %s is already assigned to %s.\n"
+"Disable the shortcut for the other action and assign here instead?"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1218
+msgid "Window style"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1220
+#: source/gx/tilix/prefeditor/prefdialog.d:1234
+msgid "Normal"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1220
+msgid "Disable CSD"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1220
+msgid "Disable CSD, hide toolbar"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1220
+msgid "Borderless"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1224
+msgid "Window restart required"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1233
+msgid "Terminal title style"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1234
+msgid "Small"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1239
+#: source/gx/tilix/prefeditor/prefdialog.d:1440
+msgid "Tab position"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1240
+#: source/gx/tilix/prefeditor/prefdialog.d:1434
+#: source/gx/tilix/prefeditor/prefdialog.d:1441
+msgid "Left"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1240
+#: source/gx/tilix/prefeditor/prefdialog.d:1434
+#: source/gx/tilix/prefeditor/prefdialog.d:1441
+msgid "Right"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1240
+#: source/gx/tilix/prefeditor/prefdialog.d:1441
+#: source/gx/tilix/prefeditor/prefdialog.d:1448
+msgid "Top"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1240
+#: source/gx/tilix/prefeditor/prefdialog.d:1441
+#: source/gx/tilix/prefeditor/prefdialog.d:1448
+msgid "Bottom"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1246
+msgid "Theme variant"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1247
+msgid "Light"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1247
+msgid "Dark"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1279
+msgid "Reset background image"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1285
+msgid "Scale"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1285
+msgid "Scale (fit)"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1285
+msgid "Tile"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1285
+#: source/gx/tilix/prefeditor/prefdialog.d:1434
+msgid "Center"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1285
+msgid "Stretch"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1304
+msgid "Default session name"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1319
+msgid "Application title"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1337
+msgid "Enable transparency, requires re-start"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1343
+msgid "Use a wide handle for splitters"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1349
+msgid "Padding around the terminal"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1355
+msgid "Place the sidebar on the right"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1359
+msgid "Show the terminal title even if it's the only terminal"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1364
+msgid "Use overlay scrollbars (Application restart required)"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1369
+msgid "Use tabs instead of sidebar (Application restart required)"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1401
+msgid "Size"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1412
+msgid "Height percent"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1423
+msgid "Width percent"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1433
+msgid "Alignment"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1447
+msgid "Window position"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1464
+msgid "Show terminal on all workspaces"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1476
+msgid "Hide window when focus is lost"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1480
+msgid "Delay hiding window by (ms)"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1493
+msgid "Hide the toolbar of the window"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1508
+msgid "Keep window always on top"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1513
+msgid "Display terminal on active monitor"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1520
+msgid "Display on specific monitor"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1523
+msgid "Primary Monitor"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1526
+msgid "Monitor "
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1586
+msgid "Behavior"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1592
+msgid "Prompt when creating a new session"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1597
+msgid "Prompt when closing a window with multiple sessions"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1601
+msgid "Prompt when closing a session with several terminals"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1606
+msgid "Focus a terminal when the mouse moves over it"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1611
+msgid "Autohide the mouse pointer when typing"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1616
+msgid "Close terminal by clicking middle mouse button on title"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1621
+msgid "Zoom the terminal using <Control> and scroll wheel"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1626
+msgid "Require the <Control> modifier to edit title on click"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1631
+msgid "Close window when last session is closed"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1635
+msgid "Open new sessions next to the current one"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1639
+msgid "Send desktop notification on terminal bell"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1644
+msgid "Save and restore window state"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1649
+msgid "Always search using regular expressions"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1655
+msgid "Send desktop notification on process complete"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1663
+msgid "On new instance"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1666
+msgid "Split Right"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1666
+msgid "Split Down"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1666
+msgid "Focus Window"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1678
+msgid "Always use advanced paste dialog"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1683
+msgid "Warn when attempting unsafe paste"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1688
+msgid "Strip first character of paste if comment or variable declaration"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1693
+msgid "Strip trailing whitespaces and linebreak characters on paste"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1697
+msgid "Paste with right click (Shift+right click opens the menu)"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1701
+msgid "Strip trailing whitespaces on copy"
+msgstr ""
+
+#: source/gx/tilix/prefeditor/prefdialog.d:1706
+msgid "Automatically copy text to clipboard when selecting"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:18 source/gx/tilix/encoding.d:31
+#: source/gx/tilix/encoding.d:45 source/gx/tilix/encoding.d:67
+#: source/gx/tilix/encoding.d:78
+msgid "Western"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:19 source/gx/tilix/encoding.d:46
+#: source/gx/tilix/encoding.d:57 source/gx/tilix/encoding.d:76
+msgid "Central European"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:20
+msgid "South European"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:21 source/gx/tilix/encoding.d:29
+#: source/gx/tilix/encoding.d:83
+msgid "Baltic"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:22 source/gx/tilix/encoding.d:47
+#: source/gx/tilix/encoding.d:53 source/gx/tilix/encoding.d:54
+#: source/gx/tilix/encoding.d:59 source/gx/tilix/encoding.d:77
+msgid "Cyrillic"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:23 source/gx/tilix/encoding.d:50
+#: source/gx/tilix/encoding.d:56 source/gx/tilix/encoding.d:82
+msgid "Arabic"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:24 source/gx/tilix/encoding.d:62
+#: source/gx/tilix/encoding.d:79
+msgid "Greek"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:25
+msgid "Hebrew Visual"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:26 source/gx/tilix/encoding.d:49
+#: source/gx/tilix/encoding.d:65 source/gx/tilix/encoding.d:81
+msgid "Hebrew"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:27 source/gx/tilix/encoding.d:48
+#: source/gx/tilix/encoding.d:69 source/gx/tilix/encoding.d:80
+msgid "Turkish"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:28
+msgid "Nordic"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:30
+msgid "Celtic"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:32 source/gx/tilix/encoding.d:68
+msgid "Romanian"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:33
+msgid "Unicode"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:34
+msgid "Armenian"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:35 source/gx/tilix/encoding.d:36
+#: source/gx/tilix/encoding.d:40
+msgid "Chinese Traditional"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:37
+msgid "Cyrillic/Russian"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:38 source/gx/tilix/encoding.d:51
+#: source/gx/tilix/encoding.d:71
+msgid "Japanese"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:39 source/gx/tilix/encoding.d:52
+#: source/gx/tilix/encoding.d:74
+msgid "Korean"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:41 source/gx/tilix/encoding.d:42
+#: source/gx/tilix/encoding.d:43
+msgid "Chinese Simplified"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:44
+msgid "Georgian"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:55 source/gx/tilix/encoding.d:70
+msgid "Cyrillic/Ukrainian"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:58
+msgid "Croatian"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:60
+msgid "Hindi"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:61
+msgid "Persian"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:63
+msgid "Gujarati"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:64
+msgid "Gurmukhi"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:66
+msgid "Icelandic"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:72 source/gx/tilix/encoding.d:75
+#: source/gx/tilix/encoding.d:84
+msgid "Vietnamese"
+msgstr ""
+
+#: source/gx/tilix/encoding.d:73
+msgid "Thai"
+msgstr ""
+
+#: source/gx/tilix/cmdparams.d:122 source/gx/tilix/cmdparams.d:126
+#, c-format
+msgid "Ignoring as '%s' is not a directory"
+msgstr ""
+
+#: source/gx/tilix/cmdparams.d:155
+#, c-format
+msgid "Geometry string '%s' is invalid and could not be parsed"
+msgstr ""
+
+#: source/gx/tilix/cmdparams.d:192
+msgid ""
+"You cannot load a session and set a profile/working directory/execute "
+"command option, please choose one or the other"
+msgstr ""
+
+#: source/gx/tilix/cmdparams.d:199
+msgid "You can only use the action parameter within Tilix-Next"
+msgstr ""
+
+#: source/gx/tilix/cmdparams.d:221
+msgid ""
+"You cannot use the quake mode with maximize, minimize or geometry parameters"
+msgstr ""
+
+#: source/gx/tilix/bookmark/bmchooser.d:79
+msgid "Include return character with bookmark"
+msgstr ""
+
+#: source/gx/tilix/bookmark/bmchooser.d:126
+#: source/gx/tilix/bookmark/bmeditor.d:68
+msgid "Select Folder"
+msgstr ""
+
+#: source/gx/tilix/bookmark/bmchooser.d:126
+msgid "Select Bookmark"
+msgstr ""
+
+#: source/gx/tilix/bookmark/manager.d:236
+msgid "Error deserializing bookmark"
+msgstr ""
+
+#: source/gx/tilix/bookmark/manager.d:542
+msgid "Root"
+msgstr ""
+
+#: source/gx/tilix/bookmark/manager.d:626
+msgid "Could not save bookmarks due to unexpected error"
+msgstr ""
+
+#: source/gx/tilix/bookmark/manager.d:632
+#, c-format
+msgid ""
+"Bookmarks could not be saved to %s, so changes will be lost when Tilix-Next "
+"exits.\n"
+"\n"
+"%s"
+msgstr ""
+
+#: source/gx/tilix/bookmark/manager.d:632
+msgid "Error Saving Bookmarks"
+msgstr ""
+
+#: source/gx/tilix/bookmark/manager.d:646
+msgid "Could not load bookmarks due to unexpected error"
+msgstr ""
+
+#: source/gx/tilix/bookmark/manager.d:731
+msgid "Folder"
+msgstr ""
+
+#: source/gx/tilix/bookmark/manager.d:731
+#: source/gx/tilix/bookmark/bmeditor.d:292
+msgid "Path"
+msgstr ""
+
+#: source/gx/tilix/bookmark/manager.d:731
+msgid "Remote"
+msgstr ""
+
+#: source/gx/tilix/bookmark/bmeditor.d:74
+msgid "Select folder"
+msgstr ""
+
+#: source/gx/tilix/bookmark/bmeditor.d:86
+msgid "Clear folder"
+msgstr ""
+
+#: source/gx/tilix/bookmark/bmeditor.d:150
+msgid "Add Bookmark"
+msgstr ""
+
+#: source/gx/tilix/bookmark/bmeditor.d:150
+msgid "Edit Bookmark"
+msgstr ""
+
+#: source/gx/tilix/bookmark/bmeditor.d:294
+msgid "Select Path"
+msgstr ""
+
+#: source/gx/tilix/bookmark/bmeditor.d:382
+msgid "Protocol"
+msgstr ""
+
+#: source/gx/tilix/bookmark/bmeditor.d:398
+msgid "Host"
+msgstr ""
+
+#: source/gx/tilix/bookmark/bmeditor.d:414
+msgid "User"
+msgstr ""
+
+#: source/gx/tilix/bookmark/bmeditor.d:421
+msgid "Parameters"
+msgstr ""
+
+#: source/gx/gtk/actions.d:25
+msgid "disabled"
+msgstr ""
+
+#: data/nautilus/open-tilix-next.py:128
+msgid "Open Remote Tilix-Next"
+msgstr ""
+
+#: data/nautilus/open-tilix-next.py:129
+msgid "Open Remote Tilix-Next In {}"
+msgstr ""
+
+#: data/nautilus/open-tilix-next.py:135
+msgid "Open In Tilix-Next"
+msgstr ""
+
+#: data/nautilus/open-tilix-next.py:136
+msgid "Open Tilix-Next In {}"
+msgstr ""
+
+#: data/nautilus/open-tilix-next.py:147
+msgid "Open Remote Tilix-Next Here"
+msgstr ""
+
+#: data/nautilus/open-tilix-next.py:148
+msgid "Open Remote Tilix-Next In This Directory"
+msgstr ""
+
+#: data/nautilus/open-tilix-next.py:153
+msgid "Open Tilix-Next Here"
+msgstr ""
+
+#: data/nautilus/open-tilix-next.py:154
+msgid "Open Tilix-Next In This Directory"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:10 data/resources/ui/shortcuts.ui:15
+msgctxt "shortcut window"
+msgid "Application"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:19
+msgctxt "shortcut window"
+msgid "Open a new window"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:25
+msgctxt "shortcut window"
+msgid "Open a new session"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:31
+msgctxt "shortcut window"
+msgid "Open preferences"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:37
+msgctxt "shortcut window"
+msgid "Show keyboard shortcuts"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:45
+msgctxt "shortcut window"
+msgid "Window"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:49
+msgctxt "shortcut window"
+msgid "Toggle fullscreen mode"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:55
+msgctxt "shortcut window"
+msgid "View session sidebar"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:61
+msgctxt "shortcut window"
+msgid "Switch to next session"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:67
+msgctxt "shortcut window"
+msgid "Switch to previous session"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:73
+msgctxt "shortcut window"
+msgid "Reorder to next session"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:79
+msgctxt "shortcut window"
+msgid "Reorder to previous session"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:85
+msgctxt "shortcut window"
+msgid "Switch to session 1"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:91
+msgctxt "shortcut window"
+msgid "Switch to session 2"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:97
+msgctxt "shortcut window"
+msgid "Switch to session 3"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:103
+msgctxt "shortcut window"
+msgid "Switch to session 4"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:109
+msgctxt "shortcut window"
+msgid "Switch to session 5"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:115
+msgctxt "shortcut window"
+msgid "Switch to session 6"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:121
+msgctxt "shortcut window"
+msgid "Switch to session 7"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:127
+msgctxt "shortcut window"
+msgid "Switch to session 8"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:133
+msgctxt "shortcut window"
+msgid "Switch to session 9"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:139
+msgctxt "shortcut window"
+msgid "Switch to session 10"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:150
+msgctxt "shortcut window"
+msgid "Session"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:155
+msgctxt "shortcut window"
+msgid "File"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:159
+msgctxt "shortcut window"
+msgid "Close the current session"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:165
+msgctxt "shortcut window"
+msgid "Rotate the layout"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:171
+msgctxt "shortcut window"
+msgid "Move terminal to the next session"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:177
+msgctxt "shortcut window"
+msgid "Move terminal to the previous session"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:183
+msgctxt "shortcut window"
+msgid "Move terminal to a new session"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:189
+msgctxt "shortcut window"
+msgid "Save the current session"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:195
+msgctxt "shortcut window"
+msgid "Save the current session with new filename"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:201
+msgctxt "shortcut window"
+msgid "Open a saved session"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:209
+msgctxt "shortcut window"
+msgid "Add"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:213
+msgctxt "shortcut window"
+msgid "Add terminal right"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:219
+msgctxt "shortcut window"
+msgid "Add terminal down"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:225
+msgctxt "shortcut window"
+msgid "Add terminal automatically"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:233
+msgctxt "shortcut window"
+msgid "Resize"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:237
+msgctxt "shortcut window"
+msgid "Resize the terminal up"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:243
+msgctxt "shortcut window"
+msgid "Resize the terminal down"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:249
+msgctxt "shortcut window"
+msgid "Resize the terminal left"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:255
+msgctxt "shortcut window"
+msgid "Resize the terminal right"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:263 data/resources/ui/shortcuts.ui:553
+msgctxt "shortcut window"
+msgid "Other"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:267
+msgctxt "shortcut window"
+msgid "Edit the session name"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:273
+msgctxt "shortcut window"
+msgid "Synchronize the input"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:281 data/resources/ui/shortcuts.ui:323
+msgctxt "shortcut window"
+msgid "Switch"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:285
+msgctxt "shortcut window"
+msgid "Switch to next terminal"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:291
+msgctxt "shortcut window"
+msgid "Switch to previous terminal"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:297
+msgctxt "shortcut window"
+msgid "Switch to the terminal up"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:303
+msgctxt "shortcut window"
+msgid "Switch to the terminal down"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:309
+msgctxt "shortcut window"
+msgid "Switch to the terminal left"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:315
+msgctxt "shortcut window"
+msgid "Switch to the terminal right"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:327
+msgctxt "shortcut window"
+msgid "Switch to terminal 1"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:333
+msgctxt "shortcut window"
+msgid "Switch to terminal 2"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:339
+msgctxt "shortcut window"
+msgid "Switch to terminal 3"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:345
+msgctxt "shortcut window"
+msgid "Switch to terminal 4"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:351
+msgctxt "shortcut window"
+msgid "Switch to terminal 5"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:357
+msgctxt "shortcut window"
+msgid "Switch to terminal 6"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:363
+msgctxt "shortcut window"
+msgid "Switch to terminal 7"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:369
+msgctxt "shortcut window"
+msgid "Switch to terminal 8"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:375
+msgctxt "shortcut window"
+msgid "Switch to terminal 9"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:381
+msgctxt "shortcut window"
+msgid "Switch to terminal 10"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:392
+msgctxt "shortcut window"
+msgid "Terminal"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:397 data/resources/ui/shortcuts.ui:401
+msgctxt "shortcut window"
+msgid "Find"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:407
+msgctxt "shortcut window"
+msgid "Find next"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:413
+msgctxt "shortcut window"
+msgid "Find previous"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:421
+msgctxt "shortcut window"
+msgid "Clipboard"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:425
+msgctxt "shortcut window"
+msgid "Copy"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:431
+msgctxt "shortcut window"
+msgid "Copy As HTML"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:437
+msgctxt "shortcut window"
+msgid "Paste"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:443
+msgctxt "shortcut window"
+msgid "Paste selection"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:449
+msgctxt "shortcut window"
+msgid "Advanced paste"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:455
+msgctxt "shortcut window"
+msgid "Select all"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:461
+msgctxt "shortcut window"
+msgid "Unselect all"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:467
+msgctxt "shortcut window"
+msgid "Clear output"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:475
+msgctxt "shortcut window"
+msgid "Zoom"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:479
+msgctxt "shortcut window"
+msgid "Zoom in"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:485
+msgctxt "shortcut window"
+msgid "Zoom out"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:491
+msgctxt "shortcut window"
+msgid "Zoom normal size"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:499
+msgctxt "shortcut window"
+msgid "Navigation"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:503
+msgctxt "shortcut window"
+msgid "Scroll up"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:509
+msgctxt "shortcut window"
+msgid "Scroll down"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:515
+msgctxt "shortcut window"
+msgid "Scroll to the beginning"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:521
+msgctxt "shortcut window"
+msgid "Scroll to the end"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:527
+msgctxt "shortcut window"
+msgid "Page up"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:533
+msgctxt "shortcut window"
+msgid "Page down"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:539
+msgctxt "shortcut window"
+msgid "Previous prompt"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:545
+msgctxt "shortcut window"
+msgid "Next prompt"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:557
+msgctxt "shortcut window"
+msgid "Save terminal contents"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:563
+msgctxt "shortcut window"
+msgid "Close terminal"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:569
+msgctxt "shortcut window"
+msgid "Maximize terminal"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:575
+msgctxt "shortcut window"
+msgid "Current profile preferences"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:581
+msgctxt "shortcut window"
+msgid "Reset the terminal"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:587
+msgctxt "shortcut window"
+msgid "Reset and clear the terminal"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:593
+msgctxt "shortcut window"
+msgid "Toggle read only"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:599
+msgctxt "shortcut window"
+msgid "Layout options"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:605
+msgctxt "shortcut window"
+msgid "Insert terminal number"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:611
+msgctxt "shortcut window"
+msgid "Insert password"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:617
+msgctxt "shortcut window"
+msgid "Select bookmark"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:623
+msgctxt "shortcut window"
+msgid "Add bookmark"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:629
+msgctxt "shortcut window"
+msgid "Cycle title style"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:635
+msgctxt "shortcut window"
+msgid "Monitor silence"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:641
+msgctxt "shortcut window"
+msgid "Override input synchronization"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:647
+msgctxt "shortcut window"
+msgid "Open file browser"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:653
+msgctxt "shortcut window"
+msgid "Toggle margin"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:664
+msgctxt "shortcut window"
+msgid "Nautilus"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:669
+msgctxt "shortcut window"
+msgid "Open"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:673
+msgctxt "shortcut window"
+msgid "Open in Tilix"
+msgstr ""
+
+#: data/resources/ui/shortcuts.ui:684 data/resources/ui/shortcuts.ui:689
+msgctxt "shortcut window"
+msgid "Profile"
+msgstr ""
+
+#: data/desktop/com.gexperts.TilixNext.desktop.in:3
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:4
+msgid "Tilix-Next"
+msgstr ""
+
+#: data/desktop/com.gexperts.TilixNext.desktop.in:4
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:5
+msgid "A tiling terminal for GNOME"
+msgstr ""
+
+#: data/desktop/com.gexperts.TilixNext.desktop.in:5
+msgid "shell;prompt;command;commandline;cmd;terminal;"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:9
+msgid "Tilix-Next is a tiling terminal emulator."
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:12
+msgid "It lets you:"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:14
+msgid ""
+"Layout terminals in any fashion by splitting them horizontally or vertically"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:15
+msgid ""
+"Terminals can be re-arranged using drag and drop both within and between "
+"windows"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:16
+msgid "Terminals can be detached into a new window via drag and drop"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:17
+msgid ""
+"Input can be synchronized between terminals so commands typed in one "
+"terminal are replicated to the others"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:18
+msgid "The grouping of terminals can be saved and loaded from disk"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:19
+msgid "Terminals support custom titles"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:20
+msgid ""
+"Color schemes are stored in files and custom color schemes can be created by "
+"simply creating a new file"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:21
+msgid "Transparent background"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:22
+msgid "Supports notifications when processes are completed out of view"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:24
+msgid ""
+"The application was written using GTK 3 and an effort was made to conform to "
+"GNOME Human Interface Guidelines (HIG). As a result, it does use client-side-"
+"decorations, though it can be disabled if necessary."
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:28
+msgid "Tilix-Next has been tested with GNOME and with Unity."
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:31
+msgid "Gerald Nunn"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:61
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:89
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:122
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:156
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:182
+msgid "This release adds the following features:"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:63
+msgid "Two shortcuts per action"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:64
+msgid "Background image per profile"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:65
+msgid "Optional logging of terminal output to files, per profile"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:66
+msgid "Move the active terminal to the next, previous or a new session"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:67
+msgid "Rotate the layout"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:68
+msgid "Type in the session sidebar to filter it"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:69
+msgid "Resize the quake window by dragging its lower edge"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:70
+msgid ""
+"Options to paste with the right button, strip trailing whitespace on copy, "
+"notify on bell, confirm closing a session with several terminals and open "
+"new sessions next to the current one"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:71
+msgid "Configurable padding around the terminal"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:72
+msgid "Tooltip with the target of OSC 8 hyperlinks"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:73
+msgid "${sessionNumber} in the session name"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:74
+msgid "Actions to scroll to the beginning and the end"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:75
+msgid "--role command line option"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:77
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:98
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:128
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:162
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:188
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:217
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:227
+msgid "This release fixes the following bugs:"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:79
+msgid ""
+"The close button of a tab asks before ending running processes, like the "
+"sidebar does"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:80
+msgid "Ctrl+Tab can be captured as a shortcut"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:81
+msgid "The strip behind the tabs uses the theme background color"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:82
+msgid "The trigger editor is also shown with a VTE without patches"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:88
+msgid ""
+"First tilix-next release, marked alpha: bug fixes and small features picked "
+"up from gnunn1/tilix's open issues and pull requests while that project "
+"looks for maintainers."
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:91
+msgid ""
+"Add ClipboardPrompt trigger action, a safe alternative to OSC 52: matches "
+"visible marker text (not raw escape sequences), decodes it, and shows an "
+"InfoBar with Copy/Ignore buttons, never writing to the clipboard without an "
+"explicit click. Includes contrib/tilix-copy.sh helper script"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:92
+msgid ""
+"Add optional Sixel image protocol support, letting programs draw real images "
+"directly in the terminal (img2sixel, chafa -f sixel, etc.). Off by default, "
+"enabled per profile under Compatibility. This also required fixing VTE "
+"itself, which decodes and stores sixel images but never draws them, leaving "
+"a correctly-sized blank gap where the picture should be: patches/vte-draw-"
+"sixel-images.patch supplies the missing drawing code (43 lines, calling "
+"VTE's own already-written Image::paint()), and contrib/build-vte-sixel.sh "
+"builds a patched VTE into a private prefix without touching the system one. "
+"See the README and patches/README.md. Note that no stable VTE release "
+"contains sixel at all: upstream strips the sixel sources before every "
+"release and restores them afterwards, so 0.76.x through 0.84.1 ship without "
+"them and the enable-sixel API is a silent no-op there"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:93
+msgid "Add GitHub Dark color scheme"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:94
+msgid "Add \"Scale (fit)\" background image mode"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:95
+msgid "Add option to remap Ctrl+Backspace (e.g. to Control-W, delete word)"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:96
+msgid ""
+"Add \"Clear\" action to clear terminal output while keeping the current "
+"command line intact"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:100
+msgid ""
+"Fix the entire Triggers feature (UpdateTitle, SendText, SendNotification, "
+"etc.) never firing on any modern/stock VTE: the contents-changed signal was "
+"wired up behind a check for a signal that only ever existed on old, distro-"
+"patched VTE builds, and gtk-d's getTextRange() wrapper always returns empty "
+"text on current VTE due to a deprecated parameter it can't avoid passing"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:101
+msgid ""
+"Fix crash on OSC 7 sequences with hostnames GLib rejects (e.g. starting with "
+"a digit, or containing \"_\"), such as from conda or container shells"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:102
+msgid ""
+"Fix crash opening Keyboard Shortcuts on systems where GtkBuilder hadn't "
+"already seen GtkShortcutsWindow registered"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:103
+msgid ""
+"Fix invisible drag-icon window blocking clicks after an interrupted title-"
+"bar drag"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:104
+msgid "Fix crash when a terminal title contains an unescaped \"&\""
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:105
+msgid "Fix install.sh reporting the wrong missing package for some commands"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:106
+msgid ""
+"Fix build failing at link time with undefined references to inflate/deflate/"
+"etc. (zlib wasn't linked explicitly)"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:107
+msgid "Work around a dmd template-emission bug that could break builds"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:109
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:138
+msgid "This release includes the following changes:"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:111
+msgid "Spanish (es) translation completed to 100%"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:112
+msgid ""
+"po/LINGUAS fixed to include locale files that existed on disk but weren't "
+"being shipped (da, et, hi, ka, pt, ta)"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:113
+msgid "README rewritten to reflect tilix-next as an actively maintained fork"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:115
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:147
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:173
+msgid "With contributions from:"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:116
+msgid ""
+"YadeWira, Tim Purschke, algj, Robert Ruse, Ruby Lazuli, Andrei Horodniceanu, "
+"Hiroki Noda, taoky"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:124
+msgid "Add close button to search box"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:125
+msgid "Replace variables in custom link commands"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:126
+msgid "Follow system color-scheme for default theme-variant"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:130
+msgid "nautilus: Don't import a specific version"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:131
+msgid "nautilus: Add compatibility with Nautilus 43"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:132
+msgid "nautilus: Avoid shell injection in open-tilix plugin"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:133
+msgid "Drop manpage country names"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:134
+msgid "Replace std.xml with GMarkup-based parser"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:135
+msgid "icon: Fix up prompt pictogram alignment"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:136
+msgid "Fix GLib critical warnings on startup"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:140
+msgid "Change Gnome to GNOME"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:141
+msgid "Replaced icon with more proportional one"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:142
+msgid "Update to GtkD 3.10.0"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:143
+msgid "ci: Run Ubuntu builds in container as well"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:144
+msgid "Change label of \"view shortcuts\" action"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:145
+msgid "Clarify tooltip of \"reset to default\" button for keyboard shortcuts"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:148
+msgid ""
+"Aaron Honeycutt, Andrea Agosti, Arne Jørgensen, Eugene Ivanov, Felix "
+"Buehler, Jeremy Bicha, Jiehong Ma, Matthias Klumpp, Waldir Pimenta, Zsombor "
+"Welker, taoky"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:155
+msgid "Tilix is still looking for a new maintainer!"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:158
+msgid "Disable advanced paste when there is no linebreak like iTerm2"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:159
+msgid "Add environment variable when in quake mode"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:160
+msgid "Add possibility to configure always enabled regex"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:164
+msgid "More appdata -> metainfo move"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:165
+msgid "Add meson target for man page translations"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:166
+msgid "Update flatpak manifest"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:167
+msgid "meson: drop unused argument for i18n.merge_file()"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:168
+msgid "Stop using deprecated Meson features"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:169
+msgid ""
+"Keep quake window open if focus is restored before timeout has been reached"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:170
+msgid "Don't check GtkDragResult (Wayland compatibility)"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:171
+msgid "Don't add application/x-rootwindow-drop to dragSourceSet targets"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:174
+msgid ""
+"Alan Scherger, Antoine Belvire, David King, Jan Beich, kohnish, luk1337, "
+"matishadow, Winston Hoy, Matthias Klumpp"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:180
+msgid ""
+"Tilix is looking for maintainers! At the moment, only very minimal "
+"maintenance is done, no new features will be implemented and pull-requests "
+"may be reviewed very slowly."
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:181
+msgid "If you are interested in helping Tilix, please chime in!"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:184
+msgid "Actually install Yaru color scheme"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:185
+msgid "Give every tab the ${title} (instead of \"Default\")"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:186
+msgid "Add option to strip trailing whitespace on paste (#1904)"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:190
+msgid "Fix saving of already saved session"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:191
+msgid "Add shortcut to \"Unselect all\""
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:192
+msgid "Many Meson buildsystem fixes"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:193
+msgid "Avoid missing the previous command exit code when encoding URLs"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:194
+msgid "Resolve some D deprecation messages"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:195
+msgid "Mention powerline/fonts in README"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:196
+msgid "Avoid calling `values()` on a shared object"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:197
+msgid "Update metainfo data"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:198
+msgid "Drop compat code for older D frontend versions"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:199
+msgid "Bump minimum VTE version to 0.46"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:200
+msgid "Remove deprecated Autotools support"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:201
+msgid "Add release notes, NEWS file, automatic metainfo update"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:202
+msgid "Update to GtkD 3.9.0"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:204
+msgid "This release updates translations."
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:209
+msgid "This release fixes the following bug:"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:211
+msgid ""
+"Fixes a problem with the session sidebar getting out of sync after having "
+"deleted a session. See issues #1680, #1637 and #1699."
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:219
+msgid "Remove app menu for gnome 3.32"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:220
+msgid "Update icon"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:221
+msgid "Minor fixes"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:229
+msgid "Small release to update localizations"
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:230
+msgid "Update to GtkD 3.8.5 to fix library name in GtkD."
+msgstr ""
+
+#: data/metainfo/com.gexperts.TilixNext.appdata.xml.rel.in:236
+msgid "Some new features and bug fixes."
+msgstr ""

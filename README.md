@@ -1,5 +1,5 @@
 ![Build Status](https://github.com/YadeWira/tilix-next/actions/workflows/build-test.yml/badge.svg)
-# Tilix-NG (tilix-next)
+# Tilix-Next
 A tiling terminal emulator for Linux using GTK+ 3. The upstream Tilix web site for users is available at [https://gnunn1.github.io/tilix-web](https://gnunn1.github.io/tilix-web).
 
 > **tilix-next** is an actively maintained fork of [gnunn1/tilix](https://github.com/gnunn1/tilix), picking up bug fixes and small features from that
@@ -8,14 +8,14 @@ A tiling terminal emulator for Linux using GTK+ 3. The upstream Tilix web site f
 > * **Issues:** open them in [this repository](https://github.com/YadeWira/tilix-next/issues).
 > * **Scope:** GTK 3 only. The GTK 4 port is deferred; the `gtk4-port` branch is kept for reference and is not maintained.
 > * **Experimental:** [Sixel image support](#images-sixel) is provided as-is and is not maintained.
-> * **Install name:** Tilix-NG installs as `tilix-ng` with desktop ID `com.gexperts.TilixNG`, own settings under `/com/gexperts/TilixNG/` and own data directory `share/tilix-ng`, so it can coexist with Tilix without overwriting it.
+> * **Install name:** Tilix-Next installs as `tilix-next` with desktop ID `com.gexperts.TilixNext`, own settings under `/com/gexperts/TilixNext/` and own data directory `share/tilix-next`, so it can coexist with Tilix without overwriting it. Builds made before the rename used the name `tilix-ng`; their settings do not carry over, and they should be uninstalled with their own `scripts/uninstall.sh`.
 
 ###### Screenshot
 ![Screenshot](https://gnunn1.github.io/tilix-web/assets/images/gallery/tilix-screenshot-1.png)
 
 ### About
 
-Tilix-NG is a tiling terminal emulator which uses the VTE GTK+ 3 widget with the following features:
+Tilix-Next is a tiling terminal emulator which uses the VTE GTK+ 3 widget with the following features:
 
 * Layout terminals in any fashion by splitting them horizontally or vertically
 * Terminals can be re-arranged using drag and drop both within and between windows
@@ -27,56 +27,69 @@ Tilix-NG is a tiling terminal emulator which uses the VTE GTK+ 3 widget with the
 * Color schemes are stored in files and custom color schemes can be created by simply creating a new file
 * Transparent background
 * Background images
-* [Quake mode](https://github.com/gnunn1/tilix/wiki/Quake-Mode) support (i.e. drop-down terminal)
+* [Quake mode](https://github.com/gnunn1/tilix/wiki/Quake-Mode) (upstream wiki) support (i.e. drop-down terminal)
 * Custom hyperlinks
 * Automatic (triggered) profile switches based on hostname and directory
 * Supports notifications when processes are completed out of view. Requires the Fedora notification patches for VTE
 * Trigger support: match regexes against terminal output to update titles/badges, send text, run commands, show
   notifications, or (tilix-next) prompt to copy matched text to the clipboard — a safe alternative to OSC 52, since
-  it requires both a trigger you configured yourself and an explicit click, see [wiki](https://github.com/gnunn1/tilix/wiki/Automatic-(Triggered)-Profile-Switching)
-* Experimental badge support (Requires patched VTE, see [wiki](https://github.com/gnunn1/tilix/wiki/Badges))
+  it requires both a trigger you configured yourself and an explicit click, see the [upstream wiki](https://github.com/gnunn1/tilix/wiki/Automatic-(Triggered)-Profile-Switching).
+  The [tilix-next wiki](https://github.com/YadeWira/tilix-next/wiki/Features#clipboardprompt-trigger) shows how to set it up.
+* Experimental badge support (Requires patched VTE, see the [upstream wiki](https://github.com/gnunn1/tilix/wiki/Badges))
 * (tilix-next, experimental) Optional Sixel image protocol support, so programs can draw real images directly in the terminal — see [Images (Sixel)](#images-sixel) for the VTE requirements
 
 The application was written using GTK 3 and an effort was made to conform to GNOME Human Interface Guidelines (HIG). As a result, it does use CSD (i.e. the GTK HeaderBar)
-though it can be disabled if necessary. Other than GNOME, only Unity has been tested officially though users have had success with other desktop environments.
+though it can be disabled if necessary.
+
+### What tilix-next adds
+
+How to find and use each of these is described in [Features](https://github.com/YadeWira/tilix-next/wiki/Features).
+
+* Two shortcuts per action; `Ctrl+Tab` can be captured
+* Per-profile background image and output logging
+* Move the active terminal to another session, rotate the layout, filter the session sidebar by typing
+* Resize the quake window by dragging its edge
+* Options for right-click paste, stripping trailing whitespace on copy, notification on bell, confirmation when closing a session with several terminals, new session placement and padding around the terminal
+* Tooltip with the target of OSC 8 hyperlinks, `${sessionNumber}` in the session name, scroll to beginning/end actions, `--role` option
+* `ClipboardPrompt` trigger action, `Ctrl+Backspace` remapping, a "Clear" action, a "Scale (fit)" background mode and the GitHub Dark color scheme
+* Experimental Sixel support (needs a patched VTE)
+
+[NEWS](NEWS) also lists the bug fixes.
 
 ### Dependencies
 
-Tilix-NG requires the following libraries to be installed in order to run:
-* GTK 3.18 or later (Tilix 1.8.3 or later, earlier versions supported GTK 3.14)
-* GTK VTE 0.46 or later
-* dconf
-* GSettings
-* [Nautilus-Python](https://wiki.gnome.org/Projects/NautilusPython) (Required for Nautilus integration)
+To run, Tilix-Next needs:
+* GTK 3
+* VTE (GTK 3 build, `vte-2.91`) 0.46 or later
+* GSettings and dconf
+* X11 and zlib libraries
+* libsecret (password manager)
+* [Nautilus-Python](https://wiki.gnome.org/Projects/NautilusPython) (only for Nautilus integration)
 
-### Migrating Settings From Terminix
+Build requirements are listed under [Building](#building).
 
-Terminix was recently re-named to Tilix and as a result the settings key changed. To migrate your settings to Tilix-NG, please perform the following steps:
+### Migrating Settings From Tilix
 
-```
-dconf dump /com/gexperts/Terminix/ > terminix.dconf
-dconf load /com/gexperts/TilixNG/ < terminix.dconf
-```
-This will export your settings from the Terminix key in dconf and re-import them into the Tilix-NG key.
-
-Note that this will work even after you have uninstalled the Terminix schema, since the user customized settings are available even after the schema got removed, and the
-default settings are identical between the two and thus do not matter.
-
-Once you have imported the settings and everything is ok you can clear the old Terminix settings with:
-```
-dconf reset -f /com/gexperts/Terminix/
-```
-Finally to copy the bookmarks and custom themes just do:
+Tilix-Next does not copy settings from Tilix. To copy them yourself:
 
 ```
-mv ~/.config/terminix ~/.config/tilix-ng
+dconf dump /com/gexperts/Tilix/ | dconf load /com/gexperts/TilixNext/
 ```
+
+Bookmarks and custom color schemes are files; copy them with:
+
+```
+mkdir -p ~/.config/tilix-next
+cp -r ~/.config/tilix/. ~/.config/tilix-next/
+```
+
+Both commands overwrite values or files of the same name in Tilix-Next and leave Tilix unchanged.
 
 ### Optional Fonts
 In some of the screenshots, the `powerline` statusline shell plugin is used. In order to ensure it works well, you may need to install its [fonts](https://github.com/powerline/fonts)
-and ensure Tilix is aware of them. They can be installed via `sudo apt install fonts-powerline` on Debian/Ubuntu and `sudo dnf install powerline-fonts` on Fedora/RedHat-based
+and ensure Tilix-Next is aware of them. They can be installed via `sudo apt install fonts-powerline` on Debian/Ubuntu and `sudo dnf install powerline-fonts` on Fedora/RedHat-based
 Linux distributions.
-After installing the fonts, select the "Powerline Symbols" font in Tilix-NG via **Preferences -> Default -> Custom Font**. Sessions are updated automatically.
+After installing the fonts, select the "Powerline Symbols" font in Tilix-Next via **Preferences -> Default -> Custom Font**. Sessions are updated automatically.
 
 ### Images (Sixel)
 
@@ -109,7 +122,7 @@ Clones VTE at a pinned commit, applies the patch, and installs to `~/.local/vte-
 argument). Your system VTE is not touched. Then:
 
 ```
-LD_LIBRARY_PATH="$HOME/.local/vte-sixel/lib/x86_64-linux-gnu" tilix
+LD_LIBRARY_PATH="$HOME/.local/vte-sixel/lib/x86_64-linux-gnu" tilix-next
 ```
 
 #### Option 2: build it by hand
@@ -132,65 +145,55 @@ terminal on the machine, is untouched. If Tilix starts behaving oddly after this
 
 ### Support
 
-If you are having issues with tilix-next, open an issue in [this repository](https://github.com/YadeWira/tilix-next/issues). If the problem also affects upstream Tilix, say so in the report: the fix may belong upstream.
+If you are having issues with tilix-next, see [Troubleshooting](https://github.com/YadeWira/tilix-next/wiki/Troubleshooting) and open an issue in [this repository](https://github.com/YadeWira/tilix-next/issues). If the problem also affects upstream Tilix, say so in the report: the fix may belong upstream.
 
 ### Localization
 
-The translations were inherited from upstream Tilix. tilix-next handles them in this repository and has no Weblate project:
-send changes to the `.po` files as pull requests here. `scripts/extract-strings.sh` regenerates `po/tilix-ng.pot` and merges new
-strings into every `.po` file; the release script runs it.
+21 languages have every string translated. The translations were inherited from upstream Tilix; strings added by tilix-next are machine translated and have not been reviewed by native speakers. Man page translations were not updated. See [Translations](https://github.com/YadeWira/tilix-next/wiki/Translations).
+
+tilix-next handles translations in this repository and has no Weblate project: send changes to the `.po` files as pull requests here. `scripts/extract-strings.sh` regenerates `po/tilix-next.pot` and merges new strings into every `.po` file; the release script runs it.
 
 ### Building
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup.
+Tilix-Next is written in [D](https://dlang.org/) with GTK 3 through the gtkd bindings. There are no published releases or distribution packages: install it from source. See also [Installation](https://github.com/YadeWira/tilix-next/wiki/Installation) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Tilix-NG is written in [D](https://dlang.org/) and GTK 3 using the gtkd framework. This project uses dub to manage the build process including fetching the dependencies,
-thus there is no need to install dependencies manually. The only thing you need to install to build the application is the D tools (compiler and Phobos) along with dub itself.
-Note that D supports three [compilers](https://wiki.dlang.org/Compilers) (DMD, GDC and LDC) but Tilix only supports DMD and LDC.
+#### Build Dependencies
 
-Once you have those installed, compiling the application is a one line command as follows:
+* A D compiler (LDC or DMD) and `dub`. `dub` downloads the D dependency, [gtkd](http://gtkd.org/) 3.11.0.
+* Development packages for GTK 3, VTE, libsecret, X11 and zlib. The Debian/Ubuntu package names used by CI are in [.github/workflows/build-test.yml](.github/workflows/build-test.yml).
+* For `scripts/install.sh`: `install`, `glib-compile-schemas`, `glib-compile-resources`, `msgfmt`, `desktop-file-validate`, `gtk-update-icon-cache`, and `xdg-desktop-menu` when installing to `/usr` or `/usr/local`. On Ubuntu, `glib-compile-resources` is in `libgio-2.0-dev-bin`.
+* Optional: `po4a-translate`, to install the translated man pages.
+
+Build from the repository root:
 
 ```
 dub build --build=release
 ```
 
-The application depends on various resources to function correctly, run `sudo ./scripts/install.sh` to build and copy all of the resources to the correct locations. Note this
-has only been tested on Arch Linux, use with caution.
-Note : `scripts/install.sh` will install Tilix-NG as `tilix-ng` to your `/usr` directory without overwriting an existing Tilix installation. If you are interested in installing Tilix-NG to a custom location, you can specify the `PREFIX` as an
-argument to the `scripts/install.sh` script (e.g : `./scripts/install.sh $HOME/.local` will install Tilix-NG into `$HOME/.local`). However, this requires you to add your `$PREFIX/share`
-directory to your `$XDG_DATA_DIRS` environment variable.
+A Meson build is also supported; see [CONTRIBUTING.md](CONTRIBUTING.md) and the [upstream wiki page on Meson](https://github.com/gnunn1/tilix/wiki/Building-with-Meson).
 
-Note there is also support for building with the Meson buildsystem, please see the upstream wiki page on [Meson](https://github.com/gnunn1/tilix/wiki/Building-with-Meson)
-for more information.
+### Install Tilix-Next
 
-#### Build Dependencies
-
-Tilix depends on the following libraries as defined in dub.json:
-* [gtkd](http://gtkd.org/) >= 3.11.0
-* gdk-pixbuf-pixdata (Used when building resource file)
-
-### Install Tilix-NG
-
-tilix-next has no distribution packages of its own yet. The [packages listed upstream](https://gnunn1.github.io/tilix-web/#packages) build upstream Tilix, so they do not
-contain this fork's changes. To get those, build from source as described above. The installed command is `tilix-ng`; Tilix and Tilix-NG keep separate settings, desktop files,
-icons, D-Bus names and data directories.
-
-Arch Linux dropped `tilix` and `gtkd` from its repositories in June 2025, and both now live in the AUR (`gtkd`, `tilix`, `tilix-git`). Those also
-track upstream.
-
-#### Uninstall Tilix-NG
-
-This method only applies if you installed Tilix-NG manually using the install instructions. If you installed Tilix from a distribution package then use your package manager
-to remove tilix, do not use these instructions.
-
-Download the `scripts/uninstall.sh` script from this repository and then open a terminal (not Tilix!) in the directory where you saved it. First set the executable flag on the script:
+After building, run one of:
 
 ```
-chmod +x scripts/uninstall.sh
+sudo ./scripts/install.sh              # installs to /usr
+sudo ./scripts/install.sh /usr/local   # stays outside what apt manages
 ```
 
-and then execute it:
+The installed command is `tilix-next`. Tilix and Tilix-Next keep separate settings, desktop files, icons, D-Bus names and data directories.
+
+Any other prefix works too (for example `./scripts/install.sh $HOME/.local`, without `sudo`), but `PREFIX/share` must then be in your `XDG_DATA_DIRS`.
+
+The [packages listed upstream](https://gnunn1.github.io/tilix-web/#packages) build upstream Tilix and do not contain this fork's changes.
+
+#### Uninstall Tilix-Next
+
+From the checkout, pass the same prefix used to install (none means `/usr`):
 
 ```
-sudo sh scripts/uninstall.sh
+sudo ./scripts/uninstall.sh
+sudo ./scripts/uninstall.sh /usr/local
 ```
+
+Your settings and the files in `~/.config/tilix-next` are kept.

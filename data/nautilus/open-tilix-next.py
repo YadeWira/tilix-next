@@ -1,9 +1,10 @@
 # -*- coding: UTF-8 -*-
 # This example is contributed by Martin Enlund
-# Example modified for Tilix-NG
+# Example modified for Tilix-Next
 # Shortcuts Provider was inspired by captain nemo extension
 
-from gettext import gettext, textdomain
+import os
+from gettext import translation
 from subprocess import Popen
 import shutil
 import shlex
@@ -21,12 +22,20 @@ if hasattr(Nautilus, "LocationWidgetProvider"):
     from gi.repository import Gtk
 
 
-TERMINAL = shutil.which("tilix-ng")
-TILIX_KEYBINDINGS = "com.gexperts.TilixNG.Keybindings"
+TERMINAL = shutil.which("tilix-next")
+TILIX_KEYBINDINGS = "com.gexperts.TilixNext.Keybindings"
 GSETTINGS_OPEN_TERMINAL = "nautilus-open"
 REMOTE_URI_SCHEME = ['ftp', 'sftp']
-textdomain("tilix-ng")
-_ = gettext
+
+
+def _locale_dir():
+    """The locale directory of the prefix this extension was installed to"""
+    share = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    return os.path.join(share, "locale")
+
+
+# fallback keeps English when there is no catalog for the language
+_ = translation("tilix-next", localedir=_locale_dir(), fallback=True).gettext
 
 def _checkdecode(s):
     """Decode string assuming utf encoding if it's bytes, else return unmodified"""
@@ -116,15 +125,15 @@ class OpenTilixExtension(GObject.GObject, Nautilus.MenuProvider):
             if file_.get_uri_scheme() in REMOTE_URI_SCHEME:
                 uri = _checkdecode(file_.get_uri())
                 item = Nautilus.MenuItem(name='NautilusPython::open_remote_item',
-                                         label=_(u'Open Remote Tilix-NG'),
-                                         tip=_(u'Open Remote Tilix-NG In {}').format(uri))
+                                         label=_(u'Open Remote Tilix-Next'),
+                                         tip=_(u'Open Remote Tilix-Next In {}').format(uri))
                 item.connect('activate', self._menu_activate_cb, file_)
                 items.append(item)
 
             filename = _checkdecode(file_.get_name())
             item = Nautilus.MenuItem(name='NautilusPython::open_file_item',
-                                     label=_(u'Open In Tilix-NG'),
-                                     tip=_(u'Open Tilix-NG In {}').format(filename))
+                                     label=_(u'Open In Tilix-Next'),
+                                     tip=_(u'Open Tilix-Next In {}').format(filename))
             item.connect('activate', self._menu_activate_cb, file_)
             items.append(item)
 
@@ -135,14 +144,14 @@ class OpenTilixExtension(GObject.GObject, Nautilus.MenuProvider):
         items = []
         if file_.get_uri_scheme() in REMOTE_URI_SCHEME:
             item = Nautilus.MenuItem(name='NautilusPython::open_bg_remote_item',
-                                     label=_(u'Open Remote Tilix-NG Here'),
-                                     tip=_(u'Open Remote Tilix-NG In This Directory'))
+                                     label=_(u'Open Remote Tilix-Next Here'),
+                                     tip=_(u'Open Remote Tilix-Next In This Directory'))
             item.connect('activate', self._menu_activate_cb, file_)
             items.append(item)
 
         item = Nautilus.MenuItem(name='NautilusPython::open_bg_file_item',
-                                 label=_(u'Open Tilix-NG Here'),
-                                 tip=_(u'Open Tilix-NG In This Directory'))
+                                 label=_(u'Open Tilix-Next Here'),
+                                 tip=_(u'Open Tilix-Next In This Directory'))
         item.connect('activate', self._menu_background_activate_cb, file_)
         items.append(item)
         return items

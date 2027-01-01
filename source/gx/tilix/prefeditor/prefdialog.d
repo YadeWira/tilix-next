@@ -121,7 +121,7 @@ private:
 
     void createUI() {
 
-        setTitle(_("Tilix-NG Preferences"));
+        setTitle(_("Tilix-Next Preferences"));
 
         createSplitHeaders();
 
@@ -347,7 +347,7 @@ private:
     }
 
     void onAddProfile(Button button) {
-        ProfileInfo profile = prfMgr.createProfile(SETTINGS_PROFILE_NEW_NAME_VALUE);
+        ProfileInfo profile = prfMgr.createProfile(_(SETTINGS_PROFILE_NEW_NAME_VALUE));
         ProfilePreferenceRow row = new ProfilePreferenceRow(this, profile);
         row.showAll();
         lbSide.add(row);
@@ -1099,7 +1099,7 @@ private:
     }
 
     void loadShortcutsFromProfile(TreeStore ts) {
-        TreeIter currentIter = appendValues(ts, null, ["Profile"]);
+        TreeIter currentIter = appendValues(ts, null, [_("Profile")]);
         string[] uuids = prfMgr.getProfileUUIDs();
         foreach(uuid; uuids) {
             GSettings gsProfile = prfMgr.getProfileSettings(uuid);

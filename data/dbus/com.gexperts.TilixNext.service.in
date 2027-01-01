@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=com.gexperts.TilixNext
+Exec=@bindir@/tilix-next --gapplication-service

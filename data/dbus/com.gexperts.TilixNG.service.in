@@ -1,3 +1,0 @@
-[D-BUS Service]
-Name=com.gexperts.TilixNG
-Exec=@bindir@/tilix-ng --gapplication-service

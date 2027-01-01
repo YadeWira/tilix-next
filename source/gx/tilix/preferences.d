@@ -31,8 +31,8 @@ enum SETTINGS_MONOSPACE_FONT_KEY = "monospace-font-name";
 enum SETTINGS_PROXY_ID = "org.gnome.system.proxy";
 
 //Preference Constants
-enum SETTINGS_ID = "com.gexperts.TilixNG.Settings";
-enum SETTINGS_BASE_PATH = "/com/gexperts/TilixNG";
+enum SETTINGS_ID = "com.gexperts.TilixNext.Settings";
+enum SETTINGS_BASE_PATH = "/com/gexperts/TilixNext";
 
 // Settings for links and triggers that can be set at both global and profile level
 enum SETTINGS_ALL_CUSTOM_HYPERLINK_KEY = "custom-hyperlinks";
@@ -162,8 +162,8 @@ enum SETTINGS_PROCESS_MONITOR = "process-monitor";
 enum SETTINGS_SET_PROXY_ENV_KEY = "set-proxy-env";
 
 //Profile Preference Constants
-enum SETTINGS_PROFILE_LIST_ID = "com.gexperts.TilixNG.ProfilesList";
-enum SETTINGS_PROFILE_ID = "com.gexperts.TilixNG.Profile";
+enum SETTINGS_PROFILE_LIST_ID = "com.gexperts.TilixNext.ProfilesList";
+enum SETTINGS_PROFILE_ID = "com.gexperts.TilixNext.Profile";
 enum SETTINGS_PROFILE_PATH = SETTINGS_BASE_PATH ~ "/profiles/";
 enum SETTINGS_PROFILE_DEFAULT_KEY = "default";
 enum SETTINGS_PROFILE_LIST_KEY = "list";
@@ -252,7 +252,7 @@ enum SETTINGS_PROFILE_NOTIFY_SILENCE_THRESHOLD_KEY = "notify-silence-threshold";
 enum SETTINGS_PROFILE_MARGIN_KEY = "draw-margin";
 
 //Shortcuts
-enum SETTINGS_KEY_BINDINGS_ID = "com.gexperts.TilixNG.Keybindings";
+enum SETTINGS_KEY_BINDINGS_ID = "com.gexperts.TilixNext.Keybindings";
 
 /**
  * The default value to use for the name of the default profile
@@ -262,7 +262,7 @@ enum SETTINGS_PROFILE_DEFAULT_NAME_VALUE = "Default";
 /**
  * The value to use for the name of a new profile
  */
-enum SETTINGS_PROFILE_NEW_NAME_VALUE = "Unnamed";
+enum SETTINGS_PROFILE_NEW_NAME_VALUE = N_("Unnamed");
 
 immutable string SETTINGS_PROFILE_TRIGGER_UPDATE_STATE_VALUE = N_("UpdateState");
 immutable string SETTINGS_PROFILE_TRIGGER_EXECUTE_COMMAND_VALUE = N_("ExecuteCommand");
@@ -443,9 +443,10 @@ public:
         // Because the default profile name is 'unnamed', if we run the
         // app for the first time the name says Unnamed instead of Default
         // so check for this here by comparing name to Unnamed and uuid to default
-        if (GSETTINGS_DEFAULT_UUID == uuid && name == _(SETTINGS_PROFILE_NEW_NAME_VALUE)) {
-            gsProfile.setString(SETTINGS_PROFILE_VISIBLE_NAME_KEY, _(SETTINGS_PROFILE_DEFAULT_NAME_VALUE));
-            name = SETTINGS_PROFILE_DEFAULT_NAME_VALUE;
+        if (GSETTINGS_DEFAULT_UUID == uuid &&
+                (name == SETTINGS_PROFILE_NEW_NAME_VALUE || name == _(SETTINGS_PROFILE_NEW_NAME_VALUE))) {
+            name = _(SETTINGS_PROFILE_DEFAULT_NAME_VALUE);
+            gsProfile.setString(SETTINGS_PROFILE_VISIBLE_NAME_KEY, name);
         }
         trace(format("Getting profile '%s', default profile is '%s'", uuid, getDefaultProfile()));
         return ProfileInfo(uuid == getDefaultProfile(), uuid, name);

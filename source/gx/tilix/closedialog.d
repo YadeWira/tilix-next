@@ -97,7 +97,7 @@ private:
         setAllMargins(getContentArea(), 18);
         Box box = new Box(Orientation.VERTICAL, 6);
 
-        Label lbl = new Label("There are processes still running as shown below, close anyway?");
+        Label lbl = new Label(_("There are processes still running as shown below, close anyway?"));
         lbl.setHalign(GtkAlign.START);
         lbl.setMarginBottom(6);
         box.add(lbl);

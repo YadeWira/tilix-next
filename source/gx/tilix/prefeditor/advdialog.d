@@ -8,6 +8,7 @@ import std.conv;
 import std.csv;
 import std.experimental.logger;
 import std.format;
+import std.regex : stdRegex = regex;
 import std.typecons;
 
 import gio.Settings: GSettings = Settings;
@@ -261,7 +262,8 @@ private:
             foreach(value; csvReader!(Tuple!(string, string, string))(trigger)) {
                 TreeIter iter = ls.createIter();
                 ls.setValue(iter, COLUMN_REGEX, value[0]);
-                ls.setValue(iter, COLUMN_ACTION, _(value[1]));
+                // gettext answers an empty string with the catalog header
+                ls.setValue(iter, COLUMN_ACTION, value[1].length > 0 ? _(value[1]) : "");
                 ls.setValue(iter, COLUMN_PARAMETERS, value[2]);
             }
         }
@@ -335,7 +337,9 @@ private:
         Box buttons = new Box(Orientation.VERTICAL, 6);
         Button btnAdd = new Button(_("Add"));
         btnAdd.addOnClicked(delegate(Button) {
-            ls.createIter();
+            TreeIter iter = ls.createIter();
+            // A row without an action cannot be stored
+            ls.setValue(iter, COLUMN_ACTION, _(SETTINGS_PROFILE_TRIGGER_ACTION_VALUES[0]));
             selectRow(tv, ls.iterNChildren(null) - 1, null);
         });
         buttons.add(btnAdd);
@@ -377,7 +381,7 @@ private:
 
     void updateUI() {
         btnDelete.setSensitive(tv.getSelectedIter() !is null);
-        setResponseSensitive(GtkResponseType.APPLY, validateRegex(ls, COLUMN_REGEX, lblErrors));
+        setResponseSensitive(GtkResponseType.APPLY, validateRegex(ls, COLUMN_REGEX, lblErrors, true));
     }
 
 public:
@@ -397,8 +401,10 @@ public:
         foreach (TreeIter iter; TreeIterRange(ls)) {
             string regex = ls.getValueString(iter, COLUMN_REGEX);
             if (regex.length == 0) continue;
+            auto action = ls.getValueString(iter, COLUMN_ACTION) in localizedActions;
+            if (action is null) continue;
             results ~= escapeCSV(regex) ~ ',' ~
-                       escapeCSV(localizedActions[ls.getValueString(iter, COLUMN_ACTION)]) ~ ',' ~
+                       escapeCSV(*action) ~ ',' ~
                        escapeCSV(ls.getValueString(iter, COLUMN_PARAMETERS));
         }
         return results;
@@ -417,7 +423,9 @@ Label createErrorLabel() {
     return lblErrors;
 }
 
-bool validateRegex(ListStore ls, int regexColumn, Label lblErrors) {
+// triggerSyntax also checks the pattern with std.regex, which runs the triggers
+// and rejects some patterns GRegex accepts
+bool validateRegex(ListStore ls, int regexColumn, Label lblErrors, bool triggerSyntax = false) {
     bool valid = true;
     string errors;
     int index = 0;
@@ -427,10 +435,13 @@ bool validateRegex(ListStore ls, int regexColumn, Label lblErrors) {
             string regex = ls.getValueString(iter, regexColumn);
             if (regex.length > 0) {
                 GRegex check = new GRegex(regex, GRegexCompileFlags.OPTIMIZE, cast(GRegexMatchFlags) 0);
+                if (triggerSyntax) {
+                    stdRegex(regex, "m");
+                }
             }
-        } catch (GException ge) {
+        } catch (Exception e) {
             if (errors.length > 0) errors ~= "\n";
-            errors ~= format(_("Row %d: "), index) ~ ge.msg;
+            errors ~= format(_("Row %d: "), index) ~ e.msg;
             valid = false;
         }
     }

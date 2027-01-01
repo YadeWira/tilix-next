@@ -16,7 +16,6 @@ import gtk.Label;
 import gtk.Window;
 import gtk.Version;
 
-import gx.gtk.vte;
 import gx.i18n.l10n;
 
 import gx.tilix.preferences;
@@ -62,36 +61,34 @@ void createAdvancedUI(Grid grid, ref uint row, GSettings delegate() scb, bool sh
     grid.attach(btnEditLink, 2, row, 1, 1);
     row++;
 
-    if (checkVTEFeature(TerminalFeature.EVENT_SCREEN_CHANGED)) {
-        // Triggers Section
-        Label lblTriggers = new Label(format("<b>%s</b>", _("Triggers")));
-        lblTriggers.setUseMarkup(true);
-        lblTriggers.setHalign(GtkAlign.START);
-        lblTriggers.setMarginTop(12);
-        grid.attach(lblTriggers, 0, row, 3, 1);
-        row++;
+    // Triggers Section
+    Label lblTriggers = new Label(format("<b>%s</b>", _("Triggers")));
+    lblTriggers.setUseMarkup(true);
+    lblTriggers.setHalign(GtkAlign.START);
+    lblTriggers.setMarginTop(12);
+    grid.attach(lblTriggers, 0, row, 3, 1);
+    row++;
 
-        string triggersDescription = _("Triggers are regular expressions that are used to check against output text in the terminal. When a match is detected the configured action is executed.");
-        grid.attach(createDescriptionLabel(triggersDescription), 0, row, 2, 1);
+    string triggersDescription = _("Triggers are regular expressions that are used to check against output text in the terminal. When a match is detected the configured action is executed.");
+    grid.attach(createDescriptionLabel(triggersDescription), 0, row, 2, 1);
 
-        Button btnEditTriggers = new Button(_("Edit"));
-        btnEditTriggers.setHalign(GtkAlign.FILL);
-        btnEditTriggers.setValign(GtkAlign.CENTER);    
+    Button btnEditTriggers = new Button(_("Edit"));
+    btnEditTriggers.setHalign(GtkAlign.FILL);
+    btnEditTriggers.setValign(GtkAlign.CENTER);    
 
-        btnEditTriggers.addOnClicked(delegate(Button) {
-            GSettings gs = scb();
-            EditTriggersDialog dlg = new EditTriggersDialog(cast(Window) grid.getToplevel(), gs, showTriggerLineSettings);
-            scope (exit) {
-                dlg.destroy();
-            }
-            dlg.showAll();
-            if (dlg.run() == ResponseType.APPLY) {
-                gs.setStrv(SETTINGS_ALL_TRIGGERS_KEY, dlg.getTriggers());
-            }
-        });
-        grid.attach(btnEditTriggers, 2, row, 1, 1);
-        row++;
-    }
+    btnEditTriggers.addOnClicked(delegate(Button) {
+        GSettings gs = scb();
+        EditTriggersDialog dlg = new EditTriggersDialog(cast(Window) grid.getToplevel(), gs, showTriggerLineSettings);
+        scope (exit) {
+            dlg.destroy();
+        }
+        dlg.showAll();
+        if (dlg.run() == ResponseType.APPLY) {
+            gs.setStrv(SETTINGS_ALL_TRIGGERS_KEY, dlg.getTriggers());
+        }
+    });
+    grid.attach(btnEditTriggers, 2, row, 1, 1);
+    row++;
 }
 
 /**

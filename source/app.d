@@ -29,7 +29,7 @@ import gx.tilix.constants;
 
 int main(string[] args) {
     static if (USE_FILE_LOGGING) {
-        sharedLog = new shared FileLogger("/tmp/tilix-ng.log");
+        sharedLog = new shared FileLogger("/tmp/tilix-next.log");
     }
 
     bool newProcess = false;
@@ -161,11 +161,10 @@ private:
         import gtk.Version: Version;
 
         writeln(_("Versions"));
-        writeln("\t" ~ format(_("Tilix-NG version: %s"), APPLICATION_VERSION));
+        writeln("\t" ~ format(_("Tilix-Next version: %s"), APPLICATION_VERSION));
         writeln("\t" ~ format(_("VTE version: %s"), getVTEVersion()));
         writeln("\t" ~ format(_("GTK Version: %d.%d.%d") ~ "\n", Version.getMajorVersion(), Version.getMinorVersion(), Version.getMicroVersion()));
-        writeln(_("Tilix-NG Special Features"));
+        writeln(_("Tilix-Next Special Features"));
         writeln("\t" ~ format(_("Notifications enabled=%b"), checkVTEFeature(TerminalFeature.EVENT_NOTIFICATION)));
-        writeln("\t" ~ format(_("Triggers enabled=%b"), checkVTEFeature(TerminalFeature.EVENT_SCREEN_CHANGED)));
         writeln("\t" ~ format(_("Badges enabled=%b"), isVTEBackgroundDrawEnabled));
     }

@@ -1,5 +1,5 @@
 project(
-    'Tilix-NG', 'd',
+    'Tilix-Next', 'd',
     version: '1.9.7-alpha',
     license: 'MPL-2.0',
     meson_version: '>= 0.56'
@@ -19,7 +19,7 @@ elif compiler.get_id() == 'gcc'
   d_link_args = []
 endif
 
-project_id = 'com.gexperts.TilixNG'
+project_id = 'com.gexperts.TilixNext'
 project_name = meson.project_name()
 
 gnome = import('gnome')
@@ -111,7 +111,7 @@ subdir('po')
 subdir('data')
 
 # Build & Test
-executable('tilix-ng',
+executable('tilix-next',
     [tilix_sources, gresource],
     include_directories : sources_dir,
     dependencies : [gtkd_dep,

@@ -50,7 +50,7 @@ public:
         import core.sys.posix.unistd : close;
 
         if (directory.length == 0) {
-            directory = buildPath(Util.getUserDataDir(), "tilix-ng", "logs");
+            directory = buildPath(Util.getUserDataDir(), "tilix-next", "logs");
         } else {
             directory = expandTilde(directory);
             if (!isAbsolute(directory)) directory = buildPath(Util.getHomeDir(), directory);

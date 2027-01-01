@@ -4,10 +4,21 @@
  */
 module gx.i18n.l10n;
 
+import std.file : exists, thisExePath;
+import std.path : buildNormalizedPath, buildPath, dirName;
+import std.string : toStringz;
+
 import glib.Internationalization;
+import glib.Util;
 
 void textdomain(string domain) {
     _textdomain = domain;
+    // gettext only looks under /usr/share/locale by itself, which misses an
+    // install to any other prefix
+    string directory = findLocaleDirectory(domain);
+    if (directory.length > 0) {
+        bindtextdomain(domain.toStringz, directory.toStringz);
+    }
 }
 
 /**
@@ -38,3 +49,22 @@ string N_(string text) {
 
 private:
 string _textdomain;
+
+extern (C) char* bindtextdomain(const char* domainname, const char* dirname);
+
+/**
+ * The locale directory holding this application's catalogs: the one of the
+ * prefix the executable runs from, otherwise the first found in the data
+ * directories. Empty when there is none.
+ */
+string findLocaleDirectory(string domain) {
+    string[] directories = [buildNormalizedPath(dirName(thisExePath()), "..", "share", "locale")];
+    foreach (path; Util.getSystemDataDirs()) {
+        directories ~= buildPath(path, "locale");
+    }
+    foreach (directory; directories) {
+        // Any shipped language tells that the catalogs were installed here
+        if (exists(buildPath(directory, "es", "LC_MESSAGES", domain ~ ".mo"))) return directory;
+    }
+    return null;
+}

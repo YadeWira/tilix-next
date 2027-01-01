@@ -24,6 +24,7 @@ Bugfixes:
    sidebar does
  * Ctrl+Tab can be captured as a shortcut
  * The strip behind the tabs uses the theme background color
+ * The trigger editor is also shown with a VTE without patches
 
 Version 1.9.7-alpha
 ~~~~~~~~~~~~~~~~~~~
