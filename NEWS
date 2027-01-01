@@ -1,3 +1,30 @@
+Version 1.9.8
+~~~~~~~~~~~~~
+Released: unreleased
+
+Features:
+ * Two shortcuts per action
+ * Background image per profile
+ * Optional logging of terminal output to files, per profile
+ * Move the active terminal to the next, previous or a new session
+ * Rotate the layout
+ * Type in the session sidebar to filter it
+ * Resize the quake window by dragging its lower edge
+ * Options to paste with the right button, strip trailing whitespace on
+   copy, notify on bell, confirm closing a session with several terminals
+   and open new sessions next to the current one
+ * Configurable padding around the terminal
+ * Tooltip with the target of OSC 8 hyperlinks
+ * ${sessionNumber} in the session name
+ * Actions to scroll to the beginning and the end
+ * --role command line option
+
+Bugfixes:
+ * The close button of a tab asks before ending running processes, like the
+   sidebar does
+ * Ctrl+Tab can be captured as a shortcut
+ * The strip behind the tabs uses the theme background color
+
 Version 1.9.7-alpha
 ~~~~~~~~~~~~~~~~~~~
 Released: 2026-08-01

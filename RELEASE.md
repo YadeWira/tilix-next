@@ -1,46 +1,12 @@
-Tilix Release Notes
-===================
+# Releasing tilix-next
 
-1. Ensure `master` branch is up to date (`git pull`)
-
-2. Manually write NEWS entries for Tilix in the same format as usual.
-
-`git shortlog 1.9.6.. | grep -i -v trivial | grep -v Merge > NEWS.new`
-
-```
-Version 1.9.7-alpha
-~~~~~~~~~~~~~~
-Released: 2024-xx-xx
-
-Notes:
-
-Features:
-
-Bugfixes:
-
-Miscellaneous:
-
-Contributors:
-```
-
-3. Run `scripts/extract-strings.sh` script
-
-4. Commit l10n changes to Git
-
-5. Commit NEWS and other changes to Git, tag release:
-```
-git commit -a -m "Release version 1.9.7-alpha"
-git tag -s -f -m "Release 1.9.7-alpha" 1.9.7-alpha <gpg password>
-git push --tags
-git push
-```
-
-6. Make release for the new tag in GitHub
-
-7. Do post-release version bump in `meson.build`, `source/gx/tilix/constants.d` and `RELEASE.md`
-
-8. Commit trivial changes:
-```
-git commit -a -m "trivial: post release version bump"
-git push
-```
+1. Update `master` (`git pull`).
+2. Write the `Version X.Y.Z` section at the top of `NEWS`, in the usual
+   format (Notes, Features, Bugfixes, Miscellaneous, Contributors) and commit
+   it. `git log --oneline LAST_TAG..` lists what changed.
+3. Run `scripts/release.sh X.Y.Z`. It sets the version in `meson.build` and
+   `source/gx/tilix/constants.d`, regenerates the translations, commits and
+   tags. The tag is signed when `user.signingkey` is configured and annotated
+   otherwise.
+4. Publish with the two commands the script prints, then edit the draft
+   release on GitHub.
