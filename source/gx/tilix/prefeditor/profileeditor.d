@@ -33,6 +33,7 @@ import gtk.ComboBoxText;
 import gtk.Dialog;
 import gtk.EditableIF;
 import gtk.Entry;
+import gtk.FileChooserButton;
 import gtk.FileChooserDialog;
 import gtk.FileFilter;
 import gtk.FontButton;
@@ -616,7 +617,40 @@ private:
         gSliders.attach(sDim, 1, row, 1, 1);
 
         box.add(gSliders);
+        box.add(createBackgroundImageRow());
         return box;
+    }
+
+    Box createBackgroundImageRow() {
+        Box row = new Box(Orientation.HORIZONTAL, 6);
+        row.add(new Label(_("Background image")));
+
+        FileChooserButton fcbImage = new FileChooserButton(_("Select Image"), FileChooserAction.OPEN);
+        fcbImage.setHexpand(true);
+        FileFilter ff = new FileFilter();
+        ff.setName(_("All Image Files"));
+        ff.addPixbufFormats();
+        fcbImage.addFilter(ff);
+        string filename = gsProfile.getString(SETTINGS_PROFILE_BG_IMAGE_KEY);
+        if (filename.length > 0) fcbImage.setFilename(filename);
+        fcbImage.addOnFileSet(delegate(FileChooserButton fcb) {
+            gsProfile.setString(SETTINGS_PROFILE_BG_IMAGE_KEY, fcb.getFilename());
+        });
+        row.add(fcbImage);
+
+        Button btnReset = new Button("edit-delete-symbolic", IconSize.BUTTON);
+        btnReset.setTooltipText(_("Remove the background image"));
+        btnReset.addOnClicked(delegate(Button) {
+            fcbImage.unselectAll();
+            gsProfile.reset(SETTINGS_PROFILE_BG_IMAGE_KEY);
+        });
+        row.add(btnReset);
+
+        SpinButton sbOpacity = new SpinButton(0, 100, 5);
+        sbOpacity.setTooltipText(_("Image opacity in percent"));
+        bh.bind(SETTINGS_PROFILE_BG_IMAGE_OPACITY_KEY, sbOpacity, "value", GSettingsBindFlags.DEFAULT);
+        row.add(sbOpacity);
+        return row;
     }
 
     /**

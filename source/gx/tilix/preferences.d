@@ -288,6 +288,8 @@ immutable string[] SETTINGS_PROFILE_TRIGGER_ACTION_VALUES = [SETTINGS_PROFILE_TR
 
 //Badges
 enum SETTINGS_PROFILE_BADGE_TEXT_KEY = "badge-text";
+enum SETTINGS_PROFILE_BG_IMAGE_KEY = "profile-background-image";
+enum SETTINGS_PROFILE_BG_IMAGE_OPACITY_KEY = "profile-background-image-opacity";
 enum SETTINGS_PROFILE_BADGE_COLOR_KEY = "badge-color";
 enum SETTINGS_PROFILE_USE_BADGE_COLOR_KEY = "badge-color-set";
 enum SETTINGS_PROFILE_BADGE_POSITION_KEY = "badge-position";

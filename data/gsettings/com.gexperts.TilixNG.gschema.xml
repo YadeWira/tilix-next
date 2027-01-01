@@ -917,6 +917,18 @@
       <summary>A list of definitions that trigger actions based on content matches</summary>
       <description>A list of trigger definitions with each definition consisting of a regex, action to trigger and parameter.</description>
     </key>
+    <!-- Background image -->
+    <key name="profile-background-image" type="s">
+      <default>''</default>
+      <summary>Background image for this profile</summary>
+      <description>Image drawn over the background color of terminals using this profile, empty for none.</description>
+    </key>
+    <key name="profile-background-image-opacity" type="i">
+      <range min="0" max="100"/>
+      <default>20</default>
+      <summary>Opacity of the profile background image</summary>
+      <description>Percentage, low values keep the text readable.</description>
+    </key>
     <!-- Badges -->
     <key name="badge-text" type="s">
       <default>''</default>

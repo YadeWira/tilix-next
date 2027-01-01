@@ -20,6 +20,7 @@ import std.csv;
 import std.datetime;
 import std.exception;
 import std.experimental.logger;
+import std.file : exists;
 import std.format;
 import std.json;
 import std.math;
@@ -80,6 +81,7 @@ import gtk.Dialog;
 import gtk.DragAndDrop;
 import gtk.Entry;
 import gtk.EventBox;
+import cairo.ImageSurface;
 import gtk.FileChooserDialog;
 import gtk.FileFilter;
 import gtk.Frame;
@@ -358,6 +360,8 @@ private:
     Overlay terminalOverlay;
     ScrolledWindow sw;
     CssProvider cssPadding;
+    ImageSurface bgImage;
+    double bgImageOpacity = 0.2;
     Scrollbar sb;
 
     GPid gpid = 0;
@@ -2751,6 +2755,14 @@ private:
         case SETTINGS_AUTO_HIDE_MOUSE_KEY:
             vte.setMouseAutohide(gsSettings.getBoolean(SETTINGS_AUTO_HIDE_MOUSE_KEY));
             break;
+        case SETTINGS_PROFILE_BG_IMAGE_KEY:
+            loadProfileBackgroundImage();
+            vte.queueDraw();
+            break;
+        case SETTINGS_PROFILE_BG_IMAGE_OPACITY_KEY:
+            bgImageOpacity = gsProfile.getInt(SETTINGS_PROFILE_BG_IMAGE_OPACITY_KEY) / 100.0;
+            vte.queueDraw();
+            break;
         case SETTINGS_TERMINAL_PADDING_KEY:
             applyPadding();
             break;
@@ -2878,6 +2890,8 @@ private:
             SETTINGS_PROFILE_TITLE_KEY,
             SETTINGS_TERMINAL_TITLE_STYLE_KEY, SETTINGS_AUTO_HIDE_MOUSE_KEY,
             SETTINGS_TERMINAL_PADDING_KEY,
+            SETTINGS_PROFILE_BG_IMAGE_KEY,
+            SETTINGS_PROFILE_BG_IMAGE_OPACITY_KEY,
             SETTINGS_PROFILE_USE_CURSOR_COLOR_KEY,
             SETTINGS_PROFILE_USE_HIGHLIGHT_COLOR_KEY,
             SETTINGS_ALL_CUSTOM_HYPERLINK_KEY,
@@ -2901,6 +2915,23 @@ private:
 
         foreach (key; keys) {
             applyPreference(key);
+        }
+    }
+
+    void loadProfileBackgroundImage() {
+        if (bgImage !is null) {
+            bgImage.destroy();
+            bgImage = null;
+        }
+        string filename = gsProfile.getString(SETTINGS_PROFILE_BG_IMAGE_KEY);
+        if (filename.length == 0 || !exists(filename)) return;
+        try {
+            // Bounded so a huge photo does not get held in every terminal
+            Pixbuf image = new Pixbuf(filename, 1920, 1200, true);
+            bgImage = renderImage(image, true);
+            image.destroy();
+        } catch (GException ge) {
+            errorf("Could not load image '%s': %s", filename, ge.msg);
         }
     }
 
@@ -3929,6 +3960,16 @@ private:
             cr.paint();
             cr.resetClip();
         }
+        //Draw the profile background image
+        if (bgImage !is null) {
+            cr.save();
+            cr.pushGroup();
+            renderImage(cr, bgImage, to!int(width), to!int(height), ImageLayoutMode.SCALE);
+            cr.popGroupToSource();
+            cr.paintWithAlpha(bgImageOpacity);
+            cr.restore();
+        }
+
         //Draw Margin line
         if (margin > 0 && marginEnabled) {
             double r, g, b;
