@@ -929,6 +929,17 @@
       <summary>Opacity of the profile background image</summary>
       <description>Percentage, low values keep the text readable.</description>
     </key>
+    <!-- Logging -->
+    <key name="log-output" type="b">
+      <default>false</default>
+      <summary>Log terminal output to a file</summary>
+      <description>If true, the text shown in the terminal is appended to a log file. Logs may contain sensitive data.</description>
+    </key>
+    <key name="log-directory" type="s">
+      <default>''</default>
+      <summary>Directory for terminal logs</summary>
+      <description>Empty uses the tilix-ng/logs directory under the user data directory.</description>
+    </key>
     <!-- Badges -->
     <key name="badge-text" type="s">
       <default>''</default>

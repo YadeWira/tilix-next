@@ -152,6 +152,7 @@ import gx.tilix.terminal.layout;
 import gx.tilix.terminal.password;
 import gx.tilix.terminal.regex;
 import gx.tilix.terminal.search;
+import gx.tilix.terminal.sessionlog;
 import gx.tilix.terminal.util;
 import gx.tilix.terminal.monitor;
 import gx.tilix.terminal.activeprocess;
@@ -360,6 +361,7 @@ private:
     Overlay terminalOverlay;
     ScrolledWindow sw;
     CssProvider cssPadding;
+    SessionLog sessionLog;
     ImageSurface bgImage;
     double bgImageOpacity = 0.2;
     Scrollbar sb;
@@ -1214,6 +1216,7 @@ private:
         });
         vteHandlers ~= vte.addOnContentsChanged(delegate(VTE) {
             if (vte is null) return;
+            updateLog();
 
             // VTE configuration problem, Issue #34
             // This emits the CTE configuration warning based on whether the currentLocalDirectory is being set.
@@ -2170,6 +2173,7 @@ private:
         gpid = -1;
         trace("Exit code received is " ~ to!string(status));
         if (vte is null) return;
+        updateLog(true);
 
         switch (gsProfile.getString(SETTINGS_PROFILE_EXIT_ACTION_KEY)) {
         case SETTINGS_PROFILE_EXIT_ACTION_RESTART_VALUE:
@@ -2763,6 +2767,9 @@ private:
             bgImageOpacity = gsProfile.getInt(SETTINGS_PROFILE_BG_IMAGE_OPACITY_KEY) / 100.0;
             vte.queueDraw();
             break;
+        case SETTINGS_PROFILE_LOG_OUTPUT_KEY, SETTINGS_PROFILE_LOG_DIRECTORY_KEY:
+            applyLogging();
+            break;
         case SETTINGS_TERMINAL_PADDING_KEY:
             applyPadding();
             break;
@@ -2890,6 +2897,7 @@ private:
             SETTINGS_PROFILE_TITLE_KEY,
             SETTINGS_TERMINAL_TITLE_STYLE_KEY, SETTINGS_AUTO_HIDE_MOUSE_KEY,
             SETTINGS_TERMINAL_PADDING_KEY,
+            SETTINGS_PROFILE_LOG_OUTPUT_KEY,
             SETTINGS_PROFILE_BG_IMAGE_KEY,
             SETTINGS_PROFILE_BG_IMAGE_OPACITY_KEY,
             SETTINGS_PROFILE_USE_CURSOR_COLOR_KEY,
@@ -2932,6 +2940,46 @@ private:
             image.destroy();
         } catch (GException ge) {
             errorf("Could not load image '%s': %s", filename, ge.msg);
+        }
+    }
+
+    // Start or stop logging to match the profile
+    void applyLogging() {
+        closeLog();
+        if (!gsProfile.getBoolean(SETTINGS_PROFILE_LOG_OUTPUT_KEY)) return;
+        glong row, column;
+        vte.getCursorPosition(column, row);
+        try {
+            sessionLog = new SessionLog(gsProfile.getString(SETTINGS_PROFILE_LOG_DIRECTORY_KEY), _terminalUUID, row);
+        } catch (Exception e) {
+            error("Could not create the terminal log", e);
+        }
+    }
+
+    // includeCursorRow is set for the last write, when no more output follows
+    void updateLog(bool includeCursorRow = false) {
+        if (sessionLog is null || vte is null) return;
+        if (currentScreen != TerminalScreen.NORMAL) return;
+        glong row, column;
+        vte.getCursorPosition(column, row);
+        try {
+            sessionLog.update(includeCursorRow ? row + 1 : row, delegate(long first, long last) {
+                return getTerminalTextRange(cast(glong) first, 0, cast(glong) last, vte.getColumnCount());
+            });
+        } catch (Exception e) {
+            error("Could not write the terminal log", e);
+            closeLog();
+        }
+    }
+
+    void closeLog() {
+        if (sessionLog is null) return;
+        SessionLog log = sessionLog;
+        sessionLog = null;
+        try {
+            log.close();
+        } catch (Exception e) {
+            error("Could not close the terminal log", e);
         }
     }
 
@@ -4334,6 +4382,8 @@ public:
      * called multiple times with no ill effect.
      */
     void finalizeTerminal() {
+        updateLog(true);
+        closeLog();
         // Disconnect all the VTE handlers, check for null since this
         // method can be called multiple times
         if (vte !is null) {

@@ -618,7 +618,29 @@ private:
 
         box.add(gSliders);
         box.add(createBackgroundImageRow());
+        box.add(createLoggingRow());
         return box;
+    }
+
+    Box createLoggingRow() {
+        Box row = new Box(Orientation.HORIZONTAL, 6);
+        CheckButton cbLog = new CheckButton(_("Log output to files in"));
+        bh.bind(SETTINGS_PROFILE_LOG_OUTPUT_KEY, cbLog, "active", GSettingsBindFlags.DEFAULT);
+        row.add(cbLog);
+        Entry eDirectory = new Entry();
+        eDirectory.setHexpand(true);
+        eDirectory.setPlaceholderText(_("Default log directory"));
+        // Applied on Enter or focus loss, a log must not be opened per keystroke
+        eDirectory.setText(gsProfile.getString(SETTINGS_PROFILE_LOG_DIRECTORY_KEY));
+        void save() {
+            if (eDirectory.getText() != gsProfile.getString(SETTINGS_PROFILE_LOG_DIRECTORY_KEY)) {
+                gsProfile.setString(SETTINGS_PROFILE_LOG_DIRECTORY_KEY, eDirectory.getText());
+            }
+        }
+        eDirectory.addOnActivate(delegate(Entry) { save(); });
+        eDirectory.addOnFocusOut(delegate bool(Event e, Widget w) { save(); return false; });
+        row.add(eDirectory);
+        return row;
     }
 
     Box createBackgroundImageRow() {
