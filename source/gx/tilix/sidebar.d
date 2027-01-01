@@ -510,6 +510,7 @@ private:
 class SideBarRow : ListBoxRow {
 private:
     string _sessionUUID;
+    string rawName;
     Label lblIndex;
     SideBar sidebar;
     Window dragImage;
@@ -629,7 +630,8 @@ private:
         img.setFromPixbuf(pb);
         // Fix #1637
         _sessionUUID = session.uuid;
-        lblName.setText(session.displayName.replace(VARIABLE_SESSION_NUMBER, lblIndex.getText()));
+        rawName = session.displayName;
+        updateName();
         if (session.uuid in notifications) {
             SessionNotification sn = notifications[session.uuid];
             lblNCount.setText(format("%d", sn.messages.length));
@@ -755,6 +757,10 @@ public:
         updateUI(session, notifications, width, height);
     }
 
+    private void updateName() {
+        lblName.setText(rawName.replace(VARIABLE_SESSION_NUMBER, lblIndex.getText()));
+    }
+
     @property string name() {
         return lblName.getText();
     }
@@ -765,6 +771,6 @@ public:
 
     @property void sessionIndex(ulong value) {
         lblIndex.setText(to!string(value));
-        lblName.setText(lblName.getText().replace(VARIABLE_SESSION_NUMBER, to!string(value)));
+        updateName();
     }
 }

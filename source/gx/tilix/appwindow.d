@@ -248,6 +248,10 @@ private:
             nb.setCanFocus(false);
         }
         nb.addOnPageAdded(&onPageAdded);
+        nb.addOnPageReordered(delegate(Widget, uint, Notebook) {
+            updateUIState();
+            updateTitle();
+        }, ConnectFlags.AFTER);
         nb.addOnPageRemoved(&onPageRemoved);
         nb.addOnSwitchPage(delegate(Widget page, uint, Notebook) {
             trace("Switched Sessions");
@@ -305,7 +309,13 @@ private:
                 box.getStyleContext().addClass("tilix-quake-frame");
             }
             if (isQuake()) {
-                box.packEnd(createQuakeResizeHandle(), false, false, 0);
+                Widget handle = createQuakeResizeHandle();
+                if (isQuakeAtBottom()) {
+                    box.packStart(handle, false, false, 0);
+                    box.reorderChild(handle, 0);
+                } else {
+                    box.packEnd(handle, false, false, 0);
+                }
             }
             add(box);
             hb.setNoShowAll(hideToolbar());
@@ -338,12 +348,11 @@ private:
         });
         handle.addOnMotionNotify(delegate bool(Event event, Widget w) {
             if (!resizingQuake) return false;
-            GdkRectangle quake;
-            getQuakePosition(quake);
-            GdkRectangle monitor;
-            getDisplay().getMonitorAtWindow(getWindow()).getGeometry(monitor);
-            if (monitor.height <= 0) return true;
-            int percent = to!int((event.motion.yRoot - quake.y) * 100 / monitor.height);
+            GdkRectangle area;
+            getDisplay().getMonitorAtWindow(getWindow()).getWorkarea(area);
+            if (area.height <= 0) return true;
+            double height = isQuakeAtBottom() ? area.y + area.height - event.motion.yRoot : event.motion.yRoot - area.y;
+            int percent = to!int(height * 100 / area.height);
             percent = clamp(percent, 10, 100);
             if (percent != gsSettings.getInt(SETTINGS_QUAKE_HEIGHT_PERCENT_KEY)) {
                 gsSettings.setInt(SETTINGS_QUAKE_HEIGHT_PERCENT_KEY, percent);
@@ -351,6 +360,10 @@ private:
             return true;
         });
         return handle;
+    }
+
+    bool isQuakeAtBottom() {
+        return gsSettings.getString(SETTINGS_QUAKE_WINDOW_POSITION_KEY) == SETTINGS_QUAKE_WINDOW_POSITION_VALUES[1];
     }
 
     HeaderBar createHeaderBar() {

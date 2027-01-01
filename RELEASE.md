@@ -1,7 +1,7 @@
 # Releasing tilix-next
 
 1. Update `master` (`git pull`).
-2. Write the `Version X.Y.Z` section at the top of `NEWS`, in the usual
+2. Write the `Version X.Y.Z` section, with its `Released: YYYY-MM-DD` line, at the top of `NEWS`, in the usual
    format (Notes, Features, Bugfixes, Miscellaneous, Contributors) and commit
    it. `git log --oneline LAST_TAG..` lists what changed.
 3. Run `scripts/release.sh X.Y.Z`. It sets the version in `meson.build` and

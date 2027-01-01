@@ -671,7 +671,7 @@ private:
         saCopy = registerActionWithSettings(group, ACTION_PREFIX, ACTION_COPY, gsShortcuts, delegate(GVariant, SimpleAction) {
             if (vte.getHasSelection()) {
                 copySelection();
-            } else if (ctrlCIsCopyShortcut()) {
+            } else if (ctrlCIsCopyShortcut() && isCtrlCEvent()) {
                 vte.feedChild("\u0003");
             }
         });
@@ -679,7 +679,7 @@ private:
             saCopyAsHtml = registerActionWithSettings(group, ACTION_PREFIX, ACTION_COPY_AS_HTML, gsShortcuts, delegate(GVariant, SimpleAction) {
                 if (vte.getHasSelection()) {
                     vte.copyClipboardFormat(VteFormat.HTML);
-                } else if (ctrlCIsCopyShortcut()) {
+                } else if (ctrlCIsCopyShortcut() && isCtrlCEvent()) {
                     vte.feedChild("\u0003");
                 }
             });
@@ -1169,6 +1169,8 @@ private:
         }
         //Event handlers
         vteHandlers ~= vte.addOnChildExited(&onTerminalChildExited);
+        // Lets the log notice a new width before more output arrives
+        vteHandlers ~= vte.addOnSizeAllocate(delegate(GdkRectangle*, Widget) { updateLog(); }, ConnectFlags.AFTER);
         vte.addOnBell(delegate(VTE) {
             // Originally planned on not showing bell when window is not active but too many edge cases
             // like window is active in different monitor, window is visible but not active, just a message
@@ -2396,6 +2398,21 @@ private:
     /**
      * Whether Ctrl+C is currently assigned to Copy or Copy as HTML.
      */
+    bool isCtrlCEvent() {
+        import gtk.Main : Main;
+        import gdk.Keymap : Keymap;
+
+        Event event = Main.getCurrentEvent();
+        if (event is null || event.type != EventType.KEY_PRESS) return false;
+        if (!(event.key.state & GdkModifierType.CONTROL_MASK)) return false;
+        if (event.key.state & (GdkModifierType.SHIFT_MASK | GdkModifierType.MOD1_MASK)) return false;
+        if (event.key.keyval == GdkKeysyms.GDK_c) return true;
+        // Accelerators also match by key position on non Latin layouts
+        GdkKeymapKey[] keys;
+        if (!Keymap.getDefault().getEntriesForKeyval(GdkKeysyms.GDK_c, keys)) return false;
+        return keys.canFind!(k => k.keycode == event.key.hardwareKeycode);
+    }
+
     bool ctrlCIsCopyShortcut() {
         string[] actions = tilix.getActionsForAccel("<Ctrl>c");
         return actions.length > 0 &&
@@ -2950,7 +2967,8 @@ private:
         glong row, column;
         vte.getCursorPosition(column, row);
         try {
-            sessionLog = new SessionLog(gsProfile.getString(SETTINGS_PROFILE_LOG_DIRECTORY_KEY), _terminalUUID, row);
+            sessionLog = new SessionLog(gsProfile.getString(SETTINGS_PROFILE_LOG_DIRECTORY_KEY), _terminalUUID, row,
+                    vte.getColumnCount());
         } catch (Exception e) {
             error("Could not create the terminal log", e);
         }
@@ -2963,7 +2981,17 @@ private:
         glong row, column;
         vte.getCursorPosition(column, row);
         try {
-            sessionLog.update(includeCursorRow ? row + 1 : row, delegate(long first, long last) {
+            SessionLog.Screen screen;
+            screen.endRow = includeCursorRow ? row + 1 : row;
+            screen.columns = vte.getColumnCount();
+            screen.visibleRows = vte.getRowCount();
+            // The adjustment is in rows or pixels, the page is the visible rows
+            auto adjustment = vte.getVadjustment();
+            screen.ringRows = adjustment.getPageSize() > 0 ?
+                    cast(long) (adjustment.getUpper() * screen.visibleRows / adjustment.getPageSize() + 0.5) : screen.visibleRows;
+            screen.scrollback = gsProfile.getBoolean(SETTINGS_PROFILE_UNLIMITED_SCROLL_KEY) ||
+                    gsProfile.getInt(SETTINGS_PROFILE_SCROLLBACK_LINES_KEY) > 0;
+            sessionLog.update(screen, includeCursorRow, delegate(long first, long last) {
                 return getTerminalTextRange(cast(glong) first, 0, cast(glong) last, vte.getColumnCount());
             });
         } catch (Exception e) {
@@ -4024,8 +4052,12 @@ private:
             contrast(0.40, vteFG, r, g, b);
             cr.setSourceRgba(r, g, b, 1.0);
             cr.setDash(marginDash, 0.0);
-            cr.moveTo(vte.getCharWidth() * margin, 0);
-            cr.lineTo(vte.getCharWidth() * margin, height);
+            import gtk.Border : Border;
+            Border padding;
+            vte.getStyleContext().getPadding(vte.getStateFlags(), padding);
+            double x = padding.left() + vte.getCharWidth() * margin;
+            cr.moveTo(x, 0);
+            cr.lineTo(x, height);
             cr.stroke();
         }
 
@@ -4384,6 +4416,10 @@ public:
     void finalizeTerminal() {
         updateLog(true);
         closeLog();
+        if (bgImage !is null) {
+            bgImage.destroy();
+            bgImage = null;
+        }
         // Disconnect all the VTE handlers, check for null since this
         // method can be called multiple times
         if (vte !is null) {

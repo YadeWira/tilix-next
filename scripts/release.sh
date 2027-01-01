@@ -15,6 +15,9 @@ fail() { echo "release: $*" >&2; exit 1; }
 [ -z "$(git status --porcelain)" ] || fail "the working tree is not clean"
 git rev-parse -q --verify "refs/tags/$version" >/dev/null && fail "tag $version already exists"
 grep -qxF "Version $version" NEWS || fail "NEWS has no 'Version $version' section"
+# appstreamcli, run by the Meson build, cannot parse anything but a date
+grep -A2 -xF "Version $version" NEWS | grep -qE '^Released: [0-9]{4}-[0-9]{2}-[0-9]{2}$' ||
+    fail "the NEWS section for $version has no 'Released: YYYY-MM-DD' line"
 
 sed -i "s/^\(    version: '\)[^']*'/\1$version'/" meson.build
 sed -i "s/^\(enum APPLICATION_VERSION = \"\)[^\"]*\"/\1$version\"/" source/gx/tilix/constants.d

@@ -859,7 +859,10 @@ private:
 
     // Profile shortcuts are bound as a single accelerator, they have no alternate
     bool hasColumn(TreeIter childIter, int column) {
-        return column == COLUMN_SHORTCUT || tsShortcuts.getValueString(childIter, COLUMN_SHORTCUT_TYPE) == SC_TYPE_ACTION;
+        if (column == COLUMN_SHORTCUT) return true;
+        // The Nautilus extension reads its setting as one accelerator
+        return tsShortcuts.getValueString(childIter, COLUMN_SHORTCUT_TYPE) == SC_TYPE_ACTION &&
+                !tsShortcuts.getValueString(childIter, COLUMN_ACTION_NAME).startsWith("nautilus");
     }
 
     void updateUI() {
